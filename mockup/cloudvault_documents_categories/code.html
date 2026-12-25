@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudVault - Documents</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Fonts: Inter & Manrope & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS via CDN with required plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#e5e9e4",
+            "cv-info-subtle": "#E6EEF7",
+            "inverse-on-surface": "#edf2ed",
+            "surface": "#f6fbf5",
+            "on-background": "#181d1a",
+            "cv-primary": "#245C4F",
+            "on-tertiary-fixed": "#001c37",
+            "on-primary": "#ffffff",
+            "surface-container": "#ebefea",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#a0f4c1",
+            "error": "#ba1a1a",
+            "surface-container-highest": "#dfe4df",
+            "secondary-container": "#9df2be",
+            "on-surface": "#181d1a",
+            "cv-surface-muted": "#F3F5F4",
+            "cv-text-muted": "#737B76",
+            "on-tertiary-container": "#a1caff",
+            "cv-warning-subtle": "#FBF0DC",
+            "secondary": "#0f6c43",
+            "cv-success": "#247A50",
+            "cv-surface-hover": "#F0F2F1",
+            "on-primary-fixed-variant": "#155043",
+            "tertiary": "#003e6d",
+            "surface-container-lowest": "#ffffff",
+            "cv-warning": "#A86A00",
+            "tertiary-fixed": "#d2e4ff",
+            "cv-danger": "#C43D3D",
+            "cv-info": "#2A5A8C",
+            "tertiary-container": "#245587",
+            "inverse-surface": "#2c322e",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#005231",
+            "on-error": "#ffffff",
+            "cv-danger-hover": "#A83030",
+            "background": "#f6fbf5",
+            "surface-bright": "#f6fbf5",
+            "cv-text-inverse": "#FFFFFF",
+            "cv-border-focus": "#245C4F",
+            "cv-text": "#202522",
+            "outline-variant": "#bfc9c4",
+            "cv-primary-subtle-hover": "#D6E5E0",
+            "surface-dim": "#d7dbd6",
+            "surface-container-low": "#f0f5f0",
+            "primary-fixed-dim": "#99d2c1",
+            "cv-success-subtle": "#E5F2EB",
+            "surface-tint": "#31685a",
+            "inverse-primary": "#99d2c1",
+            "cv-background": "#F8F9FA",
+            "primary-container": "#245c4f",
+            "primary": "#034438",
+            "on-error-container": "#93000a",
+            "surface-variant": "#dfe4df",
+            "primary-fixed": "#b5eedd",
+            "on-surface-variant": "#404945",
+            "on-secondary-fixed": "#002111",
+            "on-primary-fixed": "#00201a",
+            "cv-primary-subtle": "#E6EFEC",
+            "cv-primary-hover": "#19483D",
+            "outline": "#707975",
+            "cv-border-strong": "#D2D7D4",
+            "on-secondary-container": "#177047",
+            "on-primary-container": "#9ad2c2",
+            "cv-file-audio": "#7A4BA8",
+            "cv-text-subtle": "#9AA29D",
+            "cv-surface": "#FFFFFF",
+            "cv-primary-active": "#123630",
+            "tertiary-fixed-dim": "#a0c9ff",
+            "on-secondary": "#ffffff",
+            "cv-border": "#E6E9E7",
+            "secondary-fixed-dim": "#85d8a6",
+            "cv-danger-subtle": "#F8E7E7",
+            "on-tertiary-fixed-variant": "#12497a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "headline-md": ["Manrope"],
+            "label-md": ["Inter"],
+            "code-md": ["JetBrains Mono"],
+            "headline-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Manrope"],
+            "headline-xl": ["Manrope"],
+            "title-md": ["Manrope"],
+            "body-lg": ["Inter"],
+            "label-xs": ["Inter"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["30px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "title-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-xs": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-cv-background text-cv-text font-body-sm text-body-sm min-h-screen antialiased flex">
+<!-- ======================================================== -->
+<!-- SIDE NAVIGATION (Shared Component: SideNavBar)           -->
+<!-- ======================================================== -->
+<aside class="fixed top-0 left-0 h-screen w-60 z-30 bg-cv-surface border-r border-cv-border select-none flex flex-col justify-between p-4">
+<div class="flex flex-col gap-6">
+<!-- Brand Anchor Header -->
+<div class="flex items-center gap-3 px-2 pt-1">
+<div class="w-8 h-8 rounded-lg bg-cv-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[18px]">cloud</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-cv-text tracking-tight leading-none">CloudVault</div>
+<div class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted mt-1">Enterprise Storage</div>
+</div>
+</div>
+<!-- Main Navigation Menu -->
+<nav class="flex flex-col gap-1">
+<!-- Active Tab: All Files (The root category for Documents view) -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-cv-primary-subtle text-cv-primary font-medium transition-colors duration-150 active:bg-cv-surface-muted" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">folder</span>
+<span class="font-label-md text-label-md">All Files</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 active:bg-cv-surface-muted" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-label-md text-label-md">Recent</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 active:bg-cv-surface-muted" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Shared</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 active:bg-cv-surface-muted" href="#">
+<span class="material-symbols-outlined">star</span>
+<span class="font-label-md text-label-md">Starred</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 active:bg-cv-surface-muted" href="#">
+<span class="material-symbols-outlined">delete</span>
+<span class="font-label-md text-label-md">Trash</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 active:bg-cv-surface-muted" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Storage Quota Widget & Footer Tabs -->
+<div class="flex flex-col gap-4 border-t border-cv-border pt-4">
+<!-- Enterprise Pool Meter -->
+<div class="px-2 py-2 bg-cv-surface-muted rounded-lg border border-cv-border">
+<div class="flex items-center justify-between text-cv-text font-label-xs text-label-xs mb-1">
+<span class="font-medium">Vault Allocation</span>
+<span class="text-cv-text-muted">64.2 / 100 TB</span>
+</div>
+<div class="w-full bg-cv-border rounded-full h-1.5 overflow-hidden">
+<div class="bg-cv-primary h-1.5 rounded-full" style="width: 64.2%"></div>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span class="font-label-md text-label-md">Documentation</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[16px]">cloud</span>
+<span class="font-label-md text-label-md">Storage Management</span>
+</a>
+</nav>
+<!-- Collapse Trigger Button -->
+<button class="flex items-center justify-between px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 text-left w-full border border-cv-border">
+<span class="font-label-md text-label-md">Collapse</span>
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+</div>
+</aside>
+<!-- ======================================================== -->
+<!-- MAIN WORKSPACE WRAPPER (Offset for 240px sidebar)         -->
+<!-- ======================================================== -->
+<div class="flex-1 ml-60 flex flex-col min-w-0">
+<!-- Top Navigation Bar (Shared Component: TopNavBar) -->
+<header class="sticky top-0 z-20 h-14 w-full bg-cv-surface border-b border-cv-border">
+<div class="flex items-center justify-between h-14 px-6 w-full max-w-[1440px] ml-auto">
+<!-- Search bar on left -->
+<div class="flex items-center gap-3 w-96">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-cv-text-muted text-[18px]">search</span>
+<input class="w-full h-9 pl-9 pr-4 bg-cv-surface-muted text-cv-text placeholder-cv-text-muted text-body-sm font-body-sm rounded-md border border-cv-border focus:border-cv-primary focus:ring-1 focus:ring-cv-primary focus:outline-none transition-colors duration-150" placeholder="Search enterprise index, tags, dossiers..." type="text"/>
+<kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 text-[10px] font-code-md text-cv-text-muted bg-cv-surface rounded border border-cv-border font-medium">⌘K</kbd>
+</div>
+</div>
+<!-- Trailing actions: Notifications, Upload CTA, User Profile -->
+<div class="flex items-center gap-4">
+<button aria-label="Notifications" class="relative p-2 rounded-md text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors duration-150">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-cv-primary"></span>
+</button>
+<button class="h-9 px-4 rounded-md bg-cv-primary text-on-primary font-label-md text-label-md font-medium hover:bg-cv-primary-hover active:bg-cv-primary-active transition-colors duration-150 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">upload_file</span>
+<span>Upload</span>
+</button>
+<!-- User Profile Dropdown Trigger -->
+<div class="flex items-center gap-2 pl-2 border-l border-cv-border">
+<img class="w-8 h-8 rounded-full border border-cv-border object-cover" data-alt="A portrait photograph of an enterprise corporate security director in crisp editorial lighting with clean high-contrast neutral backgrounds, modern minimalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8yG30j5av853vlZKkbD8o5XuwRjCUag-OUMKCDMJpO-CgjEbC28Rwlqt2Tc4GNLI345PomWAtTadYAKBtu7-loPoruxF3GsH_S2J6jaDpEUKsO_8LPQYkHyO8v9GeVUOJ1DL9PGD8ulVXv5_r-WGLXRKndl0uBvyLu5KyV7NhIRbXBkgGB0J3yo2_GHGKJ0CAcup5QNpXIMJf__IQcFeK6Q2-4LXUCaBA2ScGOfzw"/>
+<div class="hidden xl:block text-left">
+<div class="font-label-md text-label-md font-medium leading-none text-cv-text">E. Rostova</div>
+<div class="font-label-xs text-label-xs text-cv-text-muted leading-tight mt-0.5">Admin Security</div>
+</div>
+<span class="material-symbols-outlined text-cv-text-muted text-[16px]">expand_more</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas Workspace -->
+<main class="flex-1 p-6 max-w-[1440px] w-full mx-auto space-y-6">
+<!-- CATEGORY SUB-NAVIGATION PILLS -->
+<nav aria-label="Media Categories" class="flex items-center gap-2 border-b border-cv-border pb-3 overflow-x-auto select-none">
+<a class="px-3.5 py-1.5 rounded-full bg-cv-primary text-on-primary font-label-md text-label-md font-medium inline-flex items-center gap-2 shadow-sm transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span>Documents (142)</span>
+</a>
+<a class="px-3.5 py-1.5 rounded-full bg-cv-surface border border-cv-border text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover font-label-md text-label-md transition-colors duration-150 inline-flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px]">image</span>
+<span>Images (89)</span>
+</a>
+<a class="px-3.5 py-1.5 rounded-full bg-cv-surface border border-cv-border text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover font-label-md text-label-md transition-colors duration-150 inline-flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px]">movie</span>
+<span>Videos (18)</span>
+</a>
+<a class="px-3.5 py-1.5 rounded-full bg-cv-surface border border-cv-border text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover font-label-md text-label-md transition-colors duration-150 inline-flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px]">library_music</span>
+<span>Audio &amp; Datasets (34)</span>
+</a>
+<a class="px-3.5 py-1.5 rounded-full bg-cv-surface border border-cv-border text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover font-label-md text-label-md transition-colors duration-150 inline-flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px]">folder_zip</span>
+<span>Archives &amp; Code (61)</span>
+</a>
+</nav>
+<!-- PAGE HEADER -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<div class="flex items-center gap-3">
+<h1 class="font-headline-lg text-headline-lg font-bold text-cv-text tracking-tight">Documents</h1>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[12px] font-label-sm font-medium bg-cv-primary-subtle text-cv-primary border border-cv-primary/10">
+              Active Scope
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-1 max-w-2xl">
+            Filtered view of contracts, technical whitepapers, CSV datasets, and PDF compliance dossiers
+          </p>
+<div class="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-md bg-cv-surface border border-cv-border text-cv-text text-label-xs font-label-xs">
+<span class="w-2 h-2 rounded-full bg-cv-success"></span>
+<span class="font-medium text-cv-text">142 Documents</span>
+<span class="text-cv-text-subtle">•</span>
+<span class="text-cv-text-muted">4.8 GB Total</span>
+<span class="text-cv-text-subtle">•</span>
+<span class="text-cv-text-muted">All Indexed with Full-Text Search</span>
+</div>
+</div>
+<div class="flex items-center gap-2 self-start md:self-auto">
+<button class="h-9 px-3 rounded-md bg-cv-surface border border-cv-border text-cv-text hover:bg-cv-surface-hover font-label-md text-label-md font-medium transition-colors duration-150 inline-flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>Batch Export</span>
+</button>
+<button class="h-9 px-4 rounded-md bg-cv-primary text-on-primary font-label-md text-label-md font-medium hover:bg-cv-primary-hover active:bg-cv-primary-active transition-colors duration-150 inline-flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">note_add</span>
+<span>New Document</span>
+</button>
+</div>
+</div>
+<!-- METRIC CARDS ROW -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Metric Card 1: PDF Dossiers -->
+<div class="bg-cv-surface p-4 rounded-lg border border-cv-border shadow-[0_1px_2px_rgba(32,37,34,0.05)] hover:border-cv-border-strong transition-colors duration-150 flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2 text-cv-text-muted font-label-sm text-label-sm mb-1">
+<span class="w-2 h-2 rounded-full bg-cv-danger"></span>
+<span>PDF Dossiers</span>
+</div>
+<div class="font-headline-md text-headline-md text-cv-text font-bold">68 files</div>
+<div class="font-label-xs text-label-xs text-cv-text-muted mt-1">2.4 GB aggregate footprint</div>
+</div>
+<div class="p-2.5 rounded-md bg-cv-danger-subtle text-cv-danger">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+</div>
+</div>
+<!-- Metric Card 2: Spreadsheets & Data -->
+<div class="bg-cv-surface p-4 rounded-lg border border-cv-border shadow-[0_1px_2px_rgba(32,37,34,0.05)] hover:border-cv-border-strong transition-colors duration-150 flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2 text-cv-text-muted font-label-sm text-label-sm mb-1">
+<span class="w-2 h-2 rounded-full bg-cv-success"></span>
+<span>Spreadsheets &amp; Data</span>
+</div>
+<div class="font-headline-md text-headline-md text-cv-text font-bold">44 files</div>
+<div class="font-label-xs text-label-xs text-cv-text-muted mt-1">1.9 GB structured tabular rows</div>
+</div>
+<div class="p-2.5 rounded-md bg-cv-success-subtle text-cv-success">
+<span class="material-symbols-outlined text-[20px]">table_chart</span>
+</div>
+</div>
+<!-- Metric Card 3: Specifications & Markdown -->
+<div class="bg-cv-surface p-4 rounded-lg border border-cv-border shadow-[0_1px_2px_rgba(32,37,34,0.05)] hover:border-cv-border-strong transition-colors duration-150 flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2 text-cv-text-muted font-label-sm text-label-sm mb-1">
+<span class="w-2 h-2 rounded-full bg-cv-info"></span>
+<span>Specifications &amp; Markdown</span>
+</div>
+<div class="font-headline-md text-headline-md text-cv-text font-bold">30 files</div>
+<div class="font-label-xs text-label-xs text-cv-text-muted mt-1">520 MB versioned syntax</div>
+</div>
+<div class="p-2.5 rounded-md bg-cv-info-subtle text-cv-info">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+</div>
+</div>
+</div>
+<!-- FILTER & SORT TOOLBAR -->
+<div class="bg-cv-surface p-3 rounded-lg border border-cv-border flex flex-wrap items-center justify-between gap-3 shadow-[0_1px_2px_rgba(32,37,34,0.03)]">
+<div class="flex flex-wrap items-center gap-3 flex-1">
+<!-- Live Document Search Input -->
+<div class="relative min-w-[240px] max-w-xs flex-1">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-cv-text-muted text-[16px]">filter_list</span>
+<input class="w-full h-8 pl-8 pr-3 bg-cv-background text-cv-text placeholder-cv-text-muted text-body-sm font-body-sm rounded-md border border-cv-border focus:border-cv-primary focus:ring-1 focus:ring-cv-primary focus:outline-none" placeholder="Filter in Documents view..." type="text"/>
+</div>
+<!-- Format Selector Dropdown -->
+<div class="flex items-center gap-1.5">
+<span class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider">Format:</span>
+<select class="h-8 px-2.5 text-label-md font-label-md bg-cv-surface border border-cv-border rounded-md text-cv-text focus:border-cv-primary focus:ring-1 focus:ring-cv-primary focus:outline-none">
+<option selected="">All Formats</option>
+<option>PDF</option>
+<option>Word/DOCX</option>
+<option>Spreadsheets/CSV</option>
+<option>Markdown/Text</option>
+</select>
+</div>
+<!-- Sort Criteria Selector -->
+<div class="flex items-center gap-1.5">
+<span class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider">Sort:</span>
+<select class="h-8 px-2.5 text-label-md font-label-md bg-cv-surface border border-cv-border rounded-md text-cv-text focus:border-cv-primary focus:ring-1 focus:ring-cv-primary focus:outline-none">
+<option selected="">Date Modified</option>
+<option>Name</option>
+<option>File Size</option>
+<option>Classification</option>
+</select>
+</div>
+</div>
+<!-- View Controls & Density Toggle -->
+<div class="flex items-center gap-1.5 border-l border-cv-border pl-3">
+<button class="p-1.5 rounded-md bg-cv-surface-hover text-cv-text border border-cv-border-strong" title="Structured Table View">
+<span class="material-symbols-outlined text-[18px]">table_rows</span>
+</button>
+<button class="p-1.5 rounded-md text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors duration-150" title="Bento Card Grid">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+<button class="p-1.5 rounded-md text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors duration-150" title="More Options">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- STRUCTURED DOCUMENT TABLE -->
+<div class="bg-cv-surface border border-cv-border rounded-lg overflow-hidden shadow-[0_1px_3px_rgba(32,37,34,0.04)]">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="h-10 bg-cv-surface-muted border-b border-cv-border text-cv-text-muted text-[12px] font-label-xs tracking-wider uppercase">
+<th class="w-10 px-4 py-2 text-center" scope="col">
+<input class="w-4 h-4 rounded border-cv-border-strong text-cv-primary focus:ring-cv-primary" type="checkbox"/>
+</th>
+<th class="px-4 py-2 font-medium" scope="col">Document Name</th>
+<th class="px-4 py-2 font-medium" scope="col">Format / Type</th>
+<th class="px-4 py-2 font-medium" scope="col">Security Classification</th>
+<th class="px-4 py-2 font-medium" scope="col">File Size</th>
+<th class="px-4 py-2 font-medium" scope="col">Last Modified</th>
+<th class="px-4 py-2 font-medium" scope="col">Author</th>
+<th class="px-4 py-2 text-right font-medium" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-cv-border">
+<!-- ROW 1: sec_compliance_audit_2025.pdf -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150 group">
+<td class="px-4 py-2 text-center">
+<input class="w-4 h-4 rounded border-cv-border-strong text-cv-primary focus:ring-cv-primary" type="checkbox"/>
+</td>
+<td class="px-4 py-2 font-medium text-cv-text">
+<div class="flex items-center gap-3">
+<span class="p-1.5 rounded bg-cv-danger-subtle text-cv-danger">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+</span>
+<span class="font-code-md text-code-md font-medium group-hover:text-cv-primary transition-colors duration-150">sec_compliance_audit_2025.pdf</span>
+</div>
+</td>
+<td class="px-4 py-2 text-cv-text-muted font-label-sm text-label-sm">
+                  PDF
+                </td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label-xs font-label-xs font-semibold bg-cv-danger-subtle text-cv-danger border border-cv-danger/20">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+<span>Restricted</span>
+</span>
+</td>
+<td class="px-4 py-2 text-cv-text font-code-md text-[13px]">14.8 MB</td>
+<td class="px-4 py-2 text-cv-text-muted font-body-sm text-body-sm">3h ago</td>
+<td class="px-4 py-2 text-cv-text">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-cv-primary-subtle text-cv-primary text-[11px] font-bold flex items-center justify-center">ER</div>
+<span class="font-label-md text-label-md">Dr. Elena Rostova</span>
+</div>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-primary hover:bg-cv-surface" title="Download">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-primary hover:bg-cv-surface" title="Share Key">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface" title="More Options">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 2: benchmark_quic_vs_tcp_egress.csv -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150 group">
+<td class="px-4 py-2 text-center">
+<input class="w-4 h-4 rounded border-cv-border-strong text-cv-primary focus:ring-cv-primary" type="checkbox"/>
+</td>
+<td class="px-4 py-2 font-medium text-cv-text">
+<div class="flex items-center gap-3">
+<span class="p-1.5 rounded bg-cv-success-subtle text-cv-success">
+<span class="material-symbols-outlined text-[16px]">csv</span>
+</span>
+<span class="font-code-md text-code-md font-medium group-hover:text-cv-primary transition-colors duration-150">benchmark_quic_vs_tcp_egress.csv</span>
+</div>
+</td>
+<td class="px-4 py-2 text-cv-text-muted font-label-sm text-label-sm">
+                  CSV
+                </td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label-xs font-label-xs font-semibold bg-cv-warning-subtle text-cv-warning border border-cv-warning/20">
+<span class="material-symbols-outlined text-[12px]">shield</span>
+<span>Internal</span>
+</span>
+</td>
+<td class="px-4 py-2 text-cv-text font-code-md text-[13px]">54.3 MB</td>
+<td class="px-4 py-2 text-cv-text-muted font-body-sm text-body-sm">May 13</td>
+<td class="px-4 py-2 text-cv-text">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-cv-surface-muted text-cv-text-muted text-[11px] font-bold flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">smart_toy</span>
+</div>
+<span class="font-label-md text-label-md text-cv-text">Infrastructure Bot</span>
+</div>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-primary hover:bg-cv-surface" title="Download">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-primary hover:bg-cv-surface" title="Share Key">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface" title="More Options">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 3: customer_encryption_keys_policy.docx -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150 group">
+<td class="px-4 py-2 text-center">
+<input class="w-4 h-4 rounded border-cv-border-strong text-cv-primary focus:ring-cv-primary" type="checkbox"/>
+</td>
+<td class="px-4 py-2 font-medium text-cv-text">
+<div class="flex items-center gap-3">
+<span class="p-1.5 rounded bg-cv-info-subtle text-cv-info">
+<span class="material-symbols-outlined text-[16px]">article</span>
+</span>
+<span class="font-code-md text-code-md font-medium group-hover:text-cv-primary transition-colors duration-150">customer_encryption_keys_policy.docx</span>
+</div>
+</td>
+<td class="px-4 py-2 text-cv-text-muted font-label-sm text-label-sm">
+                  DOCX
+                </td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label-xs font-label-xs font-semibold bg-cv-primary-subtle text-cv-primary border border-cv-primary/20">
+<span class="material-symbols-outlined text-[12px]">visibility_off</span>
+<span>Confidential</span>
+</span>
+</td>
+<td class="px-4 py-2 text-cv-text font-code-md text-[13px]">1.1 MB</td>
+<td class="px-4 py-2 text-cv-text-muted font-body-sm text-body-sm">May 14</td>
+<td class="px-4 py-2 text-cv-text">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-cv-primary-subtle text-cv-primary text-[11px] font-bold flex items-center justify-center">SL</div>
+<span class="font-label-md text-label-md">Sarah Lin</span>
+</div>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-primary hover:bg-cv-surface" title="Download">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-primary hover:bg-cv-surface" title="Share Key">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface" title="More Options">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 4: quic_multipath_architecture_rfc.md -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150 group">
+<td class="px-4 py-2 text-center">
+<input class="w-4 h-4 rounded border-cv-border-strong text-cv-primary focus:ring-cv-primary" type="checkbox"/>
+</td>
+<td class="px-4 py-2 font-medium text-cv-text">
+<div class="flex items-center gap-3">
+<span class="p-1.5 rounded bg-cv-surface-muted text-cv-text">
+<span class="material-symbols-outlined text-[16px]">code</span>
+</span>
+<span class="font-code-md text-code-md font-medium group-hover:text-cv-primary transition-colors duration-150">quic_multipath_architecture_rfc.md</span>
+</div>
+</td>
+<td class="px-4 py-2 text-cv-text-muted font-label-sm text-label-sm">
+                  Markdown
+                </td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label-xs font-label-xs font-semibold bg-cv-surface-muted text-cv-text-muted border border-cv-border">
+<span class="material-symbols-outlined text-[12px]">public</span>
+<span>Public-Read</span>
+</span>
+</td>
+<td class="px-4 py-2 text-cv-text font-code-md text-[13px]">320 KB</td>
+<td class="px-4 py-2 text-cv-text-muted font-body-sm text-body-sm">May 10</td>
+<td class="px-4 py-2 text-cv-text">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-cv-primary-subtle text-cv-primary text-[11px] font-bold flex items-center justify-center">MV</div>
+<span class="font-label-md text-label-md">Marcus Vance</span>
+</div>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-primary hover:bg-cv-surface" title="Download">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-primary hover:bg-cv-surface" title="Share Key">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface" title="More Options">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 5: master_service_level_agreement_v2.pdf -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150 group">
+<td class="px-4 py-2 text-center">
+<input class="w-4 h-4 rounded border-cv-border-strong text-cv-primary focus:ring-cv-primary" type="checkbox"/>
+</td>
+<td class="px-4 py-2 font-medium text-cv-text">
+<div class="flex items-center gap-3">
+<span class="p-1.5 rounded bg-cv-danger-subtle text-cv-danger">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+</span>
+<span class="font-code-md text-code-md font-medium group-hover:text-cv-primary transition-colors duration-150">master_service_level_agreement_v2.pdf</span>
+</div>
+</td>
+<td class="px-4 py-2 text-cv-text-muted font-label-sm text-label-sm">
+                  PDF
+                </td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label-xs font-label-xs font-semibold bg-cv-primary-subtle text-cv-primary border border-cv-primary/20">
+<span class="material-symbols-outlined text-[12px]">visibility_off</span>
+<span>Confidential</span>
+</span>
+</td>
+<td class="px-4 py-2 text-cv-text font-code-md text-[13px]">3.8 MB</td>
+<td class="px-4 py-2 text-cv-text-muted font-body-sm text-body-sm">May 08</td>
+<td class="px-4 py-2 text-cv-text">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-cv-surface-muted text-cv-text-muted text-[11px] font-bold flex items-center justify-center">LE</div>
+<span class="font-label-md text-label-md">Legal Enclave</span>
+</div>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-primary hover:bg-cv-surface" title="Download">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-primary hover:bg-cv-surface" title="Share Key">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface" title="More Options">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 6: q1_financial_egress_report.xlsx -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150 group">
+<td class="px-4 py-2 text-center">
+<input class="w-4 h-4 rounded border-cv-border-strong text-cv-primary focus:ring-cv-primary" type="checkbox"/>
+</td>
+<td class="px-4 py-2 font-medium text-cv-text">
+<div class="flex items-center gap-3">
+<span class="p-1.5 rounded bg-cv-success-subtle text-cv-success">
+<span class="material-symbols-outlined text-[16px]">grid_on</span>
+</span>
+<span class="font-code-md text-code-md font-medium group-hover:text-cv-primary transition-colors duration-150">q1_financial_egress_report.xlsx</span>
+</div>
+</td>
+<td class="px-4 py-2 text-cv-text-muted font-label-sm text-label-sm">
+                  Excel
+                </td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label-xs font-label-xs font-semibold bg-cv-danger-subtle text-cv-danger border border-cv-danger/20">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+<span>Restricted</span>
+</span>
+</td>
+<td class="px-4 py-2 text-cv-text font-code-md text-[13px]">12.4 MB</td>
+<td class="px-4 py-2 text-cv-text-muted font-body-sm text-body-sm">May 02</td>
+<td class="px-4 py-2 text-cv-text">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-cv-surface-muted text-cv-text-muted text-[11px] font-bold flex items-center justify-center">FD</div>
+<span class="font-label-md text-label-md">Finance Desk</span>
+</div>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-primary hover:bg-cv-surface" title="Download">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-primary hover:bg-cv-surface" title="Share Key">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface" title="More Options">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination & Index Status Footer -->
+<div class="p-3 bg-cv-surface-muted border-t border-cv-border flex items-center justify-between text-cv-text-muted text-label-sm font-label-sm">
+<div class="flex items-center gap-2">
+<span>Showing 1 to 6 of 142 documents</span>
+<span class="text-cv-text-subtle">•</span>
+<span class="text-cv-success font-medium inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-success"></span>
+              All SHA-256 Hashes Verified
+            </span>
+</div>
+<div class="flex items-center gap-1">
+<button class="h-8 px-2 rounded border border-cv-border bg-cv-surface text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<button class="h-8 w-8 rounded border border-cv-primary bg-cv-primary-subtle text-cv-primary font-medium text-center">
+              1
+            </button>
+<button class="h-8 w-8 rounded border border-cv-border bg-cv-surface text-cv-text hover:bg-cv-surface-hover text-center">
+              2
+            </button>
+<button class="h-8 w-8 rounded border border-cv-border bg-cv-surface text-cv-text hover:bg-cv-surface-hover text-center">
+              3
+            </button>
+<span class="px-1 text-cv-text-muted">...</span>
+<button class="h-8 w-8 rounded border border-cv-border bg-cv-surface text-cv-text hover:bg-cv-surface-hover text-center">
+              24
+            </button>
+<button class="h-8 px-2 rounded border border-cv-border bg-cv-surface text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

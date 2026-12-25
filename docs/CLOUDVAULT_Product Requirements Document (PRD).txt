@@ -1,0 +1,1858 @@
+================================================================================
+CLOUDVAULT
+Product Requirements Document (PRD)
+Version: 1.1
+Status: Ready for development
+Product type: Web-based cloud storage and file management platform
+Architecture: Full-stack, API-driven application
+Primary currency: Kenyan Shilling (KES)
+================================================================================
+
+--------------------------------------------------------------------------------
+TABLE OF CONTENTS
+--------------------------------------------------------------------------------
+ 1. Product Overview
+ 2. Technology Stack
+ 3. Application Structure
+ 4. User Roles and Permissions
+ 5. Authentication and Account Management
+ 6. Dashboard
+ 7. File Management System
+ 8. File Sharing
+ 9. Subscription and Storage Plans
+10. Mock Payment System
+11. Notifications
+12. Administration Dashboard
+13. Database Design
+14. API Requirements
+15. Frontend Pages and Navigation
+16. UI/UX and Visual Design Requirements
+17. Security Requirements
+18. Background Jobs and Automation
+19. Testing Requirements
+20. Development Roadmap
+21. Non-Functional Requirements
+22. Environment Configuration
+23. Definition of Done
+24. Final Product Acceptance Criteria
+25. Mandatory Instructions to the Development Agent
+
+================================================================================
+1. PRODUCT OVERVIEW
+================================================================================
+
+1.1 Introduction
+CloudVault is a secure, modern cloud storage platform that allows individuals
+and businesses to upload, store, organize, manage, retrieve, and share their
+digital files through a web-based interface.
+
+The platform will provide a centralized environment for managing digital assets,
+monitoring storage consumption, controlling access to files, and upgrading
+storage capacity through subscription plans.
+
+CloudVault should deliver a professional user experience comparable to
+established cloud storage platforms while maintaining its own recognizable
+identity.
+
+1.2 Product Vision
+Build a reliable and scalable cloud storage platform that makes digital file
+management simple, secure, and accessible.
+
+CloudVault should eventually support individual users, professionals, teams,
+and businesses.
+
+1.3 Target Audience
+1. Individual users who need secure personal cloud storage.
+2. Students who need to store academic documents.
+3. Freelancers and professionals managing work files.
+4. Small businesses requiring centralized file storage.
+5. Organizations requiring controlled access to digital resources.
+
+1.4 Core Value Proposition
+CloudVault enables users to:
+- Store files securely online.
+- Access files from different devices.
+- Organize files into folders.
+- Download and manage stored files.
+- Share files through controlled links.
+- Monitor storage usage.
+- Upgrade storage capacity when necessary.
+- Recover deleted files from Trash within the retention period.
+
+1.5 Product Objectives
+- Deliver a functional cloud storage platform.
+- Provide secure authentication and authorization.
+- Implement reliable file upload, download, and deletion.
+- Implement subscription-based storage limits.
+- Provide an extensible mock payment system.
+- Deliver a polished, responsive dashboard.
+- Establish a maintainable architecture for future development.
+
+1.6 Scope Boundaries (v1.0)
+In scope for v1.0:
+- Single-user-owned files and folders (no user-to-user direct sharing in v1).
+- Public share links (read-only, optional password, optional expiry).
+- Public share links for files only (not folders).
+- Local filesystem storage via a storage-service abstraction.
+- Mock payments only (no real payment gateway).
+- English-only interface.
+- Light theme only.
+- Single active subscription per user.
+- Email verification required before first login.
+- In-app notifications only (email notifications behind an abstraction).
+
+Out of scope for v1.0:
+- File versioning.
+- File copy.
+- Folder move.
+- User-to-user sharing or team workspaces.
+- Real-time collaboration or concurrent editing.
+- Resumable / chunked uploads.
+- Server-side thumbnail generation for videos and PDFs.
+- Dark mode.
+- Internationalization / localization.
+- Native mobile applications.
+- WebSocket / SSE notifications (polling only).
+- Admin impersonation.
+- Refunds.
+- Malware scanning.
+- Multi-region deployment.
+
+Any request to move an item from "out of scope" to "in scope" requires an
+explicit amendment to this document.
+
+1.7 Glossary
+- Active file: A file with status = ACTIVE.
+- Trashed file: A file with status = TRASHED and non-null deletedAt.
+- Permanently deleted file: A file row removed and whose physical object is
+  removed.
+- Over-quota state: storageUsedBytes > storageLimitBytes for the user's plan.
+- Root: The logical location where folderId = null.
+- Owner: The User whose id equals a resource's userId.
+- Storage service: The abstraction responsible for persisting and retrieving
+  physical file objects.
+- Storage key: The server-generated, opaque identifier used by the storage
+  service to locate an object. Never exposed to clients.
+- Quota lock: A database-level lock (row lock on User) held for the duration
+  of a quota-affecting transaction.
+
+================================================================================
+2. TECHNOLOGY STACK
+================================================================================
+
+2.1 Frontend
+React              - UI development
+TypeScript         - Type safety
+Vite               - Development and build tooling
+Tailwind CSS       - Styling
+React Router       - Client-side routing
+TanStack Query     - API state and caching
+Zustand            - Lightweight global client state
+React Hook Form    - Form management
+Zod                - Frontend validation
+Lucide React       - Consistent iconography
+Recharts           - Dashboard analytics
+
+2.2 Backend
+Node.js            - Runtime
+Express.js         - REST API
+TypeScript         - Type safety
+Prisma ORM         - Database access
+PostgreSQL         - Primary database
+Zod                - Request validation
+bcrypt             - Password hashing
+JWT                - Authentication tokens
+Multer             - Multipart upload handling
+Helmet             - HTTP security headers
+CORS               - Cross-origin configuration
+express-rate-limit - Rate limiting
+Pino               - Structured logging
+
+2.3 Infrastructure and Supporting Technologies
+Docker             - Development environment
+Docker Compose     - PostgreSQL and supporting services
+Redis (optional)   - Caching and background job infrastructure
+BullMQ             - Future background processing
+Vitest             - Unit and frontend testing
+Supertest          - API integration testing
+Playwright         - End-to-end testing
+Git                - Version control
+GitHub Actions     - CI/CD
+
+2.4 File Storage
+Initial implementation:
+- Store files on the server filesystem.
+- Keep physical files outside the public frontend directory.
+- Store file metadata in PostgreSQL.
+- Generate unique storage filenames.
+- Never expose internal storage paths to clients.
+- Implement a storage service abstraction.
+
+v1.0 Deployment Constraint: Because v1.0 uses the local filesystem for
+storage, the API must be deployed on a host with a persistent volume and a
+single writer instance. The v1.0 deployment target is a single container/VM
+backed by a persistent disk mounted at UPLOAD_DIR. Horizontal scaling of the
+API is not supported until an object-storage backend is introduced. This
+constraint must be documented in docs/architecture.md before any deployment
+work begins.
+
+Future implementation:
+- AWS S3.
+- Cloudflare R2.
+- MinIO.
+- Other S3-compatible storage providers.
+
+2.5 Storage Service Interface
+interface StorageService {
+  put(key: string, stream: Readable, opts?: { contentType?: string }): Promise<void>;
+  get(key: string): Promise<{ stream: Readable; size: number; contentType?: string }>;
+  stat(key: string): Promise<{ size: number; exists: boolean }>;
+  delete(key: string): Promise<void>;
+  exists(key: string): Promise<boolean>;
+}
+
+Rules:
+- key is always server-generated. Clients never supply a storage key.
+- get returns a stream; the API must pipe it to the response, not buffer it.
+- delete is idempotent.
+- The storage service never knows about users, ownership, or HTTP.
+
+2.6 Architecture
+Backend is the source of truth for authentication, permissions, storage
+consumption, subscriptions, and file metadata. The frontend must never
+independently determine whether an operation is authorized.
+
+================================================================================
+3. APPLICATION STRUCTURE
+================================================================================
+
+Monorepo using npm workspaces:
+cloudvault/
+  apps/web/         React + Vite + TS frontend
+  apps/api/         Express + Prisma + TS backend
+    prisma/schema.prisma
+    prisma/migrations/
+    prisma/seed.ts
+    src/{config,controllers,middleware,routes,services,repositories,
+         validators,utils,types,jobs,app.ts,server.ts}
+  packages/shared/  types/ schemas/ constants/
+  infrastructure/   docker/ scripts/
+  docs/             architecture.md api.md database.md design-system.md
+  .env.example
+  .gitignore
+  AGENTS.md
+  docker-compose.yml
+  package.json
+  README.md
+
+The shared package is consumed as TypeScript source via path aliases and built
+at deploy time; it is never duplicated.
+
+AGENTS.md must contain, at minimum:
+- A short summary of the product.
+- The approved technology stack and versions.
+- Install, lint, typecheck, test, and run commands for each app.
+- The rule that this PRD is the source of truth.
+- The rule that phases are implemented in order and verified before the next.
+- The rule that documentation is updated as decisions are made.
+- The rule to report completed work, changed files, tests, outstanding issues,
+  and next milestone after each phase.
+
+================================================================================
+4. USER ROLES AND PERMISSIONS
+================================================================================
+
+4.1 Roles
+User:
+- Manage their own account.
+- Upload and manage personal files.
+- Create folders.
+- Manage favorites.
+- Manage Trash.
+- Purchase subscriptions.
+- Share files.
+- View their subscription and storage usage.
+
+Admin:
+- Access administrative dashboard.
+- View registered users.
+- Manage subscription plans.
+- View subscription records.
+- Review mock payment transactions.
+- Manage users and account status.
+- View platform-level storage statistics.
+- Review system activity.
+
+Administrative privileges must be enforced by backend middleware. A USER-role
+access token must receive 403 FORBIDDEN on every /api/v1/admin/* route; this is
+a required integration test.
+
+4.2 Admin Bootstrapping
+The first administrator is created by prisma/seed.ts. The seed reads
+ADMIN_EMAIL, ADMIN_USERNAME, and ADMIN_PASSWORD from the environment, creates
+the admin user if it does not already exist, and never overwrites an existing
+user's role. Seed is idempotent. Subsequent admin promotion is performed only
+by an existing admin via PATCH /api/v1/admin/users/:id/role.
+
+If ADMIN_EMAIL and ADMIN_PASSWORD are absent in production, the API must refuse
+to start and log a clear error.
+
+================================================================================
+5. AUTHENTICATION AND ACCOUNT MANAGEMENT
+================================================================================
+
+5.1 Registration
+Fields: Full name, username, email, password, password confirmation.
+
+Requirements:
+- Validate email uniqueness (case-insensitive; store normalized lowercase).
+- Validate username uniqueness (case-insensitive; store normalized lowercase).
+- Hash passwords using bcrypt with cost factor 12 or higher.
+- Never store plaintext passwords.
+- Issue secure authentication cookies.
+- Return a clear response after registration.
+
+Email verification is required before first login. Registration creates a User
+with status = PENDING_VERIFICATION. A verification token (hashed) is stored and
+a verification link is sent through the notification service abstraction. The
+token is single-use and expires after 24 hours. Clicking the link sets
+status = ACTIVE and returns the user to login. Unverified accounts cannot log in.
+
+5.2 Login
+Authenticate using email or username and password.
+
+Requirements:
+- Validate credentials.
+- Generate authentication tokens.
+- Use HTTP-only cookies.
+- Apply secure cookie settings in production.
+- Support token expiration.
+- Protect against brute-force login attempts.
+
+Brute-force policy: Allow 5 failed attempts per identifier (email or username)
+per 15 minutes. On the 6th attempt, return 429 TOO_MANY_ATTEMPTS and require a
+cooldown of 15 minutes. Failed attempts are counted per identifier and per IP
+independently. Successful login clears the identifier counter.
+
+Cookie policy:
+- Access token cookie: HttpOnly, SameSite=Lax, Secure in production, Path=/,
+  Max-Age = ACCESS_TOKEN_EXPIRES_IN.
+- Refresh token cookie: HttpOnly, SameSite=Strict, Secure in production,
+  Path=/api/v1/auth, Max-Age = REFRESH_TOKEN_EXPIRES_IN.
+- CSRF: double-submit CSRF token. Token in non-HttpOnly cookie cv_csrf,
+  echoed in X-CSRF-Token header. Mismatched/missing tokens receive
+  403 CSRF_FAILURE.
+
+Authentication architecture:
+- Short-lived access token.
+- Rotating refresh token.
+- Refresh-token storage using hashed tokens in the database.
+- Refresh-token revocation on logout.
+- Refresh-token rotation with reuse detection.
+
+Reuse detection: A refresh token already rotated that is presented again
+revokes all refresh tokens in the same rotation family, logs the user out, and
+creates a SECURITY_ALERT notification.
+
+Password change revokes all refresh tokens and invalidates the current access
+token on next request.
+
+Suspended accounts: Every authenticated request re-reads the user's status. A
+user with status = SUSPENDED or status = DELETED receives 403 ACCOUNT_INACTIVE
+even if the JWT is otherwise valid.
+
+Session management: v1.0 supports multiple concurrent sessions (no cap).
+"Logout all devices" via POST /auth/logout-all revokes every refresh token.
+
+5.3 Password Recovery
+- Forgot password endpoint.
+- Password reset request.
+- Secure reset token.
+- Token expiration.
+- Password reset confirmation.
+
+Reset tokens are single-use, hashed at rest, and expire after 1 hour. A
+successful reset revokes all refresh tokens. Forgot-password always returns the
+same generic response regardless of whether the email exists. Dev email may use
+Mailhog; production supports SMTP.
+
+5.4 Account Management
+- View profile information.
+- Update full name and username.
+- Change email through verification.
+- Change password.
+- Upload a profile picture.
+- View account creation date.
+- Delete account via secure confirmation.
+
+Email change flow: Pending email + verification token; applied only after token
+confirmed; old email receives notification of pending change.
+
+Avatar upload: max 2 MB; JPEG/PNG/WebP only. Stored via storage service, served
+via authenticated endpoint; keys never exposed.
+
+Account deletion: Requires password confirmation and typing the username.
+status -> DELETED; refresh tokens revoked; share links revoked; files and
+folders soft-deleted. A background job permanently purges files and metadata 30
+days after deletion. Payment records retained as financial records, anonymized
+(user link replaced with tombstone marker) rather than deleted. Documented in
+privacy/data-retention section of docs/architecture.md.
+
+Username change: at most once every 30 days. Existing share links use tokens
+and are unaffected.
+
+================================================================================
+6. DASHBOARD
+================================================================================
+
+6.1 Dashboard Overview
+Display:
+- Welcome message.
+- Current subscription plan.
+- Total storage capacity.
+- Used storage.
+- Available storage.
+- Storage usage visualization.
+- Recently uploaded files.
+- Recent activity.
+- Quick upload action.
+- Quick access to folders and favorites.
+
+Storage usage must come from backend calculations.
+
+6.2 Storage Visualization
+Progress indicator showing used / total and available. Backend authoritative.
+
+6.3 Recent Activity (recorded events)
+- File uploaded.
+- File downloaded.
+- File renamed.
+- File moved.
+- File deleted.
+- File restored.
+- Folder created.
+- Subscription upgraded.
+
+6.4 Over-Quota State
+When storageUsedBytes > storageLimitBytes, persistent over-quota banner with
+explanation and upgrade CTA. Uploads blocked. Downloads, deletions, and restores
+(that do not exceed quota) remain available.
+
+================================================================================
+7. FILE MANAGEMENT SYSTEM
+================================================================================
+
+7.1 File Upload
+Users may upload documents, images, audio, video, archives, and permitted
+other types.
+
+Concrete limits (v1.0):
+- Maximum single file size: 100 MB (MAX_FILE_SIZE=104857600). Per-file cap
+  regardless of plan.
+- Maximum files per single upload request: 10.
+- Allowed extensions (allowlist, case-insensitive): pdf doc docx xls xlsx
+  ppt pptx txt md csv jpg jpeg png gif webp svg mp3 wav ogg mp4 webm mov
+  zip rar 7z tar gz.
+- Blocked regardless of extension: anything whose validated MIME signature
+  is application/x-msdownload, application/x-executable, application/x-sh,
+  or whose extension is in exe bat cmd sh js mjs ts html htm php py rb jar
+  app dll msi vbs.
+- SVG uploads are accepted but always served with
+  Content-Disposition: attachment and X-Content-Type-Options: nosniff. Inline
+  SVG rendering is not permitted.
+
+Requirements:
+- Multipart uploads.
+- Configurable maximum file size.
+- File extension validation.
+- MIME-type validation.
+- File signature verification where appropriate.
+- Unique internal storage filenames.
+- Original filename preservation.
+- Ownership association.
+- Storage quota verification.
+- Upload progress indicator.
+- Clear upload errors.
+
+The backend must reject uploads exceeding the user's remaining storage
+capacity.
+
+Quota enforcement mechanism (mandatory):
+Every upload, restore, and any other operation that increases
+storageUsedBytes MUST execute inside a database transaction that begins with
+SELECT ... FOR UPDATE on the owning User row. User.storageUsedBytes is a
+denormalized BIGINT column maintained transactionally alongside file rows.
+On any failure after reservation, the reservation is rolled back in the same
+transaction. The following invariant must hold at all times:
+
+  storageUsedBytes == SUM(size) of files where
+    status IN ('ACTIVE','TRASHED') and userId = user.id
+
+A nightly reconciliation job recomputes storageUsedBytes and logs (does not
+auto-correct in v1.0) any drift; the log entry raises an alert.
+
+Never trust the filename, MIME type, or size supplied by the browser. The
+backend determines authoritative size from the received stream.
+
+Duplicate filename policy: Uploading a file whose name already exists in the
+target folder (or root) for the same user is rejected with
+409 FILE_NAME_CONFLICT. The frontend must offer "keep both" (which generates
+name (1).ext, name (2).ext, ...) by re-submitting with the resolved name. The
+backend does not silently rename.
+
+Upload interruption: If a request is aborted, the API must clean up any
+partially written object and release the quota reservation. A startup and
+hourly reconciliation job detects orphaned objects (objects in storage without
+a matching File row) and orphaned File rows without a matching object, logging
+both for operator review. Orphan objects older than 24 hours may be deleted
+automatically.
+
+Virus scanning: Out of scope for v1.0; documented as a pre-production
+requirement.
+
+7.2 File Categories
+Documents / Images / Videos / Audio / Archives / Others.
+Category is derived from the validated MIME type at upload time and stored on
+the File row (enum). Not derived on the fly.
+
+7.3 File Listing
+Users can view all files, by category, recent, search, sort, filter, and
+switch between grid and list views.
+
+Sorting: name, date uploaded, file size, file type.
+
+Pagination: All list endpoints accept ?page (default 1) and ?pageSize (default
+25, max 100). Envelope:
+  { success, data: [...],
+    meta: { page, pageSize, total, totalPages } }
+
+Filters: ?folderId, ?category, ?favorite=true,
+?sort=name|createdAt|size|mimeType, ?dir=asc|desc.
+Unknown filter values return 400 VALIDATION_ERROR.
+
+Search: ?q= performs case-insensitive substring on originalName via ILIKE with
+escaped wildcards. v1.0 covers active files only (not Trash) and does not
+search folder names or file contents. Paginated.
+
+7.4 File Actions
+- Preview (when supported).
+- Download.
+- Rename.
+- Move.
+- Add to Favorites.
+- Remove from Favorites.
+- Move to Trash.
+- View file details.
+
+Bulk actions (multi-select) are out of scope for v1.0. The frontend must not
+present a multi-select UI in v1.0.
+
+7.5 File Preview
+Supported in-browser previews:
+- Images: JPG, PNG, GIF, WebP.
+- PDFs: embedded viewer.
+- Audio: native audio player.
+- Videos: native video player.
+- Other formats: offer download.
+
+Preview and download endpoints verify ownership or valid sharing permissions.
+
+Preview endpoint: GET /files/:id/preview streams with stored Content-Type,
+Content-Length, Content-Disposition: inline; filename*=UTF-8''<encoded>,
+X-Content-Type-Options: nosniff. Download endpoint uses attachment; filename*.
+Both support Range (206 Partial Content) and ETag (checksum) with If-None-Match
+(304).
+
+7.6 Rename Files
+Rename without changing internal storage filename.
+
+Rules: After Unicode NFC normalization, name must be 1-255 chars, must not
+contain /, \, null bytes, or control chars, must not be . or .., and must not
+consist solely of whitespace. Extension may change; backend re-validates
+extension and MIME signature; if conflict, 400 EXTENSION_MISMATCH. Renaming to
+an existing name in the same folder returns 409 FILE_NAME_CONFLICT.
+
+Case sensitivity: folder-level name uniqueness is enforced case-insensitively.
+
+Optimistic concurrency: PATCH /files/:id accepts X-Expected-Updated-At ISO
+timestamp; mismatch returns 409 CONFLICT_STALE. Frontend must send this header
+on rename and move.
+
+7.7 Folders
+Users can create, rename, delete, open folders; move files into/between
+folders. Move folders is out of scope in v1.0.
+
+Rules:
+- Nested folders; max depth 20; deeper returns 400 FOLDER_DEPTH_EXCEEDED.
+- Enforce ownership.
+- Prevent circular relationships.
+- Prevent duplicate folder names within the same parent (case-insensitive).
+- Handle folder deletion according to rules below.
+
+Folder deletion rules:
+- Soft delete. Folder and all descendant folders receive deletedAt.
+- All active files directly in the folder move to status=TRASHED with deletedAt
+  set and folderId preserved for restore.
+- Active files in descendant folders follow the same rule.
+- Trashed files remain associated with their trashed folder.
+- Restore of a file whose ancestor folder is still trashed is rejected with
+  409 ANCESTOR_TRASHED.
+- Permanent delete of a folder requires it to be empty of active and trashed
+  descendants; otherwise 409 FOLDER_NOT_EMPTY.
+
+Root: no Folder row. folderId = null means root.
+
+Folder aggregate display: computed on read; no denormalized counters in v1.0.
+
+7.8 Favorites
+- A file can be favorited once per user (unique constraint).
+- Users can remove favorites.
+- Displayed separately.
+- Favoriting must not duplicate the physical file.
+- Favorite status persists across restarts.
+
+Favoriting a trashed file returns 409 FILE_TRASHED. Trashed favorited files
+are hidden from Favorites until restored.
+
+7.9 Trash and Recovery
+Deletion is a soft delete.
+
+Retention: 30 days (TRASH_RETENTION_DAYS=30), configurable.
+
+Restore semantics:
+- Original folder exists and is not trashed -> restore to that folder.
+- Original folder trashed -> 409 ANCESTOR_TRASHED.
+- Original folder permanently deleted -> restore to root (folderId = null).
+- Name conflict in target folder -> 409 FILE_NAME_CONFLICT; frontend offers
+  "restore as new name".
+- Restoring does not change storageUsedBytes (trashed files already counted).
+
+Purge semantics:
+- Hourly job, idempotent, purges files whose deletedAt is older than
+  TRASH_RETENTION_DAYS.
+- Deletes DB row and storage object. If storage deletion fails, retry with
+  exponential backoff; do not delete DB row until object is gone.
+- Decrement storageUsedBytes inside a transaction with the same quota lock.
+- Never delete a file whose status is ACTIVE.
+
+Empty Trash: explicit UI confirmation; API uses the same purge path.
+
+In-progress protection: A file being downloaded is not purged mid-stream. File
+lock table or Redis lock is acceptable.
+
+Pre-purge notification: In-app notification 3 days before purge.
+
+Trashed files count toward storage. Trash view shows deletedAt and days
+remaining.
+
+Storage accounting invariants:
+- Files in Trash continue consuming storage.
+- Restored files retain their previous metadata.
+- Permanently deleted files release their storage allocation.
+- Cleanup jobs must not delete active files.
+
+================================================================================
+8. FILE SHARING
+================================================================================
+
+Users can generate shareable links.
+
+Requirements:
+- Generate cryptographically random sharing tokens.
+- Optional password protection.
+- Optional expiration dates.
+- Revocation.
+- Read-only sharing.
+- Track download counts.
+- Access logging.
+- Sharing permissions independent of account ownership.
+- Internal storage paths never exposed in share URLs.
+
+v1.0 scope: Only files can be shared. Folders cannot. "Shared with me" nav is
+removed for v1.0 because there is no user-to-user sharing model.
+
+Token lifecycle: Plaintext token returned once at creation. DB stores only
+tokenHash. UI must instruct user to copy now; link cannot be recovered, only
+revoked and recreated.
+
+Password protection: GET /api/v1/shares/:token returns 401
+SHARE_PASSWORD_REQUIRED when set. POST /api/v1/shares/:token/verify returns a
+15-minute share session token in HttpOnly cookie scoped to that share. Password
+attempts are rate-limited to 5 per minute per share and per IP.
+
+Expiry: Expired links return 410 SHARE_EXPIRED on the public page. Revoked
+links return 404 SHARE_NOT_FOUND.
+
+Download counting: downloadCount incremented atomically in the same transaction
+that checks downloadLimit. Reaching the limit mid-download does not abort the
+current stream; subsequent requests return 410 SHARE_DOWNLOAD_LIMIT_REACHED.
+Limits apply to /shares/:token/download; previews do not count.
+
+File deletion: Permanent delete cascades to share links. Trashing disables
+shares (isActive = false); restoring re-enables them.
+
+Access logging: Every public share access records a ShareAccessLog row (IP
+hash, UA hash, action, timestamp). Retention: 90 days.
+
+================================================================================
+9. SUBSCRIPTION AND STORAGE PLANS
+================================================================================
+
+9.1 Plan Structure
+Plan         Storage  Monthly (KES)  Yearly (KES)
+Free         500 MB   0              0
+Starter      2 GB     300            3,000
+Professional 10 GB    1,000          10,000
+Business     30 GB    2,500          25,000
+
+Values are the v1.0 defaults seeded by prisma/seed.ts. Live in Plan table;
+administrators can edit. Frontend must never hardcode these values. "Free plan
+storage configurable" is resolved to 500 MB for v1.0.
+
+9.2 Currency
+All subscription pricing uses KES.
+
+9.3 Pricing Configuration
+Support:
+- Monthly billing.
+- Yearly billing.
+- Plan-specific pricing.
+- Promotional pricing in the future.
+- Active/inactive plans.
+
+Free plan is available without payment and is never charged.
+
+Money representation: All monetary columns are Decimal(12,2) in PostgreSQL,
+surfaced as strings in JSON to avoid floating-point loss. Currency is KES.
+
+9.4 Subscription Logic
+Users can view plans, current plan, upgrade, downgrade, view status, billing
+history, payment history, cancel subscription.
+
+States: Active, Pending, Expired, Cancelled, Suspended.
+
+One active subscription per user: enforced by partial unique index on (userId)
+WHERE status = 'ACTIVE'.
+
+Free plan representation: New users are created with an implicit Free
+subscription. On registration, a Subscription row is created with planId = free
+plan id, status = ACTIVE, billingInterval = MONTHLY, startDate = now,
+endDate = null. GET /subscriptions/me always returns a subscription.
+
+Upgrade semantics: Immediate. New plan's storageLimitBytes applied at payment
+confirmation. Proration NOT supported in v1.0: full price of new plan for the
+remainder of the current billing period; previous plan's unused time is not
+credited. Stated explicitly in checkout UI.
+
+Downgrade semantics: Effective at end of current billing period. endDate set;
+scheduled job activates new plan at endDate. Until then user keeps the higher
+limit. If over quota after downgrade, over-quota state applies.
+
+Cancellation semantics: "Do not renew". Stays ACTIVE until endDate, then job
+transitions to CANCELLED and reverts to Free. cancelledAt records request time.
+
+Expiry: Reaching endDate without renewal -> EXPIRED, created Free subscription.
+Over-quota state applies if applicable.
+
+Grace period: v1.0 has none. Expiry is immediate at endDate.
+
+9.5 Storage Enforcement
+The backend enforces plan limits.
+
+Error: 413 STORAGE_QUOTA_EXCEEDED with { requiredBytes, availableBytes }.
+
+Downgrades never silently delete files.
+
+Over-quota state is derived: storageUsedBytes > storageLimitBytes. Restores
+that would push usage over the limit are blocked with 413 STORAGE_QUOTA_EXCEEDED.
+
+================================================================================
+10. MOCK PAYMENT SYSTEM
+================================================================================
+
+The initial implementation simulates payment transactions without charging
+real money.
+
+10.1 Payment Workflow
+1. User selects a plan.
+2. Frontend submits checkout request.
+3. Backend verifies plan and calculates amount.
+4. Backend creates pending payment transaction.
+5. Mock payment service simulates payment.
+6. Payment succeeds or fails.
+7. Backend verifies result.
+8. Subscription activated only after successful payment.
+9. User receives transaction reference.
+10. Payment history is updated.
+
+Idempotency: POST /subscriptions/checkout and POST /payments/mock/complete
+require Idempotency-Key header. Same key returns same result for 24 hours.
+Reused keys with different body return 409 IDEMPOTENCY_CONFLICT.
+
+Checkout session: A Payment row with status = PENDING acts as the checkout
+session. 15-minute expiresAt. Mock endpoints operate on a pending payment by
+transactionReference. Expired payment returns 410 PAYMENT_EXPIRED.
+
+Activation transaction: Activating subscription, flipping payment status,
+creating notification, and logging activity occur in a single database
+transaction that takes the quota lock on the user.
+
+10.2 Mock Payment Outcomes
+Successful, failed, cancelled, pending, expired.
+
+The frontend provides a realistic checkout interface.
+The backend controls payment outcomes. The frontend cannot declare payment
+successful and activate a subscription.
+
+Mock payment routes mounted only when MOCK_PAYMENTS_ENABLED=true. In
+production (NODE_ENV=production), the API refuses to start if
+MOCK_PAYMENTS_ENABLED=true. Mock transactions tagged provider = 'MOCK' and
+labeled "Simulated" in every UI surface.
+
+10.3 Future Payment Integration
+Payment service designed around a provider abstraction.
+Potential future integrations: M-Pesa Daraja, Pesapal, Flutterwave.
+Payment credentials never committed to source control.
+Production payment activation depends on verified provider callbacks or
+server-to-server verification, never a frontend redirect.
+
+================================================================================
+11. NOTIFICATIONS
+================================================================================
+
+In-app notification system.
+
+Events:
+- Successful registration.
+- Successful file upload.
+- Storage limit reached.
+- Subscription activated.
+- Payment failed.
+- Subscription expiring.
+- File shared.
+- File restored.
+
+Support read/unread states, mark as read, mark all as read, and notification
+history.
+
+Deduplication: STORAGE_LIMIT_REACHED created at most once per 24 hours per
+user. Other types created per event.
+
+Retention: 90 days; older rows purged by cleanup job.
+
+Delivery: v1.0 polls every 30 seconds. Header icon shows unread count from
+GET /notifications/unread-count. WebSocket/SSE out of scope.
+
+Email notifications available via notification service abstraction.
+
+================================================================================
+12. ADMINISTRATION DASHBOARD
+================================================================================
+
+12.1 Overview
+Display:
+- Total users.
+- Active users.
+- Total files.
+- Total storage consumed.
+- Active subscriptions.
+- Revenue records from mock payment system.
+- Recent platform activity.
+
+All statistics computed from authoritative tables; no placeholder numbers.
+
+12.2 User Management
+- List users.
+- Search users.
+- View account details.
+- View subscription information.
+- View storage usage.
+- Suspend accounts.
+- Reactivate accounts.
+
+Suspend: status = SUSPENDED; refresh tokens revoked immediately; login blocked
+with 403 ACCOUNT_INACTIVE. Files preserved. Reactivate returns to ACTIVE.
+
+12.3 Plan Management
+- Create plans.
+- Edit plan information.
+- Update pricing.
+- Configure storage limits.
+- Activate/deactivate plans.
+- Configure billing intervals.
+
+Plan changes validated and audited.
+
+Audit: Every plan create/update/deactivate writes an AdminAuditLog row with
+acting admin, plan id, before and after values, timestamp. AdminAuditLog is
+separate from user ActivityLog.
+
+Plan changes affecting existing subscribers: If a plan's storageLimitBytes is
+lowered and active subscribers would exceed it, they enter over-quota state on
+their next quota-affecting action. No grandfathering in v1.0. Admin UI warns
+before saving.
+
+Deactivating a plan: A plan with active subscriptions cannot be deleted. Can be
+deactivated (isActive = false); prevents new checkouts; existing subscribers
+unaffected.
+
+12.4 Transaction Management
+- View transactions.
+- Search by transaction reference.
+- Filter by status.
+- View payment details.
+- Review failed transactions.
+
+Mock transactions clearly identifiable as simulated.
+
+================================================================================
+13. DATABASE DESIGN
+================================================================================
+
+PostgreSQL with Prisma ORM.
+
+13.1 Core Models
+User
+  id (UUID)
+  fullName
+  username (unique, lowercase)
+  email (unique, lowercase)
+  passwordHash
+  role (USER | ADMIN)
+  status (PENDING_VERIFICATION | ACTIVE | SUSPENDED | DELETED)
+  storageUsedBytes (BIGINT, denormalized)
+  emailVerifiedAt
+  createdAt
+  updatedAt
+
+RefreshToken
+  id, userId, tokenHash, familyId (UUID), expiresAt, revokedAt, createdAt
+
+EmailVerificationToken
+  id, userId, tokenHash, expiresAt, consumedAt, createdAt
+
+PasswordResetToken
+  id, userId, tokenHash, expiresAt, consumedAt, createdAt
+
+Profile
+  id, userId, avatarStorageKey, bio (max 500 chars), createdAt, updatedAt
+
+File
+  id, userId, folderId (nullable), originalName, storageName, storageKey,
+  mimeType, extension, category (enum), size (BIGINT), checksum (SHA-256 hex),
+  status (ACTIVE | TRASHED), createdAt, updatedAt, deletedAt
+
+Folder
+  id, userId, parentId (nullable), name, depth (int),
+  createdAt, updatedAt, deletedAt
+
+Favorite
+  id, userId, fileId, createdAt
+
+Plan
+  id, name, slug (unique), description, storageLimitBytes (BIGINT),
+  monthlyPrice (Decimal(12,2)), yearlyPrice (Decimal(12,2)),
+  currency (KES), isActive, createdAt, updatedAt
+
+Subscription
+  id, userId, planId, status (ACTIVE | PENDING | EXPIRED | CANCELLED |
+  SUSPENDED), billingInterval (MONTHLY | YEARLY), startDate, endDate,
+  cancelledAt, createdAt, updatedAt
+
+Payment
+  id, userId, subscriptionId (nullable), transactionReference (unique),
+  amount (Decimal(12,2)), currency (KES), provider (MOCK | future),
+  status (PENDING | SUCCEEDED | FAILED | CANCELLED | EXPIRED),
+  paymentMethod (MOCK_CARD | MOCK_MPESA), metadata (JSONB), expiresAt,
+  createdAt, updatedAt
+
+ShareLink
+  id, fileId, userId, tokenHash, passwordHash (nullable), expiresAt
+  (nullable), downloadLimit (nullable), downloadCount (int), isActive,
+  createdAt
+
+ShareAccessLog
+  id, shareLinkId, action, ipHash, userAgentHash, createdAt
+
+ActivityLog
+  id, userId, action, entityType, entityId, metadata (JSONB), createdAt
+
+AdminAuditLog
+  id, adminUserId, action, entityType, entityId, before (JSONB),
+  after (JSONB), createdAt
+
+Notification
+  id, userId, title, message, type, isRead, createdAt
+
+IdempotencyKey
+  key (unique), userId, requestHash, responseBody (JSONB), statusCode,
+  createdAt, expiresAt
+
+13.2 Database Requirements
+- UUID identifiers where appropriate.
+- Foreign-key constraints.
+- Indexes for frequently queried fields.
+- Unique email addresses and usernames.
+- Prevent duplicate favorites.
+- Ensure file ownership is checked.
+- Transactions for multi-record operations.
+- File sizes as BIGINT.
+- Monetary values as PostgreSQL Decimal/Numeric.
+- UTC timestamps.
+- Prisma migrations.
+- Never destructive schema sync in production.
+
+13.3 Storage Accounting
+- Active files count.
+- Trashed files count.
+- Permanently deleted files do not count.
+
+Use transactional quota checks (see §7.1).
+User.storageUsedBytes is the fast-path authoritative value; nightly
+reconciliation recomputes and logs drift.
+
+13.4 Indexes and Constraints (mandatory)
+- User.email unique (lowercase).
+- User.username unique (lowercase).
+- RefreshToken.tokenHash unique.
+- EmailVerificationToken.tokenHash unique.
+- PasswordResetToken.tokenHash unique.
+- ShareLink.tokenHash unique.
+- Payment.transactionReference unique.
+- IdempotencyKey.key unique.
+- Favorite (userId, fileId) unique.
+- Subscription (userId) WHERE status = 'ACTIVE' partial unique index.
+- File (userId, folderId, lower(originalName)) WHERE status = 'ACTIVE'
+  partial unique index.
+- Folder (userId, parentId, lower(name)) WHERE deletedAt IS NULL partial
+  unique index.
+- File (userId, status, createdAt).
+- File (userId, folderId, status).
+- File (deletedAt) for purge job.
+- Notification (userId, isRead, createdAt).
+- ActivityLog (userId, createdAt).
+- ShareAccessLog (shareLinkId, createdAt).
+
+13.5 Cascade Rules (mandatory)
+- User -> File, Folder, Favorite, Notification, RefreshToken,
+  EmailVerificationToken, PasswordResetToken, Profile, ActivityLog:
+  ON DELETE CASCADE, except as noted below.
+- User -> Payment: ON DELETE RESTRICT. Payments anonymized at account
+  deletion rather than deleted.
+- Plan -> Subscription: ON DELETE RESTRICT. Plans with subscriptions cannot
+  be deleted.
+- File -> Favorite, ShareLink, ShareAccessLog: ON DELETE CASCADE.
+- Folder -> File: ON DELETE SET NULL.
+- Subscription -> Payment: ON DELETE SET NULL.
+
+================================================================================
+14. API REQUIREMENTS
+================================================================================
+
+Base URL: /api/v1
+
+14.1 Authentication
+POST   /auth/register
+POST   /auth/verify-email
+POST   /auth/login
+POST   /auth/logout
+POST   /auth/logout-all
+POST   /auth/refresh
+GET    /auth/me
+POST   /auth/forgot-password
+POST   /auth/reset-password
+
+14.2 User
+GET    /users/me
+PATCH  /users/me
+PATCH  /users/me/password
+PATCH  /users/me/email
+POST   /users/me/email/verify
+POST   /users/me/avatar
+DELETE /users/me/avatar
+DELETE /users/me
+GET    /users/me/sessions
+DELETE /users/me/sessions/:id
+
+14.3 Dashboard
+GET /dashboard/overview
+GET /dashboard/activity
+
+14.4 Files
+POST   /files
+GET    /files
+GET    /files/:id
+GET    /files/:id/download
+GET    /files/:id/preview
+PATCH  /files/:id
+PATCH  /files/:id/move
+DELETE /files/:id
+POST   /files/:id/restore
+DELETE /files/:id/permanent
+GET    /files/recent
+GET    /files/search
+
+14.5 Folders
+POST   /folders
+GET    /folders
+GET    /folders/:id
+PATCH  /folders/:id
+DELETE /folders/:id
+DELETE /folders/:id/permanent
+GET    /folders/:id/files
+
+14.6 Favorites
+GET    /favorites
+POST   /favorites/:fileId
+DELETE /favorites/:fileId
+
+14.7 Trash
+GET    /trash
+POST   /trash/:id/restore
+DELETE /trash/:id
+DELETE /trash
+
+14.8 Shares
+POST   /files/:id/share
+GET    /shares
+DELETE /shares/:id
+GET    /shares/:token            (public)
+POST   /shares/:token/verify     (public)
+GET    /shares/:token/download   (public)
+GET    /shares/:token/preview    (public)
+
+14.9 Plans and Subscriptions
+GET    /plans
+GET    /plans/:id
+GET    /subscriptions/me
+POST   /subscriptions/checkout
+POST   /subscriptions/:id/cancel
+GET    /subscriptions/history
+
+14.10 Payments
+POST /payments/mock/complete
+POST /payments/mock/fail
+POST /payments/mock/cancel
+GET  /payments
+GET  /payments/:id
+
+Mock-only endpoints disabled in production.
+
+14.11 Notifications
+GET    /notifications
+GET    /notifications/unread-count
+PATCH  /notifications/:id/read
+PATCH  /notifications/read-all
+DELETE /notifications/:id
+
+14.12 Administration
+GET    /admin/stats
+GET    /admin/users
+GET    /admin/users/:id
+PATCH  /admin/users/:id/status
+PATCH  /admin/users/:id/role
+GET    /admin/plans
+POST   /admin/plans
+PATCH  /admin/plans/:id
+DELETE /admin/plans/:id
+GET    /admin/subscriptions
+GET    /admin/transactions
+GET    /admin/transactions/:id
+GET    /admin/activity
+
+14.13 Operational
+GET /healthz
+GET /readyz
+
+14.14 API Standards
+All endpoints:
+- Validate input using Zod.
+- Return consistent JSON responses.
+- Use appropriate HTTP status codes.
+- Support pagination where necessary.
+- Enforce authentication and ownership.
+- Return structured errors.
+- Avoid exposing stack traces in production.
+
+Success shape:
+{ "success": true, "message": "...", "data": { ... } }
+
+Error shape:
+{ "success": false, "message": "...", "code": "...", "details": { ... } }
+
+Error code catalog (mandatory):
+VALIDATION_ERROR                  400
+UNAUTHENTICATED                   401
+INVALID_CREDENTIALS               401
+EMAIL_NOT_VERIFIED                403
+ACCOUNT_INACTIVE                  403
+CSRF_FAILURE                      403
+FORBIDDEN                         403
+NOT_FOUND                         404
+SHARE_NOT_FOUND                   404
+FILE_NAME_CONFLICT                409
+FOLDER_NOT_EMPTY                  409
+ANCESTOR_TRASHED                  409
+CONFLICT_STALE                    409
+IDEMPOTENCY_CONFLICT              409
+SHARE_EXPIRED                     410
+SHARE_DOWNLOAD_LIMIT_REACHED      410
+PAYMENT_EXPIRED                   410
+FILE_TOO_LARGE                    413
+STORAGE_QUOTA_EXCEEDED            413
+UNSUPPORTED_MEDIA_TYPE            415
+TOO_MANY_ATTEMPTS                 429
+INTERNAL_ERROR                    500
+
+Ownership errors return 404 (not 403) to avoid confirming existence of
+resources owned by other users. Admin routes may return 403 FORBIDDEN for
+role violations.
+
+================================================================================
+15. FRONTEND PAGES AND NAVIGATION
+================================================================================
+
+15.1 Public Pages
+- Landing page.
+- Pricing page.
+- Login.
+- Registration.
+- Email verification.
+- Forgot password.
+- Reset password.
+- Public shared-file access page.
+
+15.2 Authenticated Pages
+- Dashboard.
+- All Files.
+- Recent Files.
+- Favorites.
+- Trash.
+- Documents.
+- Images.
+- Videos.
+- Audio.
+- Folders.
+- File details/preview.
+- Subscription and billing.
+- Notifications.
+- Profile.
+- Account Settings.
+- Security Settings.
+
+Removed for v1.0: "Shared with me".
+
+15.3 Admin Pages
+- Admin Dashboard.
+- User Management.
+- Plan Management.
+- Subscription Management.
+- Transaction Management.
+- Activity Logs.
+- System Settings.
+
+15.4 Navigation Structure
+Sidebar:
+Workspace: Dashboard, My Files, Recent, Favorites, Trash
+Categories: Documents, Images, Videos, Audio
+Account: Storage & Plans, Billing, Notifications, Settings
+
+Sidebar collapsible and responsive.
+
+Header includes: Search, Upload action, Notifications, User profile dropdown.
+
+================================================================================
+16. UI/UX AND VISUAL DESIGN REQUIREMENTS
+================================================================================
+
+This section is mandatory. Do not produce a generic AI-generated SaaS interface.
+
+16.1 Design Direction
+Clean, restrained, editorial interface. Communicates trust, security,
+simplicity, professionalism, organization, reliability. Use established
+products for interaction and layout inspiration, not for direct copying.
+
+16.2 Visual Reference Research
+Inspect at least 4-6 visual references before implementation.
+Suggested: Dropbox (file management, navigation, upload), Google Drive (file
+organization, contextual menus, search), Linear (interface density, typography,
+hierarchy), Notion (sidebar behavior, content organization), Raycast (command
+interactions, search), Stripe Dashboard (financial data presentation, dashboard
+composition).
+Document one specific design principle to adopt from each. Do not clone.
+
+16.3 Anti-AI-Slop Rules
+Do NOT use:
+- Random glowing gradients.
+- Cyberpunk or purple lighting.
+- Unnecessary glassmorphism.
+- Floating 3D shapes.
+- Generic AI-generated decorative illustrations.
+- Excessively rounded cards.
+- Heavy borders around every component.
+- Random decorative diamonds.
+- Unnecessary emojis.
+- Generic three-column feature grids everywhere.
+- Oversized, centered hero sections by default.
+- Excessive whitespace.
+- Inconsistent button designs.
+- Placeholder Lorem Ipsum.
+- Fake dashboard statistics.
+
+Every visual element must have a functional or clearly justified purpose.
+
+16.4 Layout Rules
+8px spacing system: 8, 16, 24, 32, 48, 64 px.
+Consistent layout widths, alignment, component spacing.
+Avoid unnecessary card-in-card nesting.
+Asymmetric and editorial layouts where appropriate, especially on public
+marketing pages.
+Dashboard layouts prioritize information density and usability.
+
+16.5 Typography
+Headings: Manrope. Body: Inter.
+Body 16px baseline. Comfortable line-height. Clear hierarchy. No excessive
+letter spacing. No unnecessary uppercase labels. Consistent font weights.
+
+16.6 Color Palette
+Background     #F8F9FA
+Surface        #FFFFFF
+Primary        #245C4F
+Primary Hover  #19483D
+Text           #202522
+Muted          #737B76
+Border         #E6E9E7
+Danger         #C43D3D
+Success        #247A50
+
+Use CSS variables or Tailwind design tokens. Do not introduce additional
+accent colors without a documented reason.
+
+16.7 Components
+Button, Input, Select, Modal, Dropdown, Tooltip, Toast, Progress bar,
+File card, File table, File icon, Upload dropzone, Context menu, Breadcrumb,
+Pagination, Empty state, Loading skeleton, Confirmation dialog.
+Lucide icons with a consistent stroke weight.
+
+16.8 Responsive Design
+Breakpoints (Tailwind defaults, explicit):
+sm 640px, md 768px, lg 1024px, xl 1280px, 2xl 1536px.
+Sidebar collapses below lg. File tables become card lists below md.
+Context menus become a "..." button below md.
+On mobile: collapse sidebar, keep primary actions accessible, prevent
+horizontal overflow, adapt file tables, ensure workflows remain usable.
+
+16.9 Accessibility
+Target WCAG 2.2 AA.
+- Sufficient color contrast.
+- Keyboard navigation.
+- Visible focus states.
+- Semantic HTML.
+- Accessible form labels.
+- Screen-reader-friendly controls.
+- Appropriate dialog behavior.
+- Reduced-motion support.
+
+Modal/menu behavior: focus trap while open, Esc closes, focus returns to
+trigger on close, aria-modal="true", role="dialog".
+
+Testing: Automated axe check runs on landing, dashboard, files list, and
+pricing page in CI E2E. Failures are blocking.
+
+16.10 Browser Support
+Latest stable Chrome, Edge, Firefox, Safari (desktop and iOS).
+Internet Explorer not supported.
+
+16.11 Session and Error UX
+- Session expiry: failed refresh redirects to /login?returnTo=<path>;
+  login restores intended destination.
+- Over-quota banner: persistent, with upgrade CTA.
+- Upload failure: toast offers Retry; dropzone remains populated.
+- Optimistic updates: favorite toggle and rename may be optimistic; on
+  failure, roll back and show a toast.
+
+================================================================================
+17. SECURITY REQUIREMENTS
+================================================================================
+
+17.1 Authentication Security
+- Hash passwords.
+- Secure HTTP-only cookies.
+- Rotate refresh tokens.
+- Enforce expiration.
+- Logout revocation.
+- Rate-limit authentication endpoints.
+
+17.2 File Security
+- Files stored outside public directories.
+- Server-generated internal filenames.
+- Validate MIME types and signatures.
+- Prevent path traversal.
+- Verify ownership before every file operation.
+- Prevent unauthorized downloads.
+- Prevent IDOR.
+- Enforce file-size restrictions.
+- Consider malware scanning before production deployment.
+
+IDOR test requirement: Every /:id endpoint has an integration test that a
+different user's access token receives 404.
+
+Serving policy: All served files use X-Content-Type-Options: nosniff. HTML and
+SVG never served inline. Content-Disposition uses RFC 5987 encoding for
+non-ASCII filenames.
+
+17.3 API Security
+- Helmet security headers.
+- Strict CORS.
+- Zod validation.
+- Rate limiting.
+- Parameterized DB access via Prisma.
+- Role-based access control.
+- Secure error handling.
+- CSRF protection appropriate to cookie authentication.
+- No secrets in frontend environment variables.
+
+CSP baseline:
+default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:;
+frame-src 'self'; connect-src 'self'; script-src 'self';
+style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';
+frame-ancestors 'none'.
+Any relaxation requires a documented reason.
+
+CORS: Allow only CLIENT_URL. Credentials enabled.
+Methods: GET, POST, PATCH, DELETE.
+Headers: Content-Type, X-CSRF-Token, Idempotency-Key, X-Expected-Updated-At.
+
+Rate limits (baseline):
+- POST /auth/*: 10 requests / 15 minutes / IP.
+- POST /auth/login: 5 failed attempts / 15 min / identifier (see §5.2).
+- POST /shares/:token/verify: 5 / minute / (share, IP).
+- Other authenticated endpoints: 300 requests / minute / user.
+- Other public endpoints: 60 requests / minute / IP.
+
+Env validation: At boot, validate required environment variables with Zod. In
+production, missing or short secrets (JWT_*_SECRET < 32 chars) cause a hard
+startup failure.
+
+17.4 Data Protection
+- HTTPS in production.
+- Never log passwords or raw authentication tokens.
+- Protect sensitive payment metadata.
+- Back up PostgreSQL.
+- Document file and database recovery procedures.
+- Implement account deletion and data retention policies.
+
+Log redaction: Pino redacts paths matching password, token, authorization,
+cookie, x-csrf-token, and any key ending in Secret or Hash.
+
+Backup policy (v1.0): Nightly pg_dump retained 14 days; weekly full backup
+retained 8 weeks. Encrypted, stored off-host. Quarterly restore drill
+documented in docs/architecture.md. RPO: 24 hours. RTO: 4 hours.
+
+================================================================================
+18. BACKGROUND JOBS AND AUTOMATION
+================================================================================
+
+Some operations should not block HTTP requests.
+
+Future-ready job list:
+- Automatic Trash cleanup.
+- Subscription expiration checks.
+- Subscription reminders.
+- File metadata processing.
+- Storage reconciliation.
+- Notification delivery.
+- Expired share-link cleanup.
+
+v1.0 jobs (implemented):
+1. Trash purge (hourly).
+2. Subscription expiry + downgrade activation (hourly).
+3. Orphan object/file reconciliation (nightly, logs only).
+4. Notification retention purge (daily).
+5. Share access log retention purge (daily).
+6. Expired share-link deactivation (daily).
+7. Pre-purge notification creation (daily).
+
+Scheduling: v1.0 runs jobs in-process via a lightweight scheduler that takes a
+Postgres advisory lock so multiple API instances cannot double-run a job. When
+Redis/BullMQ is introduced, jobs migrate without changing their logic.
+
+Idempotency: Every job must be safe to run twice. Each job's contract is
+documented in docs/architecture.md with a test that runs it twice and asserts
+no duplicate side effects.
+
+Graceful shutdown: On SIGTERM, stop accepting new connections, wait up to 30s
+for in-flight requests, then exit. Long-running uploads that cannot finish are
+aborted and their quota reservations rolled back.
+
+================================================================================
+19. TESTING REQUIREMENTS
+================================================================================
+
+19.1 Unit Testing
+- Authentication utilities.
+- Password hashing.
+- Token handling.
+- File validation.
+- Storage calculations.
+- Subscription calculations.
+- Quota enforcement.
+- Payment state transitions.
+- Storage service (filesystem implementation).
+- Name normalization and validation.
+- Idempotency-key hashing.
+
+19.2 Integration Testing
+- Registration and login (including email verification).
+- Protected routes.
+- File upload and download.
+- File ownership.
+- Folder operations.
+- Favorites.
+- Trash restoration.
+- Subscription upgrades.
+- Mock payment outcomes.
+- Storage limit enforcement.
+- Refresh-token rotation and reuse detection.
+- Quota race: two concurrent uploads that together exceed remaining quota;
+  exactly one succeeds.
+- IDOR sweep: every /:id endpoint rejects a different user's access token
+  with 404.
+- CSRF: state-changing requests without valid CSRF token return 403.
+- Admin authorization: USER tokens receive 403 on every /admin/* route.
+- Idempotency: duplicate checkout with same key returns same result.
+- Trash purge: a file past retention is purged, storageUsedBytes decreases,
+  and the object is removed from storage.
+
+19.3 End-to-End Testing (Playwright)
+Required scenarios:
+1. Register a new user and verify email.
+2. Log in.
+3. Upload a document.
+4. View the document.
+5. Rename the document.
+6. Create a folder.
+7. Move the document into the folder.
+8. Add it to Favorites.
+9. Delete it.
+10. Restore it from Trash.
+11. Upgrade the subscription using mock payment.
+12. Verify the new storage limit.
+13. Create a share link and open it in a logged-out context.
+14. Verify keyboard navigation on the file list and the upload dialog.
+
+19.4 Quality Gates
+Before declaring a milestone complete:
+- TypeScript compilation passes.
+- Linting passes.
+- Relevant automated tests pass.
+- Database migrations work (fresh DB and DB with existing data).
+- No broken navigation.
+- No unresolved critical security issues.
+- Responsive layouts checked.
+- Axe accessibility checks pass on required pages.
+
+Coverage target: 80% statements for backend services and utilities. Frontend
+component coverage is not gated; critical flows covered by E2E.
+
+================================================================================
+20. DEVELOPMENT ROADMAP
+================================================================================
+
+Phase 1 - Foundation
+- Initialize monorepo.
+- Configure React and Vite.
+- Configure Express and TypeScript.
+- Configure PostgreSQL.
+- Configure Prisma.
+- Establish shared types and validation.
+- Configure Docker Compose.
+- Establish environment configuration.
+- Build the design system.
+- Implement application layouts.
+- Create AGENTS.md.
+Deliverable: Running frontend, backend, and database with documented
+architecture.
+
+Phase 2 - Authentication
+- User registration with email verification.
+- Login.
+- Logout and logout-all.
+- Refresh tokens with rotation and reuse detection.
+- Protected routes.
+- Password recovery.
+- Profile management.
+- Role-based access control.
+- Admin seed.
+Deliverable: Fully functional authentication system.
+
+Phase 3 - Core File Storage
+- File upload with quota lock.
+- File validation.
+- Storage service.
+- File listing.
+- Download with Range support.
+- Preview.
+- File details.
+- Storage usage calculations.
+- File deletion.
+Deliverable: Functional cloud file storage.
+
+Phase 4 - File Organization
+- Folders (nested, max depth 20).
+- Rename.
+- Move files.
+- Favorites.
+- Recent files.
+- Search.
+- Sorting.
+- Trash.
+- Restoration.
+- Permanent deletion.
+- Folder deletion cascade rules.
+Deliverable: Complete file-management experience.
+
+Phase 5 - Plans and Subscriptions
+- Seed Free, Starter, Professional, and Business plans.
+- Plan listing.
+- Plan details.
+- Current subscription.
+- Subscription lifecycle.
+- Storage quota enforcement.
+- Upgrade and downgrade logic.
+Deliverable: Functional subscription infrastructure.
+
+Phase 6 - Mock Payments
+- Checkout.
+- Pending transactions.
+- Successful transactions.
+- Failed transactions.
+- Payment history.
+- Subscription activation.
+- Payment verification.
+- Development-only simulation controls.
+- Idempotency.
+Deliverable: End-to-end simulated payment experience.
+
+Phase 7 - Sharing and Notifications
+- Shareable links.
+- Access controls.
+- Password protection.
+- Expiration.
+- Revocation.
+- Access logging.
+- Notifications.
+- Activity history.
+Deliverable: Collaborative file access.
+
+Phase 8 - Administration
+- Admin dashboard.
+- User management.
+- Plan management.
+- Transaction management.
+- Platform statistics.
+- Activity logs.
+- Admin audit log.
+Deliverable: Administrative management system.
+
+Phase 9 - Quality and Deployment
+- Security audit.
+- Performance optimization.
+- Automated testing.
+- Error monitoring.
+- Database backups.
+- Deployment configuration.
+- Production documentation.
+Deliverable: Production-ready CloudVault release.
+
+================================================================================
+21. NON-FUNCTIONAL REQUIREMENTS
+================================================================================
+
+21.1 Performance
+Targets (v1.0, single instance):
+- p95 API latency for non-upload endpoints: <= 300 ms.
+- p95 dashboard load (API + render): <= 1.5 s on a mid-range laptop.
+- File download throughput: >= 50 MB/s on localhost (disk-bound).
+- Concurrent uploads supported: 20 without error.
+- Maximum sustained request rate: 50 req/s.
+
+21.2 Reliability
+- Centralized error handling.
+- Safe database transactions.
+- Handle interrupted uploads appropriately.
+- Prevent duplicate payment processing.
+- Make background jobs idempotent.
+- Maintain database/file-storage consistency.
+
+21.3 Scalability
+- Separate storage logic from application logic.
+- Service abstractions.
+- Stateless endpoints where practical.
+- Support future object storage.
+- Design database indexes appropriately.
+- Allow horizontal scaling once shared object storage is introduced.
+
+21.4 Maintainability
+- TypeScript throughout.
+- Clear naming conventions.
+- Separation of concerns.
+- Reusable components.
+- Documented API contracts.
+- Documented database relationships.
+- Automated tests.
+- No unnecessarily complex abstractions.
+
+================================================================================
+22. ENVIRONMENT CONFIGURATION
+================================================================================
+
+.env.example (validated at boot):
+
+# Application
+NODE_ENV=development
+PORT=5000
+CLIENT_URL=http://localhost:5173
+API_URL=http://localhost:5000
+
+# Database
+DATABASE_URL=postgresql://postgres:password@localhost:5432/cloudvault
+
+# Authentication
+JWT_ACCESS_SECRET=                    # >= 32 chars in production
+JWT_REFRESH_SECRET=                   # >= 32 chars in production
+ACCESS_TOKEN_EXPIRES_IN=15m
+REFRESH_TOKEN_EXPIRES_IN=7d
+
+# Admin seed (required in production)
+ADMIN_EMAIL=
+ADMIN_USERNAME=
+ADMIN_PASSWORD=
+
+# Storage
+UPLOAD_DIR=./var/uploads
+MAX_FILE_SIZE=104857600               # 100 MB
+
+# Trash
+TRASH_RETENTION_DAYS=30
+
+# Mock payments
+MOCK_PAYMENTS_ENABLED=true            # must be false in production
+
+# Email
+SMTP_HOST=
+SMTP_PORT=
+SMTP_USER=
+SMTP_PASSWORD=
+SMTP_FROM=
+
+# Redis (optional)
+REDIS_URL=
+
+All production secrets supplied through secure environment configuration.
+Do not commit actual credentials.
+
+================================================================================
+23. DEFINITION OF DONE
+================================================================================
+
+A feature is complete only when:
+1. Database model and migration are implemented where applicable.
+2. Backend business logic is implemented.
+3. API validation and authorization are implemented.
+4. Frontend integration is complete.
+5. Loading, success, empty, and error states exist.
+6. Relevant tests pass.
+7. Documentation is updated.
+8. The feature works on desktop and mobile.
+9. Security and ownership rules are verified.
+10. Idempotency (where applicable) is verified.
+
+A visually complete frontend with non-functional buttons does not count as a
+completed feature.
+
+================================================================================
+24. FINAL PRODUCT ACCEPTANCE CRITERIA
+================================================================================
+
+CloudVault Version 1.0 is ready when:
+- Users can register, verify email, and authenticate securely.
+- Users can upload and manage files.
+- Files are stored outside the public application directory.
+- Users can create and organize folders.
+- Users can search and filter files.
+- Users can manage Favorites.
+- Users can restore deleted files.
+- Storage consumption is calculated correctly and enforced transactionally.
+- Four subscription plans are supported.
+- Storage limits are enforced by the backend.
+- Users can upgrade through simulated payments.
+- Payment transactions are recorded accurately and idempotently.
+- Users can create, revoke, and access share links with optional password
+  and expiry.
+- Users can manage their profiles.
+- Administrators can manage users, plans, and transactions.
+- The application is responsive and accessible.
+- Critical security and integration tests pass.
+- Deployment and recovery documentation exists.
+
+================================================================================
+25. MANDATORY INSTRUCTIONS TO THE DEVELOPMENT AGENT
+================================================================================
+
+1. Read this PRD completely before writing implementation code.
+2. Read AGENTS.md before starting any development task.
+3. Inspect the existing repository before modifying or generating files.
+4. If starting from an empty repository, establish the architecture first.
+5. Do not silently change the approved technology stack.
+6. Do not put business logic inside React components.
+7. Do not put all Express logic inside route files.
+8. Use service and repository layers where they provide meaningful
+   separation.
+9. Use Prisma migrations for database changes.
+10. Never hardcode subscription pricing or storage entitlements in frontend
+    components.
+11. Never trust frontend authorization or payment results.
+12. Never expose physical file paths.
+13. Never generate fake statistics to make dashboards appear populated.
+14. Never leave buttons with decorative or non-functional behavior.
+15. Never use Lorem Ipsum or arbitrary placeholder content in finished
+    interfaces.
+16. Never ignore validation, loading, error, and empty states.
+17. Never skip automated testing for critical business logic.
+18. Never implement multiple phases without verifying the previous phase.
+19. Update documentation as architectural decisions are made.
+20. Report completed work, changed files, tests, outstanding issues, and the
+    next milestone after each phase.
+
+Additional mandatory rules:
+21. Quota-affecting operations MUST take the row lock on User and MUST
+    maintain the storageUsedBytes invariant.
+22. All /api/v1/admin/* routes MUST be protected by role middleware and MUST
+    have an integration test proving a USER token receives 403.
+23. All ownership-checked endpoints MUST return 404 for other users'
+    resources and MUST have an IDOR integration test.
+24. Mock payment routes MUST be unmounted when MOCK_PAYMENTS_ENABLED=false,
+    and the API MUST refuse to start in production with mock payments enabled.
+25. Every state-changing endpoint reachable with cookies MUST enforce the
+    CSRF double-submit check.
+26. Every background job MUST be idempotent and MUST have a test that runs it
+    twice.
+27. All monetary columns MUST be Decimal(12,2); all sizes MUST be BIGINT; all
+    timestamps MUST be UTC.
+28. Error responses MUST use the catalog codes in §14.14. New codes require
+    updating the catalog before use.
+29. The v1.0 deployment constraint (§2.4) MUST be honored: single instance
+    with persistent storage until object storage is introduced.
+30. The "out of scope" list in §1.6 is binding. Adding an out-of-scope
+    feature without an amendment is a defect.
+
+If a requirement is ambiguous, document the ambiguity and ask for
+clarification rather than inventing a business rule.
+
+The priority is a working, secure, maintainable product, not the quantity of
+generated code.
+
+================================================================================
+END OF DOCUMENT
+================================================================================

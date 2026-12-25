@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-cv-background" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudVault — Admin Console &amp; System Telemetry</title>
+<!-- Google Fonts: Manrope & Inter & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with custom configuration -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "cv-background": "#F8F9FA",
+            "on-error": "#ffffff",
+            "tertiary": "#003e6d",
+            "background": "#f6fbf5",
+            "cv-primary-subtle-hover": "#D6E5E0",
+            "cv-warning": "#A86A00",
+            "cv-primary-hover": "#19483D",
+            "cv-file-audio": "#7A4BA8",
+            "cv-border-focus": "#245C4F",
+            "cv-success": "#247A50",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#d2e4ff",
+            "secondary-fixed-dim": "#85d8a6",
+            "surface-dim": "#d7dbd6",
+            "outline-variant": "#bfc9c4",
+            "tertiary-container": "#245587",
+            "on-primary-fixed": "#00201a",
+            "on-tertiary-fixed": "#001c37",
+            "cv-border-strong": "#D2D7D4",
+            "tertiary-fixed-dim": "#a0c9ff",
+            "on-tertiary-container": "#a1caff",
+            "cv-info": "#2A5A8C",
+            "cv-warning-subtle": "#FBF0DC",
+            "on-surface-variant": "#404945",
+            "on-secondary-fixed-variant": "#005231",
+            "cv-border": "#E6E9E7",
+            "cv-text-subtle": "#9AA29D",
+            "cv-surface-muted": "#F3F5F4",
+            "primary-fixed-dim": "#99d2c1",
+            "inverse-primary": "#99d2c1",
+            "surface-variant": "#dfe4df",
+            "outline": "#707975",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#edf2ed",
+            "cv-info-subtle": "#E6EEF7",
+            "on-primary-container": "#9ad2c2",
+            "cv-text-inverse": "#FFFFFF",
+            "on-surface": "#181d1a",
+            "cv-surface-hover": "#F0F2F1",
+            "cv-danger-hover": "#A83030",
+            "cv-danger": "#C43D3D",
+            "primary-fixed": "#b5eedd",
+            "surface-tint": "#31685a",
+            "on-secondary-fixed": "#002111",
+            "on-secondary-container": "#177047",
+            "cv-success-subtle": "#E5F2EB",
+            "on-tertiary-fixed-variant": "#12497a",
+            "cv-text": "#202522",
+            "secondary-container": "#9df2be",
+            "surface-bright": "#f6fbf5",
+            "inverse-surface": "#2c322e",
+            "error-container": "#ffdad6",
+            "surface-container": "#ebefea",
+            "on-background": "#181d1a",
+            "error": "#ba1a1a",
+            "cv-primary-subtle": "#E6EFEC",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "cv-surface": "#FFFFFF",
+            "cv-danger-subtle": "#F8E7E7",
+            "surface-container-low": "#f0f5f0",
+            "primary-container": "#245c4f",
+            "secondary-fixed": "#a0f4c1",
+            "surface-container-high": "#e5e9e4",
+            "secondary": "#0f6c43",
+            "cv-primary": "#245C4F",
+            "cv-text-muted": "#737B76",
+            "primary": "#034438",
+            "surface-container-highest": "#dfe4df",
+            "on-primary-fixed-variant": "#155043",
+            "surface": "#f6fbf5",
+            "on-error-container": "#93000a",
+            "cv-primary-active": "#123630"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter", "sans-serif"],
+            "headline-lg": ["Manrope", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "title-md": ["Manrope", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "headline-sm": ["Manrope", "sans-serif"],
+            "headline-xl": ["Manrope", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "code-md": ["JetBrains Mono", "monospace"],
+            "headline-md": ["Manrope", "sans-serif"],
+            "label-xs": ["Inter", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"]
+          },
+          "fontSize": {
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["30px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "title-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-xs": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="h-full font-body-sm text-body-sm text-cv-text bg-cv-background antialiased selection:bg-cv-primary selection:text-white">
+<!-- Fixed Left Sidebar (w-60 / 240px) -->
+<aside class="fixed top-0 left-0 h-screen w-60 z-30 bg-cv-surface border-r border-cv-border select-none flex flex-col justify-between">
+<div>
+<!-- Brand & Admin Console Identifier -->
+<div class="h-14 px-4 flex items-center justify-between border-b border-cv-border">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-cv-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[18px]" data-icon="cloud">cloud</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-[16px] leading-tight font-bold text-cv-text tracking-tight">CloudVault</span>
+</div>
+<span class="font-label-xs text-[10px] text-cv-text-muted uppercase tracking-wider block">Admin Console</span>
+</div>
+</div>
+<span class="font-label-xs text-[10px] bg-cv-primary-subtle text-cv-primary font-semibold px-1.5 py-0.5 rounded">v4.12</span>
+</div>
+<!-- Navigation Section -->
+<nav class="p-3 space-y-1">
+<div class="px-3 pb-2 pt-1">
+<span class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider">Cluster Fleet</span>
+</div>
+<!-- 1. Overview (Active) -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-cv-primary-subtle text-cv-primary font-label-md text-label-md font-medium" href="#overview">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<!-- 2. User Management -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md" href="#users">
+<span class="material-symbols-outlined text-[20px]" data-icon="group">group</span>
+<span>User Management</span>
+</a>
+<!-- 3. Plan & Billing -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md" href="#billing">
+<span class="material-symbols-outlined text-[20px]" data-icon="credit_card">credit_card</span>
+<span>Plan &amp; Billing</span>
+</a>
+<!-- 4. Activity & Audit Logs -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md" href="#audit">
+<span class="material-symbols-outlined text-[20px]" data-icon="verified_user">verified_user</span>
+<span>Activity &amp; Audit Logs</span>
+</a>
+<!-- 5. Storage Nodes & Mesh -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md" href="#mesh">
+<span class="material-symbols-outlined text-[20px]" data-icon="dns">dns</span>
+<span>Storage Nodes &amp; Mesh</span>
+</a>
+<!-- 6. System Settings -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md" href="#settings">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span>System Settings</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Bottom Status & Workspace Exit -->
+<div class="p-3 border-t border-cv-border space-y-2.5">
+<!-- Live Telemetry Pill -->
+<div class="p-2.5 rounded-lg bg-cv-surface-muted border border-cv-border">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cv-success opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-cv-success"></span>
+</span>
+<span class="font-label-sm text-label-sm font-semibold text-cv-text">Live Telemetry</span>
+</div>
+<span class="font-label-xs text-label-xs text-cv-success font-medium bg-cv-success-subtle px-1.5 py-0.5 rounded">Healthy</span>
+</div>
+<p class="font-label-xs text-label-xs text-cv-text-muted mt-1 leading-tight">34 Edge Nodes Operational (0 degraded)</p>
+</div>
+<!-- Workspace Return Link -->
+<a class="flex items-center justify-between px-2.5 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-primary transition-colors duration-150 font-label-sm text-label-sm" href="#workspace">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="logout">logout</span>
+          Exit to User Workspace
+        </span>
+<span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span>
+</a>
+</div>
+</aside>
+<!-- Content Container (offset by sidebar w-60) -->
+<div class="pl-60 min-h-screen flex flex-col">
+<!-- Sticky Top Navigation Bar -->
+<header class="sticky top-0 z-20 h-14 bg-cv-surface border-b border-cv-border flex items-center justify-between px-6">
+<!-- Global Search -->
+<div class="relative w-96 max-w-md">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-cv-text-muted">
+<span class="material-symbols-outlined text-[18px]" data-icon="search">search</span>
+</div>
+<input class="w-full h-8 pl-9 pr-12 text-[13px] bg-cv-background border border-cv-border rounded-lg text-cv-text placeholder-cv-text-muted focus:outline-none focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-all font-body-sm" placeholder="Search users, nodes, hashes, audit logs... (Press Cmd+K)" type="text"/>
+<div class="absolute inset-y-0 right-0 pr-2 flex items-center pointer-events-none">
+<kbd class="px-1.5 py-0.5 text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border-strong rounded">⌘K</kbd>
+</div>
+</div>
+<!-- Header Trailing Action Utilities -->
+<div class="flex items-center gap-4">
+<!-- System Status Badge -->
+<div class="flex items-center gap-2 px-2.5 py-1 rounded bg-cv-success-subtle text-cv-success border border-cv-success/20">
+<span class="h-1.5 w-1.5 rounded-full bg-cv-success"></span>
+<span class="font-label-xs text-label-xs font-medium">Cluster Mesh: Nominal</span>
+</div>
+<div class="h-4 w-px bg-cv-border"></div>
+<!-- Notification Bell with Alert Indicator -->
+<button aria-label="Notifications" class="relative p-1.5 text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover rounded-lg transition-colors duration-150">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 h-2 w-2 rounded-full bg-cv-warning ring-2 ring-white"></span>
+</button>
+<div class="h-4 w-px bg-cv-border"></div>
+<!-- Admin Profile Badge -->
+<div class="flex items-center gap-2.5 pl-1 cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-cv-primary text-white flex items-center justify-center font-label-md font-semibold text-xs border border-cv-primary">
+            ER
+          </div>
+<div class="text-left hidden sm:block">
+<p class="font-label-sm text-label-sm font-semibold text-cv-text leading-tight group-hover:text-cv-primary transition-colors">Dr. Elena Rostova</p>
+<p class="font-label-xs text-[11px] text-cv-text-muted leading-none">Super Admin</p>
+</div>
+<span class="material-symbols-outlined text-cv-text-muted text-[18px]" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</header>
+<!-- Main Workspace Canvas -->
+<main class="flex-1 p-6 max-w-[1440px] w-full mx-auto space-y-6">
+<!-- Breadcrumb & Workspace Header -->
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-cv-border pb-5">
+<div>
+<nav class="flex items-center gap-1.5 text-cv-text-muted font-label-xs text-label-xs mb-1">
+<span>Admin</span>
+<span class="material-symbols-outlined text-[12px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-cv-text font-medium">Overview</span>
+</nav>
+<h1 class="font-headline-md text-headline-md font-bold text-cv-text tracking-tight">Admin Overview &amp; System Telemetry</h1>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">
+            Real-time cluster health, enterprise throughput, active cryptographic sessions, and global edge relay distribution.
+          </p>
+</div>
+<!-- Trailing Action Buttons -->
+<div class="flex items-center gap-3 self-start md:self-center shrink-0">
+<button class="h-10 px-4 rounded-lg bg-white border border-cv-border-strong text-cv-text hover:bg-cv-surface-hover font-label-md text-label-md font-medium transition-colors duration-150 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="description">description</span>
+            Generate Compliance Audit Report
+          </button>
+<button class="h-10 px-4 rounded-lg bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-white font-label-md text-label-md font-medium transition-colors duration-150 flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="play_circle">play_circle</span>
+            System Diagnostic Run
+          </button>
+</div>
+</div>
+<!-- Metric Cards Grid (4 Columns) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- 1. Total Managed Storage -->
+<div class="bg-cv-surface p-4 rounded-lg border border-cv-border flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-cv-text-muted">
+<span class="font-label-sm text-label-sm font-medium">Total Managed Storage</span>
+<span class="material-symbols-outlined text-[20px] text-cv-primary" data-icon="cloud_done">cloud_done</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-cv-text">842.6 TB</span>
+<span class="font-label-xs text-cv-text-muted">/ 2.5 PB</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="flex items-center justify-between font-label-xs text-[11px] mb-1.5 text-cv-text-muted">
+<span>33.7% provisioned</span>
+<span class="text-cv-success font-medium">+14.2 TB this week</span>
+</div>
+<div class="w-full bg-cv-surface-muted h-1.5 rounded-full overflow-hidden">
+<div class="bg-cv-primary h-full rounded-full" style="width: 33.7%"></div>
+</div>
+</div>
+</div>
+<!-- 2. Active Enterprise Users -->
+<div class="bg-cv-surface p-4 rounded-lg border border-cv-border flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-cv-text-muted">
+<span class="font-label-sm text-label-sm font-medium">Active Enterprise Users</span>
+<span class="material-symbols-outlined text-[20px] text-cv-primary" data-icon="corporate_fare">corporate_fare</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-cv-text">1,428</span>
+<span class="font-label-xs text-cv-success font-medium bg-cv-success-subtle px-1.5 py-0.5 rounded">+38 new this month</span>
+</div>
+</div>
+<div class="mt-4 pt-2 border-t border-cv-border flex items-center justify-between font-label-xs text-cv-text-muted">
+<span>Hardware MFA Coverage</span>
+<span class="font-semibold text-cv-text">99.4% compliant</span>
+</div>
+</div>
+<!-- 3. Live Ingestion & Egress -->
+<div class="bg-cv-surface p-4 rounded-lg border border-cv-border flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-cv-text-muted">
+<span class="font-label-sm text-label-sm font-medium">Live Ingestion &amp; Egress</span>
+<span class="material-symbols-outlined text-[20px] text-cv-primary" data-icon="swap_horiz">swap_horiz</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-cv-text">4.82 GB/s</span>
+<span class="font-label-xs text-cv-info font-medium bg-cv-info-subtle px-1.5 py-0.5 rounded">QUIC Multipath</span>
+</div>
+</div>
+<div class="mt-4 pt-2 border-t border-cv-border flex items-center justify-between font-label-xs text-cv-text-muted">
+<span>Network Reliability</span>
+<span class="font-semibold text-cv-success">0% byte drop rate</span>
+</div>
+</div>
+<!-- 4. Audit & Security Incidents -->
+<div class="bg-cv-surface p-4 rounded-lg border border-cv-border flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-cv-text-muted">
+<span class="font-label-sm text-label-sm font-medium">Audit &amp; Security Incidents</span>
+<span class="material-symbols-outlined text-[20px] text-cv-primary" data-icon="security">security</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-cv-text">0 Critical</span>
+<span class="font-label-xs text-cv-warning font-medium bg-cv-warning-subtle px-1.5 py-0.5 rounded">3 Alerts</span>
+</div>
+</div>
+<div class="mt-4 pt-2 border-t border-cv-border flex items-center justify-between font-label-xs text-cv-text-muted">
+<span>Cryptographic Module</span>
+<span class="font-semibold text-cv-text">FIPS 140-3 HSM Attested</span>
+</div>
+</div>
+</div>
+<!-- Central Section: 2/3 Nodes Table + 1/3 Security Health -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Global Edge Relay Nodes & Storage Shard Topology (2 Columns) -->
+<div class="lg:col-span-2 bg-cv-surface rounded-lg border border-cv-border flex flex-col justify-between overflow-hidden">
+<div>
+<!-- Table Card Header -->
+<div class="p-4 border-b border-cv-border flex items-center justify-between bg-white">
+<div>
+<h3 class="font-title-md text-title-md font-semibold text-cv-text">Global Edge Relay Nodes &amp; Shard Topology</h3>
+<p class="font-label-xs text-cv-text-muted">Active consensus members across distributed multi-region tiers</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-xs text-cv-text-muted">Filter:</span>
+<button class="px-2.5 py-1 text-xs border border-cv-border rounded-lg bg-cv-surface-muted text-cv-text font-medium hover:bg-cv-surface-hover">All Roles</button>
+<button class="p-1 text-cv-text-muted hover:text-cv-text rounded">
+<span class="material-symbols-outlined text-[18px]" data-icon="refresh">refresh</span>
+</button>
+</div>
+</div>
+<!-- Nodes Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-cv-surface-muted border-b border-cv-border font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider">
+<th class="py-2.5 px-4 font-semibold">Node Identifier</th>
+<th class="py-2.5 px-4 font-semibold">Region &amp; Facility</th>
+<th class="py-2.5 px-4 font-semibold">Cluster Role</th>
+<th class="py-2.5 px-4 font-semibold">RTT Latency</th>
+<th class="py-2.5 px-4 font-semibold">Throughput</th>
+<th class="py-2.5 px-4 font-semibold">Mesh Status</th>
+<th class="py-2.5 px-4 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-cv-border font-body-sm text-body-sm text-cv-text">
+<!-- Row 1 -->
+<tr class="hover:bg-cv-surface-hover transition-colors">
+<td class="py-3 px-4 font-code-md text-code-md font-medium text-cv-primary">node-us-east-01</td>
+<td class="py-3 px-4">
+<div class="font-medium">us-east (Virginia)</div>
+<div class="text-[11px] text-cv-text-muted">Equinix DC-10</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-cv-primary-subtle text-cv-primary">
+                        Egress Gateway
+                      </span>
+</td>
+<td class="py-3 px-4 font-code-md text-xs">14 ms</td>
+<td class="py-3 px-4 font-code-md text-xs">1.82 Gbps</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 text-xs text-cv-success font-medium">
+<span class="h-1.5 w-1.5 rounded-full bg-cv-success"></span>
+                        Online
+                      </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1 hover:bg-cv-surface-muted rounded text-cv-text-muted hover:text-cv-text">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-cv-surface-hover transition-colors">
+<td class="py-3 px-4 font-code-md text-code-md font-medium text-cv-primary">node-eu-west-04</td>
+<td class="py-3 px-4">
+<div class="font-medium">eu-west (Frankfurt)</div>
+<div class="text-[11px] text-cv-text-muted">Interxion FRA-2</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-cv-info-subtle text-cv-info">
+                        Ingestion Relay
+                      </span>
+</td>
+<td class="py-3 px-4 font-code-md text-xs">28 ms</td>
+<td class="py-3 px-4 font-code-md text-xs">1.45 Gbps</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 text-xs text-cv-success font-medium">
+<span class="h-1.5 w-1.5 rounded-full bg-cv-success"></span>
+                        Synchronized
+                      </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1 hover:bg-cv-surface-muted rounded text-cv-text-muted hover:text-cv-text">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-cv-surface-hover transition-colors">
+<td class="py-3 px-4 font-code-md text-code-md font-medium text-cv-primary">node-ap-se-02</td>
+<td class="py-3 px-4">
+<div class="font-medium">ap-southeast (Singapore)</div>
+<div class="text-[11px] text-cv-text-muted">Global Switch SG-1</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-cv-primary-subtle text-cv-primary">
+                        KMS Enclave
+                      </span>
+</td>
+<td class="py-3 px-4 font-code-md text-xs">42 ms</td>
+<td class="py-3 px-4 font-code-md text-xs">0.88 Gbps</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 text-xs text-cv-success font-medium">
+<span class="h-1.5 w-1.5 rounded-full bg-cv-success"></span>
+                        In Sync
+                      </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1 hover:bg-cv-surface-muted rounded text-cv-text-muted hover:text-cv-text">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-cv-surface-hover transition-colors">
+<td class="py-3 px-4 font-code-md text-code-md font-medium text-cv-primary">node-us-west-03</td>
+<td class="py-3 px-4">
+<div class="font-medium">us-west (Oregon)</div>
+<div class="text-[11px] text-cv-text-muted">CoreSite SV-4</div>
+</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-cv-surface-muted text-cv-text">
+                        Shard Replica
+                      </span>
+</td>
+<td class="py-3 px-4 font-code-md text-xs">21 ms</td>
+<td class="py-3 px-4 font-code-md text-xs">0.96 Gbps</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1.5 text-xs text-cv-success font-medium">
+<span class="h-1.5 w-1.5 rounded-full bg-cv-success"></span>
+                        Synchronized
+                      </span>
+</td>
+<td class="py-3 px-4 text-right">
+<button class="p-1 hover:bg-cv-surface-muted rounded text-cv-text-muted hover:text-cv-text">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Table Footer Pagination/Status -->
+<div class="p-3 bg-cv-surface-muted border-t border-cv-border flex items-center justify-between text-xs text-cv-text-muted">
+<span>Displaying 4 active relay nodes of 34 provisioned</span>
+<a class="text-cv-primary font-medium hover:underline flex items-center gap-1" href="#mesh">
+              View Complete Topology Map
+              <span class="material-symbols-outlined text-[14px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Enterprise Security & Compliance Health Card (1 Column) -->
+<div class="bg-cv-surface rounded-lg border border-cv-border p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-4 border-b border-cv-border">
+<div>
+<h3 class="font-title-md text-title-md font-semibold text-cv-text">Security &amp; Compliance</h3>
+<p class="font-label-xs text-cv-text-muted">Zero-Trust attestation status</p>
+</div>
+<span class="material-symbols-outlined text-cv-success text-[24px]" data-icon="verified">verified</span>
+</div>
+<!-- Health Breakdown List -->
+<div class="mt-4 space-y-4">
+<!-- Item 1: Zero-knowledge verification -->
+<div>
+<div class="flex items-center justify-between text-xs mb-1">
+<span class="font-medium text-cv-text">Zero-Knowledge Volumes</span>
+<span class="font-code-md text-cv-success font-semibold">100% Verified</span>
+</div>
+<div class="w-full bg-cv-surface-muted h-1.5 rounded-full overflow-hidden">
+<div class="bg-cv-success h-full rounded-full" style="width: 100%"></div>
+</div>
+<p class="text-[11px] text-cv-text-muted mt-1">All client encryption rings cryptographically isolated</p>
+</div>
+<!-- Item 2: FIDO2 Token Adoption -->
+<div>
+<div class="flex items-center justify-between text-xs mb-1">
+<span class="font-medium text-cv-text">FIDO2 Hardware Adoption</span>
+<span class="font-code-md text-cv-primary font-semibold">94.2%</span>
+</div>
+<div class="w-full bg-cv-surface-muted h-1.5 rounded-full overflow-hidden">
+<div class="bg-cv-primary h-full rounded-full" style="width: 94.2%"></div>
+</div>
+<p class="text-[11px] text-cv-text-muted mt-1">YubiKey / WebAuthn mandatory for privileged tiers</p>
+</div>
+<!-- Item 3: Active Retention Locks -->
+<div class="p-3 bg-cv-surface-muted rounded-lg border border-cv-border space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-xs font-semibold text-cv-text">Active Retention Locks</span>
+<span class="font-code-md text-xs font-medium bg-cv-primary text-white px-2 py-0.5 rounded">42 Active</span>
+</div>
+<p class="text-[11px] text-cv-text-muted">WORM (Write Once, Read Many) immutability enforced for regulatory legal holds.</p>
+</div>
+</div>
+</div>
+<!-- Bottom Snapshot schedule -->
+<div class="mt-6 pt-4 border-t border-cv-border">
+<div class="flex items-center justify-between text-xs">
+<span class="text-cv-text-muted flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-cv-primary" data-icon="schedule">schedule</span>
+                Next Cryptographic Snapshot:
+              </span>
+<span class="font-code-md text-cv-text font-semibold">2h 14m</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Recent Administrative Events & Audit Feed -->
+<div class="bg-cv-surface rounded-lg border border-cv-border overflow-hidden">
+<div class="p-4 border-b border-cv-border flex items-center justify-between bg-white">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-cv-text-muted text-[20px]" data-icon="policy">policy</span>
+<h3 class="font-title-md text-title-md font-semibold text-cv-text">Recent Privileged Administrative Events</h3>
+</div>
+<a class="text-xs font-medium text-cv-primary hover:underline flex items-center gap-1" href="#audit">
+            Export Complete Event Stream (Syslog/JSON)
+            <span class="material-symbols-outlined text-[14px]" data-icon="download">download</span>
+</a>
+</div>
+<!-- Audit Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-cv-surface-muted border-b border-cv-border font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider">
+<th class="py-2.5 px-4 font-semibold">Monospace Timestamp</th>
+<th class="py-2.5 px-4 font-semibold">Privileged Action</th>
+<th class="py-2.5 px-4 font-semibold">Initiated By</th>
+<th class="py-2.5 px-4 font-semibold">Target Entity / Realm</th>
+<th class="py-2.5 px-4 font-semibold font-code-md">SHA-256 Ledger Digest</th>
+<th class="py-2.5 px-4 font-semibold text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-cv-border font-body-sm text-body-sm text-cv-text">
+<!-- Event 1 -->
+<tr class="hover:bg-cv-surface-hover transition-colors">
+<td class="py-2.5 px-4 font-code-md text-xs text-cv-text-muted whitespace-nowrap">2025-05-18 14:32:09.114</td>
+<td class="py-2.5 px-4 font-medium">Role elevation granted to Marcus Vance</td>
+<td class="py-2.5 px-4 text-cv-text-muted">elena.rostova@cloudvault.internal</td>
+<td class="py-2.5 px-4 font-code-md text-xs">sec-ops-lead</td>
+<td class="py-2.5 px-4 font-code-md text-[11px] text-cv-text-muted">e9b04f...8821a</td>
+<td class="py-2.5 px-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-cv-success-subtle text-cv-success">
+                    Attested
+                  </span>
+</td>
+</tr>
+<!-- Event 2 -->
+<tr class="hover:bg-cv-surface-hover transition-colors">
+<td class="py-2.5 px-4 font-code-md text-xs text-cv-text-muted whitespace-nowrap">2025-05-18 13:45:22.840</td>
+<td class="py-2.5 px-4 font-medium">Storage quota expanded for Realm Alpha (+200 TB)</td>
+<td class="py-2.5 px-4 text-cv-text-muted">system-automation-daemon</td>
+<td class="py-2.5 px-4 font-code-md text-xs">realm-corp-alpha</td>
+<td class="py-2.5 px-4 font-code-md text-[11px] text-cv-text-muted">43d8a1...1092b</td>
+<td class="py-2.5 px-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-cv-success-subtle text-cv-success">
+                    Attested
+                  </span>
+</td>
+</tr>
+<!-- Event 3 -->
+<tr class="hover:bg-cv-surface-hover transition-colors">
+<td class="py-2.5 px-4 font-code-md text-xs text-cv-text-muted whitespace-nowrap">2025-05-18 11:12:04.992</td>
+<td class="py-2.5 px-4 font-medium">Node dynamic reroute: Amsterdam -&gt; Frankfurt</td>
+<td class="py-2.5 px-4 text-cv-text-muted">fleet-mesh-controller</td>
+<td class="py-2.5 px-4 font-code-md text-xs">node-eu-west-04</td>
+<td class="py-2.5 px-4 font-code-md text-[11px] text-cv-text-muted">1a7f09...3c99e</td>
+<td class="py-2.5 px-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-cv-info-subtle text-cv-info">
+                    Rerouted
+                  </span>
+</td>
+</tr>
+<!-- Event 4 -->
+<tr class="hover:bg-cv-surface-hover transition-colors">
+<td class="py-2.5 px-4 font-code-md text-xs text-cv-text-muted whitespace-nowrap">2025-05-18 08:00:01.003</td>
+<td class="py-2.5 px-4 font-medium">HSM Root Key rotation verified (Era 14)</td>
+<td class="py-2.5 px-4 text-cv-text-muted">hsm-orchestrator-vault</td>
+<td class="py-2.5 px-4 font-code-md text-xs">kms-enclave-primary</td>
+<td class="py-2.5 px-4 font-code-md text-[11px] text-cv-text-muted">794c12...b9921</td>
+<td class="py-2.5 px-4 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-cv-success-subtle text-cv-success">
+                    Signed &amp; Sealed
+                  </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Administrative Footer Bar -->
+<footer class="h-10 border-t border-cv-border px-6 flex items-center justify-between bg-cv-surface text-cv-text-muted font-label-xs text-[11px]">
+<div class="flex items-center gap-4">
+<span>CloudVault Infrastructure OS v4.12.8</span>
+<span>•</span>
+<span>Consensus: Raft-Byzantine (34/34 online)</span>
+<span>•</span>
+<span class="text-cv-success font-medium">SLA: 99.999% past 90 days</span>
+</div>
+<div>
+<span>Encrypted Ledger Sync ID: <span class="font-code-md text-cv-text">#0091-AF4-89</span></span>
+</div>
+</footer>
+</div>
+</body></html>

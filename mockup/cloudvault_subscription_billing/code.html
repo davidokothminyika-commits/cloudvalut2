@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-cv-background" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudVault - Subscription &amp; Billing Management</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Manrope & Inter & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Forms and Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#707975",
+            "error": "#ba1a1a",
+            "surface-bright": "#f6fbf5",
+            "on-tertiary": "#ffffff",
+            "surface": "#f6fbf5",
+            "cv-text-inverse": "#FFFFFF",
+            "on-secondary-fixed": "#002111",
+            "primary-fixed": "#b5eedd",
+            "on-primary": "#ffffff",
+            "cv-text-muted": "#737B76",
+            "on-primary-fixed-variant": "#155043",
+            "cv-primary": "#245C4F",
+            "cv-warning": "#A86A00",
+            "cv-background": "#F8F9FA",
+            "inverse-primary": "#99d2c1",
+            "inverse-surface": "#2c322e",
+            "secondary-fixed-dim": "#85d8a6",
+            "cv-danger-subtle": "#F8E7E7",
+            "on-secondary-container": "#177047",
+            "cv-primary-subtle": "#E6EFEC",
+            "cv-info-subtle": "#E6EEF7",
+            "outline-variant": "#bfc9c4",
+            "surface-container-high": "#e5e9e4",
+            "on-surface-variant": "#404945",
+            "surface-dim": "#d7dbd6",
+            "cv-primary-active": "#123630",
+            "cv-text-subtle": "#9AA29D",
+            "secondary-container": "#9df2be",
+            "cv-primary-hover": "#19483D",
+            "cv-text": "#202522",
+            "primary-fixed-dim": "#99d2c1",
+            "on-error": "#ffffff",
+            "on-background": "#181d1a",
+            "cv-success": "#247A50",
+            "tertiary-container": "#245587",
+            "cv-info": "#2A5A8C",
+            "cv-danger": "#C43D3D",
+            "surface-tint": "#31685a",
+            "on-tertiary-container": "#a1caff",
+            "tertiary": "#003e6d",
+            "cv-file-audio": "#7A4BA8",
+            "secondary-fixed": "#a0f4c1",
+            "primary": "#034438",
+            "cv-border": "#E6E9E7",
+            "cv-warning-subtle": "#FBF0DC",
+            "error-container": "#ffdad6",
+            "cv-success-subtle": "#E5F2EB",
+            "cv-primary-subtle-hover": "#D6E5E0",
+            "cv-surface": "#FFFFFF",
+            "surface-container": "#ebefea",
+            "on-secondary-fixed-variant": "#005231",
+            "on-error-container": "#93000a",
+            "cv-danger-hover": "#A83030",
+            "on-tertiary-fixed-variant": "#12497a",
+            "surface-variant": "#dfe4df",
+            "on-surface": "#181d1a",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f0f5f0",
+            "secondary": "#0f6c43",
+            "on-primary-container": "#9ad2c2",
+            "on-primary-fixed": "#00201a",
+            "tertiary-fixed": "#d2e4ff",
+            "on-tertiary-fixed": "#001c37",
+            "cv-border-focus": "#245C4F",
+            "primary-container": "#245c4f",
+            "cv-surface-muted": "#F3F5F4",
+            "surface-container-highest": "#dfe4df",
+            "cv-border-strong": "#D2D7D4",
+            "background": "#f6fbf5",
+            "tertiary-fixed-dim": "#a0c9ff",
+            "on-secondary": "#ffffff",
+            "cv-surface-hover": "#F0F2F1",
+            "inverse-on-surface": "#edf2ed"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "headline-sm": ["Manrope", "sans-serif"],
+            "headline-md": ["Manrope", "sans-serif"],
+            "headline-lg": ["Manrope", "sans-serif"],
+            "title-md": ["Manrope", "sans-serif"],
+            "label-xs": ["Inter", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "headline-xl": ["Manrope", "sans-serif"],
+            "code-md": ["JetBrains Mono", "monospace"],
+            "label-sm": ["Inter", "sans-serif"]
+          },
+          "fontSize": {
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "headline-lg": ["30px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "title-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-xs": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    input:focus, select:focus, button:focus-visible {
+      outline: none;
+    }
+  </style>
+</head>
+<body class="h-full text-cv-text font-body-sm text-body-sm antialiased bg-cv-background selection:bg-cv-primary-subtle selection:text-cv-primary">
+<!-- Fixed SideNavBar (Shared Component) -->
+<aside class="fixed top-0 left-0 h-screen w-60 z-30 bg-cv-surface dark:bg-cv-surface border-r border-cv-border dark:border-cv-border-strong hidden lg:flex flex-col justify-between p-4 select-none">
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pt-1 pb-2">
+<div class="h-9 w-9 rounded-lg bg-cv-primary flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined" data-icon="cloud">cloud</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm font-bold text-cv-text dark:text-cv-text-inverse tracking-tight truncate leading-tight">CloudVault</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted truncate">Enterprise Storage</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1">
+<!-- All Files -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted dark:text-cv-text-muted font-normal hover:bg-cv-surface-hover dark:hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+<span class="font-label-md text-label-md">All Files</span>
+</a>
+<!-- Recent -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted dark:text-cv-text-muted font-normal hover:bg-cv-surface-hover dark:hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+<span class="font-label-md text-label-md">Recent</span>
+</a>
+<!-- Shared -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted dark:text-cv-text-muted font-normal hover:bg-cv-surface-hover dark:hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Shared</span>
+</a>
+<!-- Starred -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted dark:text-cv-text-muted font-normal hover:bg-cv-surface-hover dark:hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+<span class="font-label-md text-label-md">Starred</span>
+</a>
+<!-- Trash -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted dark:text-cv-text-muted font-normal hover:bg-cv-surface-hover dark:hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+<span class="font-label-md text-label-md">Trash</span>
+</a>
+<!-- Settings (ACTIVE for Subscription & Billing) -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-cv-primary-subtle text-cv-primary dark:bg-cv-primary-subtle dark:text-cv-primary font-medium transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<!-- Quota Meter Widget in Sidebar -->
+<div class="mx-1 p-3 rounded-lg bg-cv-surface-muted border border-cv-border">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider font-semibold">Tier Storage</span>
+<span class="font-label-xs text-label-xs text-cv-primary font-semibold">10.3%</span>
+</div>
+<div class="w-full bg-cv-border h-1.5 rounded-full overflow-hidden">
+<div class="bg-cv-primary h-full rounded-full" style="width: 10.3%;"></div>
+</div>
+<p class="font-label-xs text-label-xs text-cv-text-muted mt-2">102.8 GB of 1.0 TB used</p>
+</div>
+</div>
+<!-- Bottom Actions -->
+<div class="flex flex-col gap-1 border-t border-cv-border pt-3">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md">Documentation</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="cloud">cloud</span>
+<span class="font-label-md text-label-md">Storage Management</span>
+</a>
+<button class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-subtle hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 text-left mt-1" type="button">
+<span class="material-symbols-outlined" data-icon="first_page">first_page</span>
+<span class="font-label-md text-label-md">Collapse</span>
+</button>
+</div>
+</aside>
+<!-- Workspace Container (Offset for 240px sidebar on desktop) -->
+<div class="lg:pl-60 flex flex-col min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-0 z-20 h-14 w-full bg-cv-surface dark:bg-cv-surface border-b border-cv-border dark:border-cv-border-strong">
+<div class="flex items-center justify-between h-14 px-6 w-full max-w-[1440px] ml-auto">
+<!-- Search Box (on_left) -->
+<div class="flex items-center gap-3 w-full max-w-md">
+<div class="relative w-full">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-cv-text-muted">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</span>
+<input class="w-full h-9 pl-9 pr-4 bg-cv-surface-muted hover:bg-cv-surface-hover focus:bg-cv-surface text-cv-text placeholder-cv-text-muted text-body-sm font-body-sm rounded-lg border border-transparent focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-all duration-150" placeholder="Search files, buckets, or invoices (Cmd+K)" type="text"/>
+</div>
+</div>
+<!-- Trailing Actions & User Profile -->
+<div class="flex items-center gap-3">
+<!-- Notification Bell -->
+<button aria-label="Notifications" class="relative p-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-cv-primary"></span>
+</button>
+<!-- Upload Primary CTA -->
+<button class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-cv-primary text-white font-label-md text-label-md font-medium hover:bg-cv-primary-hover active:bg-cv-primary-active transition-colors duration-150 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="upload">upload</span>
+<span>Upload</span>
+</button>
+<div class="h-5 w-px bg-cv-border mx-1"></div>
+<!-- User Profile Dropdown Trigger -->
+<div class="flex items-center gap-3 pl-1 cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-cv-primary-subtle text-cv-primary border border-cv-border-strong flex items-center justify-center font-headline-sm text-xs font-semibold">
+              ER
+            </div>
+<div class="hidden md:flex flex-col text-left">
+<span class="font-label-md text-label-md font-medium text-cv-text group-hover:text-cv-primary transition-colors">Dr. Elena Rostova</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">Admin Security</span>
+</div>
+<span class="material-symbols-outlined text-cv-text-muted group-hover:text-cv-text text-[18px]" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace Canvas -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+<!-- Breadcrumbs & Section Header -->
+<div class="space-y-1">
+<nav class="flex items-center gap-2 text-cv-text-muted font-label-sm text-label-sm">
+<span>Settings</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-cv-primary font-medium">Subscription &amp; Billing</span>
+</nav>
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-1">
+<div>
+<h1 class="font-headline-md text-headline-md font-bold tracking-tight text-cv-text">Subscription &amp; Billing</h1>
+<p class="font-body-sm text-body-sm text-cv-text-muted max-w-2xl mt-0.5">
+              Manage your storage tier, multipath bandwidth allocations, payment methods, and automated tax receipts.
+            </p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-cv-surface border border-cv-border-strong text-cv-text font-label-md text-label-md font-medium hover:bg-cv-surface-hover transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="receipt_long">receipt_long</span>
+<span>All Tax Statements</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-cv-primary text-white font-label-md text-label-md font-medium hover:bg-cv-primary-hover active:bg-cv-primary-active transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="upgrade">upgrade</span>
+<span>Change Tier</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Top Summary Bento Cards (3 Cards) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1: Current Plan -->
+<div class="bg-cv-surface rounded-xl border border-cv-border p-5 flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="font-label-xs text-label-xs font-semibold uppercase tracking-wider text-cv-text-muted">Current Plan</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-label-xs text-label-xs font-medium bg-cv-success-subtle text-cv-success border border-cv-success/20">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-success"></span>
+                Active • Renews Oct 28, 2025
+              </span>
+</div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-cv-text">Professional Mesh Tier</h2>
+<div class="mt-3 flex items-baseline gap-1.5">
+<span class="font-headline-lg text-headline-lg font-bold text-cv-primary">$49.00</span>
+<span class="font-body-sm text-body-sm text-cv-text-muted">/ month billed annually</span>
+</div>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-2">
+              Includes 1.0 TB zero-knowledge hot storage, encrypted multipath egress, and Merkle audit logging.
+            </p>
+</div>
+<div class="mt-5 pt-4 border-t border-cv-border flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-cv-text-subtle font-mono">TIER_ID: MESH-PRO-09</span>
+<button class="font-label-md text-label-md font-medium text-cv-primary hover:text-cv-primary-hover transition-colors inline-flex items-center gap-1" type="button">
+<span>Upgrade Capacity</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Storage & Egress Quota -->
+<div class="bg-cv-surface rounded-xl border border-cv-border p-5 flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="font-label-xs text-label-xs font-semibold uppercase tracking-wider text-cv-text-muted">Storage &amp; Egress Quota</span>
+<span class="font-label-xs text-label-xs font-semibold text-cv-primary bg-cv-primary-subtle px-2 py-0.5 rounded">
+                10.3% used
+              </span>
+</div>
+<div class="flex items-baseline justify-between">
+<h2 class="font-headline-sm text-headline-sm font-bold text-cv-text">102.8 GB <span class="font-body-sm text-body-sm font-normal text-cv-text-muted">/ 1.0 TB</span></h2>
+<span class="font-label-sm text-label-sm text-cv-text-muted">921.2 GB available</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-cv-surface-muted h-2 rounded-full overflow-hidden mt-3 border border-cv-border">
+<div class="bg-cv-primary h-full rounded-full" style="width: 10.3%;"></div>
+</div>
+<div class="mt-4 space-y-1.5">
+<div class="flex items-center justify-between font-label-xs text-label-xs text-cv-text-muted">
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-cv-primary"></span>
+                  Primary Object Store
+                </span>
+<span class="font-medium text-cv-text">84.2 GB</span>
+</div>
+<div class="flex items-center justify-between font-label-xs text-label-xs text-cv-text-muted">
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-cv-info"></span>
+                  Snapshot Revisions
+                </span>
+<span class="font-medium text-cv-text">18.6 GB</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-cv-border flex items-center justify-between font-label-xs text-label-xs text-cv-text-muted">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]" data-icon="speed">speed</span>
+              2.5 TB monthly egress included
+            </span>
+<span class="text-cv-success font-medium">Healthy</span>
+</div>
+</div>
+<!-- Card 3: Payment Method -->
+<div class="bg-cv-surface rounded-xl border border-cv-border p-5 flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between gap-2 mb-3">
+<span class="font-label-xs text-label-xs font-semibold uppercase tracking-wider text-cv-text-muted">Payment Method</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded font-label-xs text-label-xs font-medium bg-cv-info-subtle text-cv-info border border-cv-info/20">
+<span class="material-symbols-outlined text-[13px]" data-icon="verified_user">verified_user</span>
+                Verified via 3D-Secure
+              </span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-12 h-8 rounded border border-cv-border bg-cv-surface-muted flex items-center justify-center font-bold text-xs tracking-wider text-cv-text">
+                MC
+              </div>
+<div>
+<p class="font-headline-sm text-sm font-semibold text-cv-text">Mastercard ending in 4821</p>
+<p class="font-label-xs text-label-xs text-cv-text-muted">Expires 08/28 • Default Business Card</p>
+</div>
+</div>
+<div class="mt-4 space-y-1 bg-cv-surface-muted/60 p-2.5 rounded-lg border border-cv-border">
+<div class="flex items-center justify-between font-label-xs text-label-xs">
+<span class="text-cv-text-muted">Billing contact:</span>
+<span class="text-cv-text font-medium truncate max-w-[150px]">billing@partner-org.com</span>
+</div>
+<div class="flex items-center justify-between font-label-xs text-label-xs">
+<span class="text-cv-text-muted">Currency:</span>
+<span class="text-cv-text font-medium">USD ($) Net-0</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-cv-border flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-cv-text-subtle">Auto-renewal active</span>
+<button class="font-label-md text-label-md font-medium text-cv-primary hover:text-cv-primary-hover transition-colors" type="button">
+              Update Method
+            </button>
+</div>
+</div>
+</section>
+<!-- Metered Cryptographic Bandwidth & Compute Breakdown Section -->
+<section class="bg-cv-surface rounded-xl border border-cv-border shadow-sm p-6">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+<div>
+<h2 class="font-title-md text-title-md font-bold text-cv-text flex items-center gap-2">
+<span class="material-symbols-outlined text-cv-primary" data-icon="analytics">analytics</span>
+              Cryptographic Usage &amp; Metering Allocation
+            </h2>
+<p class="font-body-sm text-body-sm text-cv-text-muted">
+              Live telemetry tracking granular edge storage, QUIC egress pipelines, and zero-knowledge ledger state proofs.
+            </p>
+</div>
+<div class="flex items-center gap-2 bg-cv-surface-muted px-3 py-1.5 rounded-lg border border-cv-border">
+<span class="font-label-xs text-label-xs text-cv-text-muted">Current Month Accrued:</span>
+<span class="font-headline-sm text-sm font-bold text-cv-primary">$54.20</span>
+</div>
+</div>
+<!-- Metering Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Item 1: Hot Storage -->
+<div class="p-4 rounded-lg bg-cv-surface-muted/50 border border-cv-border flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-cv-text">Hot Distributed Storage</span>
+<span class="font-code-md text-xs text-cv-text-muted">$0.008 / GB</span>
+</div>
+<p class="font-label-xs text-label-xs text-cv-text-muted mt-1">Multi-region active read/write replication layer.</p>
+<div class="mt-4 flex items-baseline justify-between">
+<div>
+<span class="font-headline-sm text-headline-sm font-bold text-cv-text">102.8 GB</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted ml-1">incurred</span>
+</div>
+<span class="font-headline-sm text-sm font-bold text-cv-text">$0.00</span>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-cv-border flex items-center justify-between font-label-xs text-label-xs text-cv-text-subtle">
+<span>Included in Mesh Tier (1.0 TB)</span>
+<span class="text-cv-success font-medium">Within Quota</span>
+</div>
+</div>
+<!-- Item 2: QUIC Multipath Egress -->
+<div class="p-4 rounded-lg bg-cv-surface-muted/50 border border-cv-border flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-cv-text">QUIC Multipath Egress</span>
+<span class="font-code-md text-xs text-cv-text-muted">$0.005 / GB post-quota</span>
+</div>
+<p class="font-label-xs text-label-xs text-cv-text-muted mt-1">Direct wire protocol encrypted high-throughput egress.</p>
+<div class="mt-4 flex items-baseline justify-between">
+<div>
+<span class="font-headline-sm text-headline-sm font-bold text-cv-text">1.04 TB</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted ml-1">transferred</span>
+</div>
+<span class="font-headline-sm text-sm font-bold text-cv-text">$0.00</span>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-cv-border flex items-center justify-between font-label-xs text-label-xs text-cv-text-subtle">
+<span>2.50 TB allowance (41.6% consumed)</span>
+<span class="text-cv-success font-medium">Zero Surcharge</span>
+</div>
+</div>
+<!-- Item 3: Merkle Proof Audit Logs -->
+<div class="p-4 rounded-lg bg-cv-surface-muted/50 border border-cv-border flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-cv-text">Merkle Proof Audit Logs</span>
+<span class="font-code-md text-xs text-cv-text-muted">$0.001 / GB</span>
+</div>
+<p class="font-label-xs text-label-xs text-cv-text-muted mt-1">Immutable cryptographic verification receipts per action.</p>
+<div class="mt-4 flex items-baseline justify-between">
+<div>
+<span class="font-headline-sm text-headline-sm font-bold text-cv-text">5.20 TB</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted ml-1">indexed</span>
+</div>
+<span class="font-headline-sm text-sm font-bold text-cv-text">$5.20</span>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-cv-border flex items-center justify-between font-label-xs text-label-xs text-cv-text-subtle">
+<span>Base tier: $49.00 + $5.20 ledger</span>
+<span class="text-cv-text font-medium">Billed Nov 01</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Billing History & Tax Receipts Data Table -->
+<section class="bg-cv-surface rounded-xl border border-cv-border shadow-sm overflow-hidden">
+<!-- Table Control Header -->
+<div class="p-5 border-b border-cv-border flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div>
+<h2 class="font-title-md text-title-md font-bold text-cv-text">Billing History &amp; Cryptographic Receipts</h2>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">
+              Verified tax receipts including cryptographic Merkle tree audit roots.
+            </p>
+</div>
+<!-- Filter Controls -->
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-cv-text-muted">
+<span class="material-symbols-outlined text-[18px]" data-icon="search">search</span>
+</span>
+<input class="h-9 pl-9 pr-3 text-body-sm bg-cv-surface rounded-lg border border-cv-border-strong focus:border-cv-primary focus:ring-1 focus:ring-cv-primary w-48 sm:w-60" placeholder="Filter by invoice ID..." type="text"/>
+</div>
+<select class="h-9 px-3 text-body-sm bg-cv-surface rounded-lg border border-cv-border-strong text-cv-text focus:border-cv-primary focus:ring-1 focus:ring-cv-primary">
+<option>Year 2025</option>
+<option>Year 2024</option>
+<option>All Time</option>
+</select>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="h-10 bg-cv-surface-muted border-b border-cv-border text-cv-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<th class="px-6 py-2 font-semibold">Invoice ID &amp; Cryptographic Hash</th>
+<th class="px-6 py-2 font-semibold">Billing Period</th>
+<th class="px-6 py-2 font-semibold">Amount</th>
+<th class="px-6 py-2 font-semibold">Status</th>
+<th class="px-6 py-2 font-semibold">Payment Method</th>
+<th class="px-6 py-2 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-cv-border font-body-sm text-body-sm">
+<!-- Row 1 -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150">
+<td class="px-6 py-3">
+<div class="flex flex-col">
+<span class="font-medium text-cv-text">INV-2025-09-001</span>
+<span class="font-code-md text-[11px] text-cv-text-muted tracking-tight truncate max-w-[200px]">0x98f4e2...a1120b</span>
+</div>
+</td>
+<td class="px-6 py-3 text-cv-text">Sep 1 – Sep 30, 2025</td>
+<td class="px-6 py-3 font-semibold text-cv-text">$49.00</td>
+<td class="px-6 py-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-xs text-label-xs font-medium bg-cv-success-subtle text-cv-success">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-success"></span>
+                    Paid
+                  </span>
+</td>
+<td class="px-6 py-3 text-cv-text-muted">Mastercard •••• 4821</td>
+<td class="px-6 py-3 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="p-1.5 rounded hover:bg-cv-surface-muted text-cv-primary transition-colors" title="Download PDF Invoice" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+</button>
+<button class="p-1.5 rounded hover:bg-cv-surface-muted text-cv-text-muted hover:text-cv-text transition-colors" title="View Merkle Receipt" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="policy">policy</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150">
+<td class="px-6 py-3">
+<div class="flex flex-col">
+<span class="font-medium text-cv-text">INV-2025-08-014</span>
+<span class="font-code-md text-[11px] text-cv-text-muted tracking-tight truncate max-w-[200px]">0x3bc14a...9df541</span>
+</div>
+</td>
+<td class="px-6 py-3 text-cv-text">Aug 1 – Aug 31, 2025</td>
+<td class="px-6 py-3 font-semibold text-cv-text">$49.00</td>
+<td class="px-6 py-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-xs text-label-xs font-medium bg-cv-success-subtle text-cv-success">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-success"></span>
+                    Paid
+                  </span>
+</td>
+<td class="px-6 py-3 text-cv-text-muted">Mastercard •••• 4821</td>
+<td class="px-6 py-3 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="p-1.5 rounded hover:bg-cv-surface-muted text-cv-primary transition-colors" title="Download PDF Invoice" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+</button>
+<button class="p-1.5 rounded hover:bg-cv-surface-muted text-cv-text-muted hover:text-cv-text transition-colors" title="View Merkle Receipt" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="policy">policy</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150">
+<td class="px-6 py-3">
+<div class="flex flex-col">
+<span class="font-medium text-cv-text">INV-2025-07-009</span>
+<span class="font-code-md text-[11px] text-cv-text-muted tracking-tight truncate max-w-[200px]">0x78ea90...c0393f</span>
+</div>
+</td>
+<td class="px-6 py-3 text-cv-text">Jul 1 – Jul 31, 2025</td>
+<td class="px-6 py-3 font-semibold text-cv-text">$52.40</td>
+<td class="px-6 py-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-xs text-label-xs font-medium bg-cv-success-subtle text-cv-success">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-success"></span>
+                    Paid
+                  </span>
+</td>
+<td class="px-6 py-3 text-cv-text-muted">Mastercard •••• 4821</td>
+<td class="px-6 py-3 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="p-1.5 rounded hover:bg-cv-surface-muted text-cv-primary transition-colors" title="Download PDF Invoice" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+</button>
+<button class="p-1.5 rounded hover:bg-cv-surface-muted text-cv-text-muted hover:text-cv-text transition-colors" title="View Merkle Receipt" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="policy">policy</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150">
+<td class="px-6 py-3">
+<div class="flex flex-col">
+<span class="font-medium text-cv-text">INV-2025-06-033</span>
+<span class="font-code-md text-[11px] text-cv-text-muted tracking-tight truncate max-w-[200px]">0x11ab44...2831bb</span>
+</div>
+</td>
+<td class="px-6 py-3 text-cv-text">Jun 1 – Jun 30, 2025</td>
+<td class="px-6 py-3 font-semibold text-cv-text">$49.00</td>
+<td class="px-6 py-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label-xs text-label-xs font-medium bg-cv-success-subtle text-cv-success">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-success"></span>
+                    Paid
+                  </span>
+</td>
+<td class="px-6 py-3 text-cv-text-muted">Mastercard •••• 4821</td>
+<td class="px-6 py-3 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="p-1.5 rounded hover:bg-cv-surface-muted text-cv-primary transition-colors" title="Download PDF Invoice" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+</button>
+<button class="p-1.5 rounded hover:bg-cv-surface-muted text-cv-text-muted hover:text-cv-text transition-colors" title="View Merkle Receipt" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="policy">policy</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination Footer -->
+<div class="p-4 bg-cv-surface-muted/40 border-t border-cv-border flex items-center justify-between text-cv-text-muted font-label-sm text-label-sm">
+<span>Showing 4 of 24 archived ledger receipts</span>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded bg-cv-surface border border-cv-border text-cv-text-subtle opacity-50 cursor-not-allowed" disabled="" type="button">Previous</button>
+<button class="px-2.5 py-1 rounded bg-cv-surface border border-cv-border-strong text-cv-text hover:bg-cv-surface-hover" type="button">Next</button>
+</div>
+</div>
+</section>
+<!-- Enterprise Tax Information & Billing Profile Section -->
+<section class="bg-cv-surface rounded-xl border border-cv-border shadow-sm p-6">
+<div class="flex items-center justify-between pb-4 border-b border-cv-border">
+<div>
+<h2 class="font-title-md text-title-md font-bold text-cv-text">Enterprise Tax Information &amp; Entity Profiles</h2>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">
+              Legal identification parameters applied automatically to generated VAT reverse-charge and tax schedules.
+            </p>
+</div>
+<button class="px-3.5 py-1.5 rounded-lg border border-cv-border-strong text-cv-text font-label-md text-label-md hover:bg-cv-surface-hover transition-colors" type="button">
+            Edit Details
+          </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-5">
+<!-- Left: Tax IDs & Legal Entity -->
+<div class="space-y-4">
+<div>
+<label class="block font-label-md text-label-md font-medium text-cv-text mb-1">Company Registered Legal Name</label>
+<input class="w-full h-10 px-3 bg-cv-surface-muted border border-cv-border rounded-lg text-cv-text font-body-sm text-body-sm cursor-default" readonly="" type="text" value="Acme Distributed Systems, Inc."/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md font-medium text-cv-text mb-1">EU VAT Identification</label>
+<div class="flex items-center">
+<input class="w-full h-10 px-3 bg-cv-surface-muted border border-cv-border rounded-l-lg text-cv-text font-code-md text-code-md cursor-default" readonly="" type="text" value="EU372009182"/>
+<span class="h-10 px-2.5 bg-cv-success-subtle border border-l-0 border-cv-border rounded-r-lg flex items-center justify-center text-cv-success">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+</span>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md font-medium text-cv-text mb-1">US Tax ID (EIN)</label>
+<input class="w-full h-10 px-3 bg-cv-surface-muted border border-cv-border rounded-lg text-cv-text font-code-md text-code-md cursor-default" readonly="" type="text" value="94-2849102"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md font-medium text-cv-text mb-1">Physical Billing Address</label>
+<textarea class="w-full p-3 bg-cv-surface-muted border border-cv-border rounded-lg text-cv-text font-body-sm text-body-sm resize-none cursor-default" readonly="" rows="2">450 Mission St, Suite 800, San Francisco, CA 94105, United States</textarea>
+</div>
+</div>
+<!-- Right: Invoice Notifications & Auto Dispatch -->
+<div class="space-y-4">
+<div>
+<label class="block font-label-md text-label-md font-medium text-cv-text mb-1">Invoice Email Dispatch List</label>
+<p class="font-label-xs text-label-xs text-cv-text-muted mb-2">Automated cryptographic PDF invoices and XML settlement hashes are dispatched here upon cycle closing.</p>
+<div class="space-y-2">
+<div class="flex items-center justify-between p-2.5 rounded-lg border border-cv-border bg-cv-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-cv-text-muted text-[18px]" data-icon="mail">mail</span>
+<span class="font-body-sm text-body-sm text-cv-text">billing@partner-org.com</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] bg-cv-primary-subtle text-cv-primary font-medium">Primary</span>
+</div>
+<span class="material-symbols-outlined text-cv-success text-[18px]" data-icon="check">check</span>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg border border-cv-border bg-cv-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-cv-text-muted text-[18px]" data-icon="mail">mail</span>
+<span class="font-body-sm text-body-sm text-cv-text">accounts-payable@partner-org.com</span>
+</div>
+<button class="text-cv-text-muted hover:text-cv-danger transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Toggle options -->
+<div class="pt-2 space-y-3">
+<label class="flex items-start gap-3 cursor-pointer">
+<input checked="" class="mt-0.5 h-4 w-4 rounded border-cv-border-strong text-cv-primary focus:ring-cv-primary/30" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-medium text-cv-text">Attach raw Merkle Proof JSON to billing emails</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">Allows internal systems to automatically verify ledger integrity against our global consensus chain.</span>
+</div>
+</label>
+<label class="flex items-start gap-3 cursor-pointer">
+<input checked="" class="mt-0.5 h-4 w-4 rounded border-cv-border-strong text-cv-primary focus:ring-cv-primary/30" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-medium text-cv-text">Notify 7 days prior to annual tier renewal</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">Sent to primary billing contact and Dr. Elena Rostova.</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom System Footer -->
+<footer class="pt-4 pb-8 flex flex-col sm:flex-row items-center justify-between text-cv-text-muted font-label-xs text-label-xs border-t border-cv-border gap-2">
+<div class="flex items-center gap-2">
+<span>CloudVault Enterprise Storage Engine v4.12.0-mesh</span>
+<span>•</span>
+<span class="text-cv-success inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-success"></span>
+            Ledger Nodes Synchronized
+          </span>
+</div>
+<div class="flex items-center gap-4">
+<a class="hover:text-cv-text transition-colors" href="#">SLA Commitments</a>
+<a class="hover:text-cv-text transition-colors" href="#">Cryptographic Keys</a>
+<a class="hover:text-cv-text transition-colors" href="#">Security Compliance</a>
+</div>
+</footer>
+</main>
+</div>
+</body></html>

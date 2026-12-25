@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-cv-background" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudVault — Recent Files</title>
+<!-- Fonts: Manrope (Headings), Inter (Body & Labels), JetBrains Mono (Hashes/Code) -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#e5e9e4",
+            "cv-info-subtle": "#E6EEF7",
+            "inverse-on-surface": "#edf2ed",
+            "surface": "#f6fbf5",
+            "on-background": "#181d1a",
+            "cv-primary": "#245C4F",
+            "on-tertiary-fixed": "#001c37",
+            "on-primary": "#ffffff",
+            "surface-container": "#ebefea",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#a0f4c1",
+            "error": "#ba1a1a",
+            "surface-container-highest": "#dfe4df",
+            "secondary-container": "#9df2be",
+            "on-surface": "#181d1a",
+            "cv-surface-muted": "#F3F5F4",
+            "cv-text-muted": "#737B76",
+            "on-tertiary-container": "#a1caff",
+            "cv-warning-subtle": "#FBF0DC",
+            "secondary": "#0f6c43",
+            "cv-success": "#247A50",
+            "cv-surface-hover": "#F0F2F1",
+            "on-primary-fixed-variant": "#155043",
+            "tertiary": "#003e6d",
+            "surface-container-lowest": "#ffffff",
+            "cv-warning": "#A86A00",
+            "tertiary-fixed": "#d2e4ff",
+            "cv-danger": "#C43D3D",
+            "cv-info": "#2A5A8C",
+            "tertiary-container": "#245587",
+            "inverse-surface": "#2c322e",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#005231",
+            "on-error": "#ffffff",
+            "cv-danger-hover": "#A83030",
+            "background": "#f6fbf5",
+            "surface-bright": "#f6fbf5",
+            "cv-text-inverse": "#FFFFFF",
+            "cv-border-focus": "#245C4F",
+            "cv-text": "#202522",
+            "outline-variant": "#bfc9c4",
+            "cv-primary-subtle-hover": "#D6E5E0",
+            "surface-dim": "#d7dbd6",
+            "surface-container-low": "#f0f5f0",
+            "primary-fixed-dim": "#99d2c1",
+            "cv-success-subtle": "#E5F2EB",
+            "surface-tint": "#31685a",
+            "inverse-primary": "#99d2c1",
+            "cv-background": "#F8F9FA",
+            "primary-container": "#245c4f",
+            "primary": "#034438",
+            "on-error-container": "#93000a",
+            "surface-variant": "#dfe4df",
+            "primary-fixed": "#b5eedd",
+            "on-surface-variant": "#404945",
+            "on-secondary-fixed": "#002111",
+            "on-primary-fixed": "#00201a",
+            "cv-primary-subtle": "#E6EFEC",
+            "cv-primary-hover": "#19483D",
+            "outline": "#707975",
+            "cv-border-strong": "#D2D7D4",
+            "on-secondary-container": "#177047",
+            "on-primary-container": "#9ad2c2",
+            "cv-file-audio": "#7A4BA8",
+            "cv-text-subtle": "#9AA29D",
+            "cv-surface": "#FFFFFF",
+            "cv-primary-active": "#123630",
+            "tertiary-fixed-dim": "#a0c9ff",
+            "on-secondary": "#ffffff",
+            "cv-border": "#E6E9E7",
+            "secondary-fixed-dim": "#85d8a6",
+            "cv-danger-subtle": "#F8E7E7",
+            "on-tertiary-fixed-variant": "#12497a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter"],
+            "headline-md": ["Manrope"],
+            "label-md": ["Inter"],
+            "code-md": ["JetBrains Mono"],
+            "headline-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Manrope"],
+            "headline-xl": ["Manrope"],
+            "title-md": ["Manrope"],
+            "body-lg": ["Inter"],
+            "label-xs": ["Inter"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["30px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "title-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-xs": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .material-symbols-fill {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="h-full bg-cv-background text-cv-text antialiased selection:bg-cv-primary-subtle selection:text-cv-primary">
+<!-- ==================== SHARED COMPONENT: SideNavBar ==================== -->
+<aside class="fixed top-0 left-0 h-screen w-60 z-30 bg-cv-surface border-r border-cv-border select-none">
+<div class="flex flex-col justify-between h-full w-60 p-4">
+<!-- Top Section -->
+<div class="space-y-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-1.5">
+<div class="w-8 h-8 rounded-lg bg-cv-primary flex items-center justify-center text-white shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="cloud">cloud</span>
+</div>
+<div class="flex flex-col overflow-hidden">
+<span class="font-headline-sm text-headline-sm font-bold text-cv-text tracking-tight truncate leading-tight">CloudVault</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider truncate">Enterprise Storage</span>
+</div>
+</div>
+<!-- Main Navigation Links -->
+<nav aria-label="Main Navigation" class="space-y-1">
+<!-- All Files (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+<span class="font-label-md text-label-md">All Files</span>
+</a>
+<!-- Recent (ACTIVE) -->
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-cv-primary-subtle text-cv-primary font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+<span class="font-label-md text-label-md">Recent</span>
+</a>
+<!-- Shared (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Shared</span>
+</a>
+<!-- Starred (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+<span class="font-label-md text-label-md">Starred</span>
+</a>
+<!-- Trash (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+<span class="font-label-md text-label-md">Trash</span>
+</a>
+<!-- Settings (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom / Footer Section -->
+<div class="space-y-4 pt-4 border-t border-cv-border">
+<!-- Auxiliary Nav -->
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md">Documentation</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="cloud">cloud</span>
+<span class="font-label-md text-label-md">Storage Management</span>
+</a>
+</div>
+<!-- Storage Capacity Meter (102.8 GB / 1.0 TB) -->
+<div class="p-3 bg-cv-surface-muted rounded-lg border border-cv-border space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider">Storage Pool</span>
+<span class="font-label-xs text-label-xs font-code-md text-cv-text">10.3%</span>
+</div>
+<div class="w-full bg-cv-border-strong h-1.5 rounded-full overflow-hidden">
+<div class="bg-cv-primary h-full rounded-full" style="width: 10.28%;"></div>
+</div>
+<div class="flex justify-between items-center text-cv-text-muted font-label-xs text-label-xs">
+<span>102.8 GB used</span>
+<span>1.0 TB cap</span>
+</div>
+</div>
+<!-- Collapse Sidebar Action -->
+<button class="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-sm text-label-sm transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span>
+<span>Collapse</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- ==================== MAIN CONTENT WRAPPER ==================== -->
+<div class="pl-60 flex flex-col min-h-screen">
+<!-- ==================== SHARED COMPONENT: TopNavBar ==================== -->
+<header class="sticky top-0 z-20 h-14 w-full bg-cv-surface border-b border-cv-border">
+<div class="flex items-center justify-between h-14 px-6 w-full max-w-[1440px] ml-auto">
+<!-- Search Bar (on_left) -->
+<div class="flex items-center w-full max-w-md">
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-cv-text-muted">
+<span class="material-symbols-outlined text-[18px]" data-icon="search">search</span>
+</div>
+<input class="block w-full pl-9 pr-8 py-1.5 text-cv-text font-body-sm text-body-sm bg-cv-surface border border-cv-border rounded-md placeholder-cv-text-muted focus:outline-none focus:border-cv-primary focus:ring-1 focus:ring-cv-primary transition-all duration-150" placeholder="Search files, tags, and cryptographic hashes..." type="text"/>
+<div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none">
+<kbd class="px-1.5 py-0.5 text-[10px] font-code-md text-cv-text-muted bg-cv-surface-muted border border-cv-border rounded">⌘K</kbd>
+</div>
+</div>
+</div>
+<!-- Trailing Actions & Profile -->
+<div class="flex items-center gap-3">
+<!-- Trailing Primary Action: Upload -->
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-white font-label-md text-label-md font-medium shadow-sm transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="upload">upload</span>
+<span>Upload</span>
+</button>
+<div class="h-4 w-px bg-cv-border mx-1"></div>
+<!-- Trailing Icon Action: notifications -->
+<button aria-label="Notifications" class="p-2 rounded-md text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 relative" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-cv-primary rounded-full"></span>
+</button>
+<!-- Profile Image Avatar Dropdown Trigger -->
+<div class="flex items-center gap-2 pl-1 cursor-pointer">
+<img alt="User profile avatar dropdown trigger" class="w-8 h-8 rounded-full border border-cv-border object-cover" data-alt="Close-up professional studio headshot portrait of an enterprise software engineering director with neat dark hair and confident expression, illuminated by diffuse neutral light against an understated gray studio background in clean corporate editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALYqyFaQW74VYEnUo2eLbgqN7NCUNVjRz7vZISmRLc1c9axC-ULO1VYG4s2SL9obe62gjfRoSHyfGZR6_g3QvvV3HspGvrDm4Geut_ZY_LjosB6I8RJSIl4VVfB1qpifM1QYYhW_4g_kXzbn-q-RuendLOi3pERdUYbIESmyrYwkUhXBaTy0qoaJpKNTXIWAtKuDf0gJONBnCUOdM_e6IvQLINd4WDVIr8J_vbrHnp"/>
+<span class="material-symbols-outlined text-cv-text-muted text-[16px]" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+</header>
+<!-- ==================== MAIN WORKSPACE CANVAS ==================== -->
+<main class="flex-1 w-full max-w-[1440px] px-6 py-6 mx-auto space-y-6">
+<!-- Page Header & Action Toolbar -->
+<section class="space-y-4">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-cv-text tracking-tight font-bold">Recent Files</h1>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-1">Chronological access log and recent modifications across active workspace vaults</p>
+</div>
+<!-- Action Toolbar -->
+<div class="flex flex-wrap items-center gap-2.5">
+<!-- Filter by Timeframe -->
+<div class="inline-flex p-0.5 bg-cv-surface-muted rounded-md border border-cv-border">
+<button class="px-2.5 py-1 rounded text-xs font-label-sm font-medium bg-white text-cv-text shadow-sm transition-colors duration-150" type="button">Today</button>
+<button class="px-2.5 py-1 rounded text-xs font-label-sm font-medium text-cv-text-muted hover:text-cv-text transition-colors duration-150" type="button">Past 7 Days</button>
+<button class="px-2.5 py-1 rounded text-xs font-label-sm font-medium text-cv-text-muted hover:text-cv-text transition-colors duration-150" type="button">Past 30 Days</button>
+</div>
+<!-- File Type Dropdown -->
+<div class="relative inline-block">
+<select class="appearance-none bg-cv-surface border border-cv-border rounded-md pl-3 pr-8 py-1.5 font-label-sm text-label-sm text-cv-text hover:bg-cv-surface-hover focus:outline-none focus:border-cv-primary focus:ring-1 focus:ring-cv-primary transition-colors cursor-pointer">
+<option selected="">All Types</option>
+<option>Archives</option>
+<option>Documents</option>
+<option>Images</option>
+<option>Code</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-cv-text-muted">
+<span class="material-symbols-outlined text-[16px]" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="h-5 w-px bg-cv-border"></div>
+<!-- View Toggle: Active Table vs Grid -->
+<div class="inline-flex rounded-md border border-cv-border bg-cv-surface p-0.5">
+<button class="p-1 rounded bg-cv-primary-subtle text-cv-primary" title="Table view" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="table_rows">table_rows</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="Grid view" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="grid_view">grid_view</span>
+</button>
+</div>
+<!-- Quick Refresh -->
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-cv-border bg-cv-surface hover:bg-cv-surface-hover text-cv-text font-label-sm text-label-sm transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="refresh">refresh</span>
+<span>Quick Refresh</span>
+</button>
+</div>
+</div>
+</section>
+<!-- DATA TABLE CONTAINER -->
+<section class="bg-cv-surface border border-cv-border rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(32,37,34,0.05)]">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<!-- Standard Table Header -->
+<thead>
+<tr class="h-10 bg-cv-surface-muted border-b border-cv-border font-label-xs text-label-xs text-cv-text-muted uppercase tracking-[0.04em]">
+<th class="w-8 pl-4 pr-1 py-2" scope="col">
+<input class="w-4 h-4 rounded border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 cursor-pointer" type="checkbox"/>
+</th>
+<th class="w-8 px-1 py-2 text-center" scope="col">
+<span class="sr-only">Star</span>
+</th>
+<th class="px-4 py-2 font-medium" scope="col">Name</th>
+<th class="px-4 py-2 font-medium" scope="col">Event / Action Type</th>
+<th class="px-4 py-2 font-medium text-right" scope="col">Size</th>
+<th class="px-4 py-2 font-medium" scope="col">Last Accessed / Modified</th>
+<th class="px-4 py-2 font-medium font-code-md" scope="col">Integrity Hash</th>
+<th class="w-24 px-4 py-2 text-right font-medium" scope="col">Actions</th>
+</tr>
+</thead>
+<!-- Table Body with Chronological Groupings -->
+<tbody class="divide-y divide-cv-border font-body-sm text-body-sm">
+<!-- ================= GROUP 1: Today — 3 items ================= -->
+<tr class="bg-cv-surface-muted/60">
+<td class="px-4 py-2" colspan="8">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-primary"></span>
+<span class="font-label-xs text-label-xs font-semibold text-cv-text uppercase tracking-wider">Today</span>
+<span class="text-cv-text-muted font-label-xs text-label-xs font-normal">— 3 items</span>
+</div>
+</td>
+</tr>
+<!-- Item 1: Dataset_Q4_Full_Archive.tar.gz -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150 group">
+<td class="pl-4 pr-1 py-2">
+<input class="w-4 h-4 rounded border-cv-border-strong text-cv-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-1 py-2 text-center text-cv-warning">
+<button aria-label="Starred" class="inline-flex items-center" type="button">
+<span class="material-symbols-fill text-cv-warning" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded bg-cv-warning-subtle text-cv-warning flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]" data-icon="folder_zip">folder_zip</span>
+</div>
+<div class="flex flex-col">
+<span class="font-medium text-cv-text group-hover:text-cv-primary transition-colors">Dataset_Q4_Full_Archive.tar.gz</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">Tar Archive</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-cv-primary-subtle text-cv-primary font-label-xs text-label-xs font-medium">
+<span class="material-symbols-outlined text-[14px]" data-icon="arrow_upward">arrow_upward</span>
+<span>Uploaded 24m ago</span>
+</div>
+<span class="ml-2 font-label-xs text-label-xs text-cv-text-muted">by Dr. Elena Rostova</span>
+</td>
+<td class="px-4 py-2 text-right font-code-md text-cv-text">18.60 GB</td>
+<td class="px-4 py-2 text-cv-text-muted font-body-sm">Today, 15:48</td>
+<td class="px-4 py-2">
+<span class="inline-block px-1.5 py-0.5 font-code-md text-[12px] bg-cv-surface-muted text-cv-text-muted rounded border border-cv-border">SHA-256: 0x487f...901a</span>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="Share" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="Download" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="More options" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Item 2: q4_inbound_relay_manifest.json -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150 group">
+<td class="pl-4 pr-1 py-2">
+<input class="w-4 h-4 rounded border-cv-border-strong text-cv-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-1 py-2 text-center text-cv-text-subtle">
+<button aria-label="Not starred" class="inline-flex items-center text-cv-text-muted hover:text-cv-warning" type="button">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+</button>
+</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded bg-cv-info-subtle text-cv-info flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]" data-icon="code">code</span>
+</div>
+<div class="flex flex-col">
+<span class="font-medium text-cv-text group-hover:text-cv-primary transition-colors">q4_inbound_relay_manifest.json</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">JSON Config</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-cv-surface-muted text-cv-text font-label-xs text-label-xs font-medium">
+<span class="material-symbols-outlined text-[14px]" data-icon="edit">edit</span>
+<span>Modified 1h ago</span>
+</div>
+<span class="ml-2 font-label-xs text-label-xs text-cv-text-muted">by System Pipeline</span>
+</td>
+<td class="px-4 py-2 text-right font-code-md text-cv-text">4.2 MB</td>
+<td class="px-4 py-2 text-cv-text-muted font-body-sm">Today, 14:12</td>
+<td class="px-4 py-2">
+<span class="inline-block px-1.5 py-0.5 font-code-md text-[12px] bg-cv-surface-muted text-cv-text-muted rounded border border-cv-border">SHA-256: 0x91da...cc81</span>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="Share" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="Download" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="More options" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Item 3: sec_compliance_audit_2025.pdf -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150 group">
+<td class="pl-4 pr-1 py-2">
+<input class="w-4 h-4 rounded border-cv-border-strong text-cv-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-1 py-2 text-center text-cv-warning">
+<button aria-label="Starred" class="inline-flex items-center" type="button">
+<span class="material-symbols-fill text-cv-warning" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded bg-cv-danger-subtle text-cv-danger flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+</div>
+<div class="flex flex-col">
+<span class="font-medium text-cv-text group-hover:text-cv-primary transition-colors">sec_compliance_audit_2025.pdf</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">PDF Document</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-cv-surface-muted text-cv-text font-label-xs text-label-xs font-medium">
+<span class="material-symbols-outlined text-[14px]" data-icon="visibility">visibility</span>
+<span>Viewed 3h ago</span>
+</div>
+<span class="ml-2 font-label-xs text-label-xs text-cv-text-muted">by You</span>
+</td>
+<td class="px-4 py-2 text-right font-code-md text-cv-text">14.8 MB</td>
+<td class="px-4 py-2 text-cv-text-muted font-body-sm">Today, 12:20</td>
+<td class="px-4 py-2">
+<span class="inline-block px-1.5 py-0.5 font-code-md text-[12px] bg-cv-surface-muted text-cv-text-muted rounded border border-cv-border">SHA-256: 0x33e1...58a0</span>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="Share" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="Download" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="More options" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ================= GROUP 2: Yesterday — 2 items ================= -->
+<tr class="bg-cv-surface-muted/60">
+<td class="px-4 py-2" colspan="8">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-text-muted"></span>
+<span class="font-label-xs text-label-xs font-semibold text-cv-text uppercase tracking-wider">Yesterday</span>
+<span class="text-cv-text-muted font-label-xs text-label-xs font-normal">— 2 items</span>
+</div>
+</td>
+</tr>
+<!-- Item 4: cluster_telemetry_dump_node02.parquet -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150 group">
+<td class="pl-4 pr-1 py-2">
+<input class="w-4 h-4 rounded border-cv-border-strong text-cv-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-1 py-2 text-center text-cv-text-subtle">
+<button aria-label="Not starred" class="inline-flex items-center text-cv-text-muted hover:text-cv-warning" type="button">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+</button>
+</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded bg-cv-success-subtle text-cv-success flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]" data-icon="dataset">dataset</span>
+</div>
+<div class="flex flex-col">
+<span class="font-medium text-cv-text group-hover:text-cv-primary transition-colors">cluster_telemetry_dump_node02.parquet</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">Parquet Dataset</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-cv-surface-muted text-cv-text font-label-xs text-label-xs font-medium">
+<span class="material-symbols-outlined text-[14px]" data-icon="edit">edit</span>
+<span>Modified yesterday 16:42</span>
+</div>
+<span class="ml-2 font-label-xs text-label-xs text-cv-text-muted">by Node Agent</span>
+</td>
+<td class="px-4 py-2 text-right font-code-md text-cv-text">840.1 MB</td>
+<td class="px-4 py-2 text-cv-text-muted font-body-sm">Yesterday, 16:42</td>
+<td class="px-4 py-2">
+<span class="inline-block px-1.5 py-0.5 font-code-md text-[12px] bg-cv-surface-muted text-cv-text-muted rounded border border-cv-border">SHA-256: 0x76b2...ef18</span>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="Share" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="Download" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="More options" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Item 5: cloudvault_architecture_v4.png -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150 group">
+<td class="pl-4 pr-1 py-2">
+<input class="w-4 h-4 rounded border-cv-border-strong text-cv-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-1 py-2 text-center text-cv-text-subtle">
+<button aria-label="Not starred" class="inline-flex items-center text-cv-text-muted hover:text-cv-warning" type="button">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+</button>
+</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded bg-cv-info-subtle text-cv-info flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]" data-icon="image">image</span>
+</div>
+<div class="flex flex-col">
+<span class="font-medium text-cv-text group-hover:text-cv-primary transition-colors">cloudvault_architecture_v4.png</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">PNG Image</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-cv-surface-muted text-cv-text font-label-xs text-label-xs font-medium">
+<span class="material-symbols-outlined text-[14px]" data-icon="visibility">visibility</span>
+<span>Viewed yesterday 11:15</span>
+</div>
+<span class="ml-2 font-label-xs text-label-xs text-cv-text-muted">by Marc Davies</span>
+</td>
+<td class="px-4 py-2 text-right font-code-md text-cv-text">6.4 MB</td>
+<td class="px-4 py-2 text-cv-text-muted font-body-sm">Yesterday, 11:15</td>
+<td class="px-4 py-2">
+<span class="inline-block px-1.5 py-0.5 font-code-md text-[12px] bg-cv-surface-muted text-cv-text-muted rounded border border-cv-border">SHA-256: 0xaa20...71fe</span>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="Share" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="Download" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="More options" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ================= GROUP 3: Earlier this week — 2 items ================= -->
+<tr class="bg-cv-surface-muted/60">
+<td class="px-4 py-2" colspan="8">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-text-subtle"></span>
+<span class="font-label-xs text-label-xs font-semibold text-cv-text uppercase tracking-wider">Earlier this week</span>
+<span class="text-cv-text-muted font-label-xs text-label-xs font-normal">— 2 items</span>
+</div>
+</td>
+</tr>
+<!-- Item 6: customer_encryption_keys_policy.docx -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150 group">
+<td class="pl-4 pr-1 py-2">
+<input class="w-4 h-4 rounded border-cv-border-strong text-cv-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-1 py-2 text-center text-cv-text-subtle">
+<button aria-label="Not starred" class="inline-flex items-center text-cv-text-muted hover:text-cv-warning" type="button">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+</button>
+</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded bg-cv-info-subtle text-cv-info flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]" data-icon="article">article</span>
+</div>
+<div class="flex flex-col">
+<span class="font-medium text-cv-text group-hover:text-cv-primary transition-colors">customer_encryption_keys_policy.docx</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">Word Doc</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-cv-surface-muted text-cv-text font-label-xs text-label-xs font-medium">
+<span class="material-symbols-outlined text-[14px]" data-icon="edit">edit</span>
+<span>Modified May 14</span>
+</div>
+<span class="ml-2 font-label-xs text-label-xs text-cv-text-muted">by Legal Review</span>
+</td>
+<td class="px-4 py-2 text-right font-code-md text-cv-text">1.1 MB</td>
+<td class="px-4 py-2 text-cv-text-muted font-body-sm">May 14, 09:30</td>
+<td class="px-4 py-2">
+<span class="inline-block px-1.5 py-0.5 font-code-md text-[12px] bg-cv-surface-muted text-cv-text-muted rounded border border-cv-border">SHA-256: 0x8b3f...44d9</span>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="Share" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="Download" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="More options" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Item 7: benchmark_quic_vs_tcp_egress.csv -->
+<tr class="h-[52px] hover:bg-cv-surface-hover transition-colors duration-150 group">
+<td class="pl-4 pr-1 py-2">
+<input class="w-4 h-4 rounded border-cv-border-strong text-cv-primary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-1 py-2 text-center text-cv-warning">
+<button aria-label="Starred" class="inline-flex items-center" type="button">
+<span class="material-symbols-fill text-cv-warning" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+</td>
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded bg-cv-success-subtle text-cv-success flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]" data-icon="table_chart">table_chart</span>
+</div>
+<div class="flex flex-col">
+<span class="font-medium text-cv-text group-hover:text-cv-primary transition-colors">benchmark_quic_vs_tcp_egress.csv</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">CSV Spreadsheet</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-cv-surface-muted text-cv-text font-label-xs text-label-xs font-medium">
+<span class="material-symbols-outlined text-[14px]" data-icon="edit">edit</span>
+<span>Modified May 13</span>
+</div>
+<span class="ml-2 font-label-xs text-label-xs text-cv-text-muted">by Network Ops</span>
+</td>
+<td class="px-4 py-2 text-right font-code-md text-cv-text">54.3 MB</td>
+<td class="px-4 py-2 text-cv-text-muted font-body-sm">May 13, 18:04</td>
+<td class="px-4 py-2">
+<span class="inline-block px-1.5 py-0.5 font-code-md text-[12px] bg-cv-surface-muted text-cv-text-muted rounded border border-cv-border">SHA-256: 0x1990...b541</span>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="Share" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="Download" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface transition-colors" title="More options" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Pagination & Summary Bar -->
+<div class="h-12 px-4 border-t border-cv-border bg-cv-surface flex items-center justify-between font-body-sm text-body-sm">
+<div class="text-cv-text-muted font-label-sm text-label-sm">
+            Showing <span class="font-medium text-cv-text">7</span> of <span class="font-medium text-cv-text">42</span> recent activities
+          </div>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 text-xs font-label-sm rounded border border-cv-border text-cv-text-muted opacity-50 cursor-not-allowed" disabled="" type="button">Previous</button>
+<span class="px-2 font-code-md text-xs text-cv-text">1 / 6</span>
+<button class="px-2.5 py-1 text-xs font-label-sm rounded border border-cv-border text-cv-text hover:bg-cv-surface-hover transition-colors" type="button">Next</button>
+</div>
+</div>
+</section>
+<!-- Vault Health & Quick Metadata Panel (Bento/Card pattern) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+<!-- Card 1 -->
+<div class="p-4 bg-cv-surface border border-cv-border rounded-lg shadow-[0_1px_2px_rgba(32,37,34,0.05)] flex items-start gap-3">
+<div class="p-2 rounded-md bg-cv-primary-subtle text-cv-primary">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</div>
+<div class="space-y-0.5">
+<span class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider">Integrity Monitoring</span>
+<div class="font-headline-sm text-headline-sm font-semibold text-cv-text">100% Verified</div>
+<p class="font-body-sm text-body-sm text-cv-text-muted text-xs">All 7 recent items match baseline SHA-256 cryptographic signatures.</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-4 bg-cv-surface border border-cv-border rounded-lg shadow-[0_1px_2px_rgba(32,37,34,0.05)] flex items-start gap-3">
+<div class="p-2 rounded-md bg-cv-info-subtle text-cv-info">
+<span class="material-symbols-outlined" data-icon="sync">sync</span>
+</div>
+<div class="space-y-0.5">
+<span class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider">Sync Pipeline</span>
+<div class="font-headline-sm text-headline-sm font-semibold text-cv-text">Realtime Active</div>
+<p class="font-body-sm text-body-sm text-cv-text-muted text-xs">US-East telemetry endpoint connected. Inbound lag 42ms.</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-4 bg-cv-surface border border-cv-border rounded-lg shadow-[0_1px_2px_rgba(32,37,34,0.05)] flex items-start gap-3">
+<div class="p-2 rounded-md bg-cv-warning-subtle text-cv-warning">
+<span class="material-symbols-outlined" data-icon="lock_clock">lock_clock</span>
+</div>
+<div class="space-y-0.5">
+<span class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider">Retention Lifecycle</span>
+<div class="font-headline-sm text-headline-sm font-semibold text-cv-text">90 Days Cache</div>
+<p class="font-body-sm text-body-sm text-cv-text-muted text-xs">Unstarred temp datasets scheduled for tier-2 warm migration.</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

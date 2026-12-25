@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-cv-background" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudVault - Security Settings</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#707975",
+            "error": "#ba1a1a",
+            "surface-bright": "#f6fbf5",
+            "on-tertiary": "#ffffff",
+            "surface": "#f6fbf5",
+            "cv-text-inverse": "#FFFFFF",
+            "on-secondary-fixed": "#002111",
+            "primary-fixed": "#b5eedd",
+            "on-primary": "#ffffff",
+            "cv-text-muted": "#737B76",
+            "on-primary-fixed-variant": "#155043",
+            "cv-primary": "#245C4F",
+            "cv-warning": "#A86A00",
+            "cv-background": "#F8F9FA",
+            "inverse-primary": "#99d2c1",
+            "inverse-surface": "#2c322e",
+            "secondary-fixed-dim": "#85d8a6",
+            "cv-danger-subtle": "#F8E7E7",
+            "on-secondary-container": "#177047",
+            "cv-primary-subtle": "#E6EFEC",
+            "cv-info-subtle": "#E6EEF7",
+            "outline-variant": "#bfc9c4",
+            "surface-container-high": "#e5e9e4",
+            "on-surface-variant": "#404945",
+            "surface-dim": "#d7dbd6",
+            "cv-primary-active": "#123630",
+            "cv-text-subtle": "#9AA29D",
+            "secondary-container": "#9df2be",
+            "cv-primary-hover": "#19483D",
+            "cv-text": "#202522",
+            "primary-fixed-dim": "#99d2c1",
+            "on-error": "#ffffff",
+            "on-background": "#181d1a",
+            "cv-success": "#247A50",
+            "tertiary-container": "#245587",
+            "cv-info": "#2A5A8C",
+            "cv-danger": "#C43D3D",
+            "surface-tint": "#31685a",
+            "on-tertiary-container": "#a1caff",
+            "tertiary": "#003e6d",
+            "cv-file-audio": "#7A4BA8",
+            "secondary-fixed": "#a0f4c1",
+            "primary": "#034438",
+            "cv-border": "#E6E9E7",
+            "cv-warning-subtle": "#FBF0DC",
+            "error-container": "#ffdad6",
+            "cv-success-subtle": "#E5F2EB",
+            "cv-primary-subtle-hover": "#D6E5E0",
+            "cv-surface": "#FFFFFF",
+            "surface-container": "#ebefea",
+            "on-secondary-fixed-variant": "#005231",
+            "on-error-container": "#93000a",
+            "cv-danger-hover": "#A83030",
+            "on-tertiary-fixed-variant": "#12497a",
+            "surface-variant": "#dfe4df",
+            "on-surface": "#181d1a",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f0f5f0",
+            "secondary": "#0f6c43",
+            "on-primary-container": "#9ad2c2",
+            "on-primary-fixed": "#00201a",
+            "tertiary-fixed": "#d2e4ff",
+            "on-tertiary-fixed": "#001c37",
+            "cv-border-focus": "#245C4F",
+            "primary-container": "#245c4f",
+            "cv-surface-muted": "#F3F5F4",
+            "surface-container-highest": "#dfe4df",
+            "cv-border-strong": "#D2D7D4",
+            "background": "#f6fbf5",
+            "tertiary-fixed-dim": "#a0c9ff",
+            "on-secondary": "#ffffff",
+            "cv-surface-hover": "#F0F2F1",
+            "inverse-on-surface": "#edf2ed"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "headline-sm": ["Manrope", "sans-serif"],
+            "headline-md": ["Manrope", "sans-serif"],
+            "headline-lg": ["Manrope", "sans-serif"],
+            "title-md": ["Manrope", "sans-serif"],
+            "label-xs": ["Inter", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "headline-xl": ["Manrope", "sans-serif"],
+            "code-md": ["JetBrains Mono", "monospace"],
+            "label-sm": ["Inter", "sans-serif"]
+          },
+          "fontSize": {
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "headline-lg": ["30px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "title-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-xs": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="h-full font-body-sm text-body-sm text-cv-text bg-cv-background antialiased flex flex-col">
+<!-- Mobile Overlay Drawer Backdrop -->
+<div class="fixed inset-0 bg-[#202522]/45 z-40 hidden lg:hidden transition-opacity" id="mobile-sidebar-backdrop"></div>
+<!-- SideNavBar Component (Shared Anchor) -->
+<aside class="fixed top-0 left-0 h-screen w-60 z-50 bg-cv-surface dark:bg-cv-surface border-r border-cv-border dark:border-cv-border-strong transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out" id="sidebar">
+<div class="flex flex-col justify-between h-full w-60 p-4 select-none">
+<!-- Brand & Header -->
+<div>
+<div class="flex items-center gap-3 px-2 pt-1 pb-4 border-b border-cv-border">
+<div class="w-8 h-8 rounded bg-cv-primary flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="cloud">cloud</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm font-bold text-cv-text dark:text-cv-text-inverse tracking-tight truncate leading-tight">CloudVault</span>
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted">Enterprise Storage</span>
+</div>
+</div>
+<!-- Primary Navigation Tabs -->
+<nav aria-label="Main Navigation" class="mt-4 space-y-1">
+<!-- All Files -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted dark:text-cv-text-muted font-normal hover:bg-cv-surface-hover dark:hover:bg-cv-surface-hover hover:text-cv-text dark:hover:text-cv-text-inverse transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+<span class="font-label-md text-label-md">All Files</span>
+</a>
+<!-- Recent -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted dark:text-cv-text-muted font-normal hover:bg-cv-surface-hover dark:hover:bg-cv-surface-hover hover:text-cv-text dark:hover:text-cv-text-inverse transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+<span class="font-label-md text-label-md">Recent</span>
+</a>
+<!-- Shared -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted dark:text-cv-text-muted font-normal hover:bg-cv-surface-hover dark:hover:bg-cv-surface-hover hover:text-cv-text dark:hover:text-cv-text-inverse transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Shared</span>
+</a>
+<!-- Starred -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted dark:text-cv-text-muted font-normal hover:bg-cv-surface-hover dark:hover:bg-cv-surface-hover hover:text-cv-text dark:hover:text-cv-text-inverse transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+<span class="font-label-md text-label-md">Starred</span>
+</a>
+<!-- Trash -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted dark:text-cv-text-muted font-normal hover:bg-cv-surface-hover dark:hover:bg-cv-surface-hover hover:text-cv-text dark:hover:text-cv-text-inverse transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+<span class="font-label-md text-label-md">Trash</span>
+</a>
+<!-- Settings (Active) -->
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-cv-primary-subtle text-cv-primary dark:bg-cv-primary-subtle dark:text-cv-primary font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Area with Quota & Auxiliary Actions -->
+<div class="pt-4 border-t border-cv-border flex flex-col gap-3">
+<!-- Storage Usage Meter (Strict Utility) -->
+<div class="px-2 py-2 bg-cv-surface-muted rounded-lg border border-cv-border">
+<div class="flex items-center justify-between text-cv-text-muted mb-1.5 font-label-xs text-label-xs">
+<span class="font-medium text-cv-text">Enterprise Quota</span>
+<span>4.8 TB / 10 TB</span>
+</div>
+<div class="w-full bg-cv-border rounded-full h-1.5 overflow-hidden">
+<div class="bg-cv-primary h-1.5 rounded-full" style="width: 48%"></div>
+</div>
+<span class="block mt-1 font-label-xs text-label-xs text-cv-text-muted">48% capacity used</span>
+</div>
+<!-- Documentation & Storage Management Links -->
+<div class="space-y-0.5">
+<a class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-cv-text-muted dark:text-cv-text-muted font-normal hover:bg-cv-surface-hover dark:hover:bg-cv-surface-hover hover:text-cv-text dark:hover:text-cv-text-inverse transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md">Documentation</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-cv-text-muted dark:text-cv-text-muted font-normal hover:bg-cv-surface-hover dark:hover:bg-cv-surface-hover hover:text-cv-text dark:hover:text-cv-text-inverse transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="cloud">cloud</span>
+<span class="font-label-md text-label-md">Storage Management</span>
+</a>
+</div>
+<!-- Collapse Action -->
+<button class="flex items-center justify-between w-full px-3 py-1.5 text-cv-text-muted hover:text-cv-text rounded-lg hover:bg-cv-surface-hover transition-colors font-label-md text-label-md" type="button">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="first_page">first_page</span>
+<span>Collapse</span>
+</span>
+<span class="font-label-xs text-label-xs px-1.5 py-0.5 bg-cv-surface-muted rounded border border-cv-border">⌘[</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main View Container shifted for fixed 240px sidebar on desktop -->
+<div class="lg:pl-60 flex flex-col flex-1 min-h-screen">
+<!-- TopNavBar Component (Shared Anchor) -->
+<header class="sticky top-0 z-30 h-14 w-full bg-cv-surface dark:bg-cv-surface border-b border-cv-border dark:border-cv-border-strong">
+<div class="flex items-center justify-between h-14 px-4 sm:px-6 w-full max-w-[1440px] ml-auto">
+<!-- Left: Mobile Toggle & Global Search Bar -->
+<div class="flex items-center gap-3 flex-1 max-w-lg">
+<button aria-label="Toggle Navigation" class="lg:hidden p-1.5 rounded-md text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover" id="mobile-sidebar-toggle" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="relative w-full max-w-sm">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-cv-text-muted">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</span>
+<input class="w-full h-9 pl-9 pr-8 text-cv-text bg-cv-surface-muted border border-cv-border rounded-[6px] font-body-sm text-body-sm placeholder:text-cv-text-muted focus:bg-cv-surface focus:border-cv-border-focus focus:ring-1 focus:ring-cv-border-focus focus:outline-none transition-all" placeholder="Search files, cryptographic keys, sessions..." type="search"/>
+<span class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-cv-text-muted font-label-xs text-label-xs">
+              ⌘K
+            </span>
+</div>
+</div>
+<!-- Right: Primary Trailing Action, Notifications, User Avatar -->
+<div class="flex items-center gap-3">
+<!-- Trailing Primary Action -->
+<button class="hidden sm:inline-flex items-center gap-2 h-9 px-3.5 bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-white font-label-md text-label-md rounded-[6px] border border-cv-primary transition-colors" type="button">
+<span class="material-symbols-outlined" data-icon="upload">upload</span>
+<span>Upload</span>
+</button>
+<!-- Notifications with Badge -->
+<button aria-label="Notifications" class="relative p-2 rounded-md text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-cv-danger"></span>
+</button>
+<div class="h-5 w-px bg-cv-border mx-1"></div>
+<!-- User Profile Avatar & Identity -->
+<button aria-label="User profile avatar dropdown trigger" class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-md hover:bg-cv-surface-hover transition-colors focus:outline-none" type="button">
+<div class="w-7 h-7 rounded-full bg-cv-primary-subtle text-cv-primary border border-cv-border flex items-center justify-center font-label-md text-label-md font-semibold">
+              AC
+            </div>
+<div class="hidden md:flex flex-col text-left">
+<span class="font-label-md text-label-md leading-none font-medium text-cv-text">Alex Chen</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted leading-tight mt-0.5">Admin (SecOps)</span>
+</div>
+<span class="material-symbols-outlined text-cv-text-muted" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Workspace Canvas -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-6 sm:py-8">
+<!-- Breadcrumbs & Screen Header -->
+<div class="mb-6">
+<nav class="flex items-center gap-2 font-label-sm text-label-sm text-cv-text-muted mb-2">
+<span>Settings</span>
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+<span class="text-cv-text font-medium">Security &amp; Access Gateway</span>
+</nav>
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div>
+<h1 class="font-headline-md text-headline-md tracking-tight text-cv-text">Security Settings</h1>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-1 max-w-3xl">
+              Manage cryptographic access tokens, multi-factor hardware keys, active session nodes, and zero-knowledge encryption parameters.
+            </p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-cv-success-subtle text-cv-success font-label-sm text-label-sm border border-cv-success/20">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-success"></span>
+              FIPS 140-3 Compliant
+            </span>
+</div>
+</div>
+</div>
+<!-- Settings Navigation Sub-Tabs -->
+<div class="border-b border-cv-border mb-8 overflow-x-auto scrollbar-none">
+<nav aria-label="Settings Sub Navigation" class="flex space-x-6 min-w-max">
+<a class="pb-3 text-cv-text-muted hover:text-cv-text font-label-md text-label-md transition-colors border-b-2 border-transparent hover:border-cv-border" href="#">
+            General &amp; Profile
+          </a>
+<a aria-current="page" class="pb-3 text-cv-primary font-label-md text-label-md border-b-2 border-cv-primary font-medium" href="#">
+            Security &amp; Authentication
+          </a>
+<a class="pb-3 text-cv-text-muted hover:text-cv-text font-label-md text-label-md transition-colors border-b-2 border-transparent hover:border-cv-border" href="#">
+            Subscription &amp; Billing
+          </a>
+<a class="pb-3 text-cv-text-muted hover:text-cv-text font-label-md text-label-md transition-colors border-b-2 border-transparent hover:border-cv-border" href="#">
+            Notifications
+          </a>
+<a class="pb-3 text-cv-text-muted hover:text-cv-text font-label-md text-label-md transition-colors border-b-2 border-transparent hover:border-cv-border" href="#">
+            Audit Log
+          </a>
+</nav>
+</div>
+<!-- Content Grid: Asymmetric Architectural Layout -->
+<div class="space-y-8">
+<!-- SECTION 1: Multi-Factor Authentication (MFA) & Hardware Tokens -->
+<section class="bg-cv-surface rounded-lg border border-cv-border shadow-[0_1px_2px_rgba(32,37,34,0.05)] overflow-hidden">
+<div class="px-6 py-4 border-b border-cv-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-cv-surface">
+<div>
+<div class="flex items-center gap-2.5">
+<h2 class="font-title-md text-title-md text-cv-text">Multi-Factor Authentication (MFA) &amp; Hardware Tokens</h2>
+</div>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">Physical cryptographic security authenticators and time-based rolling keys.</p>
+</div>
+<div class="shrink-0">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cv-primary-subtle text-cv-primary font-label-xs text-label-xs border border-cv-primary/15 font-medium">
+<span class="material-symbols-outlined text-[16px]" data-icon="policy">policy</span>
+                MFA Enforced by Enterprise Policy
+              </span>
+</div>
+</div>
+<div class="divide-y divide-cv-border">
+<!-- Hardware Security Key (FIDO2 / WebAuthn) -->
+<div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-cv-surface-hover/50 transition-colors">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-cv-surface-muted border border-cv-border flex items-center justify-center text-cv-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined" data-icon="key">key</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-label-md text-label-md font-semibold text-cv-text">YubiKey 5C NFC (Primary Node)</h3>
+<span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cv-success-subtle text-cv-success border border-cv-success/20">FIDO2 / L3 Certified</span>
+</div>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-1">
+                    Registered on Aug 14, 2024 • Last authenticated 2 hours ago via TouchID/NFC challenge
+                  </p>
+<p class="font-label-xs text-label-xs text-cv-text-subtle font-mono mt-0.5">Key ID: aaguid-c87a-4299-80b1-yubico-ent</p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-end md:self-center shrink-0">
+<button class="h-8 px-3 rounded-[6px] bg-white border border-cv-border-strong text-cv-text hover:bg-cv-surface-hover font-label-md text-label-md transition-colors" type="button">
+                  Test Key
+                </button>
+<button class="h-8 px-3 rounded-[6px] text-cv-danger hover:bg-cv-danger-subtle font-label-md text-label-md transition-colors" type="button">
+                  Remove
+                </button>
+</div>
+</div>
+<!-- Backup Authenticator App (TOTP) -->
+<div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-cv-surface-hover/50 transition-colors">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-cv-surface-muted border border-cv-border flex items-center justify-center text-cv-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined" data-icon="smartphone">smartphone</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-label-md text-label-md font-semibold text-cv-text">1Password / Google Authenticator</h3>
+<span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cv-primary-subtle text-cv-primary border border-cv-primary/20">TOTP (SHA-256)</span>
+</div>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-1">
+                    Configured • 6-digit rolling code token generator synced to secure enterprise vault.
+                  </p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-end md:self-center shrink-0">
+<button class="h-8 px-3 rounded-[6px] bg-white border border-cv-border-strong text-cv-text hover:bg-cv-surface-hover font-label-md text-label-md transition-colors" type="button">
+                  Reconfigure
+                </button>
+</div>
+</div>
+<!-- Emergency Master Recovery Key Box -->
+<div class="p-6 bg-cv-surface-muted/60">
+<div class="p-4 rounded-lg border border-cv-border bg-cv-surface flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-9 h-9 rounded-md bg-cv-warning-subtle text-cv-warning flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-semibold text-cv-text">Emergency Master Recovery Key</h4>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">
+                      24-word cryptographic master seed is generated and backed up. Last verified 42 days ago.
+                    </p>
+<span class="inline-block mt-1 font-label-xs text-label-xs text-cv-text-subtle">
+                      Zero-knowledge recovery guarantee: CloudVault staff cannot reconstruct this phrase under any condition.
+                    </span>
+</div>
+</div>
+<div class="shrink-0 self-end md:self-center">
+<button class="h-8 px-3.5 rounded-[6px] bg-white border border-cv-border-strong text-cv-text hover:bg-cv-surface-hover font-label-md text-label-md transition-colors flex items-center gap-1.5 shadow-xs" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="verified_user">verified_user</span>
+<span>Re-verify Recovery Key</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: Master Key & Passphrase Management -->
+<section class="bg-cv-surface rounded-lg border border-cv-border shadow-[0_1px_2px_rgba(32,37,34,0.05)] overflow-hidden">
+<div class="px-6 py-4 border-b border-cv-border bg-cv-surface">
+<h2 class="font-title-md text-title-md text-cv-text">Master Key &amp; Passphrase</h2>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">
+              Client-side Argon2id key derivation parameters used to unlock partition volume encryption keys.
+            </p>
+</div>
+<div class="p-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left: Current Passphrase Status Metrics -->
+<div class="lg:col-span-5 p-5 bg-cv-surface-muted rounded-lg border border-cv-border flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted">Master Secret Strength</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cv-success-subtle text-cv-success font-medium">Entropy: 112 bits</span>
+</div>
+<div class="text-cv-text font-title-md text-title-md mb-1">Entropy rating: High (112 bits)</div>
+<p class="font-body-sm text-body-sm text-cv-text-muted">
+                    Updated 3 months ago. Derived using 64MB Argon2id memory hardness salt on your trusted hardware nodes.
+                  </p>
+</div>
+<div class="mt-6 pt-4 border-t border-cv-border space-y-2">
+<div class="flex items-center justify-between text-cv-text-muted font-label-xs text-label-xs">
+<span>Brute-force resistance</span>
+<span class="font-mono text-cv-text font-medium">&gt; 1.4 × 10¹⁹ GPU years</span>
+</div>
+<div class="flex items-center justify-between text-cv-text-muted font-label-xs text-label-xs">
+<span>Client salt algorithm</span>
+<span class="font-mono text-cv-text font-medium">Argon2id / m=65536, t=3, p=4</span>
+</div>
+</div>
+</div>
+<!-- Right: Change Passphrase Form -->
+<div class="lg:col-span-7">
+<form class="space-y-4" onsubmit="event.preventDefault();">
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-cv-text font-medium" for="curr-passphrase">Current Master Passphrase</label>
+<input class="w-full h-10 px-3 bg-white border border-cv-border rounded-[6px] font-mono text-cv-text focus:border-cv-primary focus:ring-1 focus:ring-cv-primary focus:outline-none" id="curr-passphrase" type="password" value="••••••••••••••••••••••••"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-cv-text font-medium" for="new-passphrase">New Master Passphrase</label>
+<input class="w-full h-10 px-3 bg-white border border-cv-border rounded-[6px] font-mono text-cv-text placeholder:text-cv-text-muted/60 focus:border-cv-primary focus:ring-1 focus:ring-cv-primary focus:outline-none" id="new-passphrase" placeholder="Enter min. 16 chars" type="password"/>
+</div>
+<div class="space-y-1.5">
+<label class="block font-label-md text-label-md text-cv-text font-medium" for="confirm-passphrase">Confirm New Passphrase</label>
+<input class="w-full h-10 px-3 bg-white border border-cv-border rounded-[6px] font-mono text-cv-text placeholder:text-cv-text-muted/60 focus:border-cv-primary focus:ring-1 focus:ring-cv-primary focus:outline-none" id="confirm-passphrase" placeholder="Re-type passphrase" type="password"/>
+</div>
+</div>
+<!-- Requirements Checklist Breakdown -->
+<div class="p-3 bg-cv-surface-muted/50 rounded border border-cv-border grid grid-cols-1 sm:grid-cols-3 gap-2">
+<div class="flex items-center gap-1.5 text-cv-success font-label-xs text-label-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+<span>Min 16 characters</span>
+</div>
+<div class="flex items-center gap-1.5 text-cv-success font-label-xs text-label-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+<span>Zero dictionary words</span>
+</div>
+<div class="flex items-center gap-1.5 text-cv-success font-label-xs text-label-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+<span>Client-side salt ready</span>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-end gap-3">
+<button class="h-9 px-3.5 rounded-[6px] bg-white border border-cv-border-strong text-cv-text hover:bg-cv-surface-hover font-label-md text-label-md transition-colors" type="reset">
+                      Cancel
+                    </button>
+<button class="h-9 px-4 rounded-[6px] bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-white font-label-md text-label-md border border-cv-primary transition-colors" type="submit">
+                      Rotate Master Passphrase
+                    </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: Active Cryptographic Sessions & Hardware Nodes -->
+<section class="bg-cv-surface rounded-lg border border-cv-border shadow-[0_1px_2px_rgba(32,37,34,0.05)] overflow-hidden">
+<div class="px-6 py-4 border-b border-cv-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-cv-surface">
+<div>
+<h2 class="font-title-md text-title-md text-cv-text">Active Cryptographic Sessions &amp; Hardware Nodes</h2>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">
+                Authorized hardware devices currently maintaining zero-knowledge decrypt capability and session leases.
+              </p>
+</div>
+<div>
+<!-- Danger Action Button -->
+<button class="h-8 px-3 rounded-[6px] bg-white border border-cv-danger/30 text-cv-danger hover:bg-cv-danger-subtle font-label-md text-label-md transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="gpp_bad">gpp_bad</span>
+<span>Revoke All Other Sessions</span>
+</button>
+</div>
+</div>
+<!-- Desktop Data Table / List -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="h-10 bg-cv-surface-muted border-b border-cv-border text-cv-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<th class="px-6 font-medium">Node &amp; Client Environment</th>
+<th class="px-4 font-medium">Network &amp; Location</th>
+<th class="px-4 font-medium">Hardware Enclave ID</th>
+<th class="px-4 font-medium">Status / Expiry</th>
+<th class="px-6 font-medium text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-cv-border font-body-sm text-body-sm">
+<!-- Node 1 (Current) -->
+<tr class="h-[56px] hover:bg-cv-surface-hover transition-colors">
+<td class="px-6 py-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-cv-primary-subtle text-cv-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="laptop_mac">laptop_mac</span>
+</div>
+<div>
+<div class="font-medium text-cv-text">macOS Sequoia 15.1</div>
+<div class="text-cv-text-muted font-label-xs text-label-xs">Chrome 130.0.6723.92</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-3">
+<div class="font-mono text-cv-text font-label-xs text-label-xs">192.168.1.45</div>
+<div class="text-cv-text-muted font-label-xs text-label-xs">San Francisco, US</div>
+</td>
+<td class="px-4 py-3">
+<span class="font-mono text-xs px-2 py-0.5 rounded bg-cv-surface-muted border border-cv-border text-cv-text">
+                      apple-se-m3-82f
+                    </span>
+</td>
+<td class="px-4 py-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cv-success-subtle text-cv-success font-label-xs text-label-xs font-medium border border-cv-success/20">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-success"></span>
+                      Current Session
+                    </span>
+</td>
+<td class="px-6 py-3 text-right">
+<span class="text-cv-text-subtle font-label-xs text-label-xs italic">Active Node</span>
+</td>
+</tr>
+<!-- Node 2 -->
+<tr class="h-[56px] hover:bg-cv-surface-hover transition-colors">
+<td class="px-6 py-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-cv-surface-muted text-cv-text-muted flex items-center justify-center shrink-0 border border-cv-border">
+<span class="material-symbols-outlined text-[20px]" data-icon="terminal">terminal</span>
+</div>
+<div>
+<div class="font-medium text-cv-text">CLI Client (Linux amd64)</div>
+<div class="text-cv-text-muted font-label-xs text-label-xs">CloudVault-Daemon v2.4</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-3">
+<div class="font-mono text-cv-text font-label-xs text-label-xs">54.210.82.11</div>
+<div class="text-cv-text-muted font-label-xs text-label-xs">AWS us-east-1</div>
+</td>
+<td class="px-4 py-3">
+<span class="font-mono text-xs px-2 py-0.5 rounded bg-cv-surface-muted border border-cv-border text-cv-text-muted">
+                      tpm2-nitro-8820
+                    </span>
+</td>
+<td class="px-4 py-3">
+<span class="text-cv-text-muted font-label-xs text-label-xs">Expires in 18 days</span>
+</td>
+<td class="px-6 py-3 text-right">
+<button class="h-7 px-2.5 rounded text-cv-danger hover:bg-cv-danger-subtle font-label-sm text-label-sm font-medium transition-colors" type="button">
+                      Revoke Node
+                    </button>
+</td>
+</tr>
+<!-- Node 3 -->
+<tr class="h-[56px] hover:bg-cv-surface-hover transition-colors">
+<td class="px-6 py-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-cv-surface-muted text-cv-text-muted flex items-center justify-center shrink-0 border border-cv-border">
+<span class="material-symbols-outlined text-[20px]" data-icon="tablet_mac">tablet_mac</span>
+</div>
+<div>
+<div class="font-medium text-cv-text">iPadOS 18</div>
+<div class="text-cv-text-muted font-label-xs text-label-xs">Safari Mobile 18.0</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-3">
+<div class="font-mono text-cv-text font-label-xs text-label-xs">172.56.21.90</div>
+<div class="text-cv-text-muted font-label-xs text-label-xs">San Jose, US</div>
+</td>
+<td class="px-4 py-3">
+<span class="font-mono text-xs px-2 py-0.5 rounded bg-cv-surface-muted border border-cv-border text-cv-text-muted">
+                      apple-sep-m2-40a
+                    </span>
+</td>
+<td class="px-4 py-3">
+<span class="text-cv-text-muted font-label-xs text-label-xs">Expires in 6 days</span>
+</td>
+<td class="px-6 py-3 text-right">
+<button class="h-7 px-2.5 rounded text-cv-danger hover:bg-cv-danger-subtle font-label-sm text-label-sm font-medium transition-colors" type="button">
+                      Revoke Node
+                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- SECTION 4: Enterprise API Keys & Cryptographic Access Tokens -->
+<section class="bg-cv-surface rounded-lg border border-cv-border shadow-[0_1px_2px_rgba(32,37,34,0.05)] overflow-hidden mb-12">
+<div class="px-6 py-4 border-b border-cv-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-cv-surface">
+<div>
+<h2 class="font-title-md text-title-md text-cv-text">Enterprise API Keys &amp; Cryptographic Access Tokens</h2>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">
+                Programmatic read, write, and merkle-tree audit authentication tokens for automated ingestion pipelines.
+              </p>
+</div>
+<div>
+<!-- Primary Token Action -->
+<button class="h-9 px-3.5 bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-white font-label-md text-label-md rounded-[6px] border border-cv-primary transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="add_circle">add_circle</span>
+<span>Generate New Access Token</span>
+</button>
+</div>
+</div>
+<div class="divide-y divide-cv-border">
+<!-- Token 1 -->
+<div class="p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-cv-surface-hover/50 transition-colors">
+<div class="space-y-2">
+<div class="flex items-center gap-3">
+<span class="font-mono font-medium text-cv-text text-[15px]">prod-ingest-pipeline-tok</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cv-success-subtle text-cv-success border border-cv-success/20">Active</span>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-xs text-label-xs text-cv-text-muted">Granted Scopes:</span>
+<span class="px-2 py-0.5 rounded bg-cv-surface-muted border border-cv-border font-mono text-[11px] text-cv-text">files:read</span>
+<span class="px-2 py-0.5 rounded bg-cv-surface-muted border border-cv-border font-mono text-[11px] text-cv-text">files:write</span>
+<span class="px-2 py-0.5 rounded bg-cv-surface-muted border border-cv-border font-mono text-[11px] text-cv-primary font-medium">merkle:verify</span>
+</div>
+<div class="flex items-center gap-4 text-cv-text-muted font-label-xs text-label-xs pt-0.5">
+<span>Created: May 12, 2024</span>
+<span>•</span>
+<span>Prefix: <code class="font-mono text-cv-text bg-cv-surface-muted px-1.5 py-0.5 rounded border border-cv-border">cv_live_sec_99a8...</code></span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0 self-end lg:self-center">
+<button class="h-8 px-3 rounded-[6px] bg-white border border-cv-border text-cv-text hover:bg-cv-surface-hover font-label-md text-label-md transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="content_copy">content_copy</span>
+<span>Copy Key ID</span>
+</button>
+<button class="h-8 px-3 rounded-[6px] text-cv-danger hover:bg-cv-danger-subtle font-label-md text-label-md transition-colors" type="button">
+                  Revoke
+                </button>
+</div>
+</div>
+<!-- Token 2 -->
+<div class="p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-cv-surface-hover/50 transition-colors">
+<div class="space-y-2">
+<div class="flex items-center gap-3">
+<span class="font-mono font-medium text-cv-text text-[15px]">ci-cd-artifact-sync</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-mono bg-cv-success-subtle text-cv-success border border-cv-success/20">Active</span>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-xs text-label-xs text-cv-text-muted">Granted Scopes:</span>
+<span class="px-2 py-0.5 rounded bg-cv-surface-muted border border-cv-border font-mono text-[11px] text-cv-text">files:write</span>
+</div>
+<div class="flex items-center gap-4 text-cv-text-muted font-label-xs text-label-xs pt-0.5">
+<span>Created: Sep 01, 2025</span>
+<span>•</span>
+<span>Prefix: <code class="font-mono text-cv-text bg-cv-surface-muted px-1.5 py-0.5 rounded border border-cv-border">cv_live_sec_31e4...</code></span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0 self-end lg:self-center">
+<button class="h-8 px-3 rounded-[6px] bg-white border border-cv-border text-cv-text hover:bg-cv-surface-hover font-label-md text-label-md transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="content_copy">content_copy</span>
+<span>Copy Key ID</span>
+</button>
+<button class="h-8 px-3 rounded-[6px] text-cv-danger hover:bg-cv-danger-subtle font-label-md text-label-md transition-colors" type="button">
+                  Revoke
+                </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Mobile Drawer Toggle Script -->
+<script>
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('mobile-sidebar-toggle');
+    const backdrop = document.getElementById('mobile-sidebar-backdrop');
+
+    function toggleSidebar() {
+      const isHidden = sidebar.classList.contains('-translate-x-full');
+      if (isHidden) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    if (toggleBtn && backdrop) {
+      toggleBtn.addEventListener('click', toggleSidebar);
+      backdrop.addEventListener('click', toggleSidebar);
+    }
+  </script>
+</body></html>

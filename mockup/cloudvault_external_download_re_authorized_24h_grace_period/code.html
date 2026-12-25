@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-cv-background" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudVault — External Download (Re-Authorized &amp; 24h Grace Period)</title>
+<!-- Google Fonts: Inter, Manrope, JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with custom configuration -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#b5eedd",
+            "on-primary-fixed-variant": "#155043",
+            "on-tertiary-container": "#a1caff",
+            "on-error-container": "#93000a",
+            "cv-danger": "#C43D3D",
+            "inverse-surface": "#2c322e",
+            "cv-primary-hover": "#19483D",
+            "surface-container-high": "#e5e9e4",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#85d8a6",
+            "on-surface": "#181d1a",
+            "surface": "#f6fbf5",
+            "cv-primary-subtle-hover": "#D6E5E0",
+            "cv-danger-hover": "#A83030",
+            "primary": "#034438",
+            "error": "#ba1a1a",
+            "on-primary-container": "#9ad2c2",
+            "cv-primary": "#245C4F",
+            "secondary-fixed": "#a0f4c1",
+            "cv-surface-muted": "#F3F5F4",
+            "on-secondary-container": "#177047",
+            "on-tertiary-fixed": "#001c37",
+            "on-background": "#181d1a",
+            "on-primary-fixed": "#00201a",
+            "error-container": "#ffdad6",
+            "cv-text-muted": "#737B76",
+            "cv-text": "#202522",
+            "cv-border-strong": "#D2D7D4",
+            "on-primary": "#ffffff",
+            "secondary": "#0f6c43",
+            "primary-fixed-dim": "#99d2c1",
+            "surface-tint": "#31685a",
+            "cv-warning-subtle": "#FBF0DC",
+            "cv-surface": "#FFFFFF",
+            "on-secondary-fixed": "#002111",
+            "surface-bright": "#f6fbf5",
+            "on-surface-variant": "#404945",
+            "cv-success": "#247A50",
+            "surface-dim": "#d7dbd6",
+            "on-tertiary-fixed-variant": "#12497a",
+            "surface-container-lowest": "#ffffff",
+            "cv-border-focus": "#245C4F",
+            "on-secondary-fixed-variant": "#005231",
+            "cv-warning": "#A86A00",
+            "cv-background": "#F8F9FA",
+            "inverse-on-surface": "#edf2ed",
+            "cv-success-subtle": "#E5F2EB",
+            "background": "#f6fbf5",
+            "cv-info": "#2A5A8C",
+            "cv-text-subtle": "#9AA29D",
+            "cv-file-audio": "#7A4BA8",
+            "surface-container-low": "#f0f5f0",
+            "cv-info-subtle": "#E6EEF7",
+            "tertiary-fixed-dim": "#a0c9ff",
+            "cv-surface-hover": "#F0F2F1",
+            "outline": "#707975",
+            "tertiary-container": "#245587",
+            "surface-container": "#ebefea",
+            "surface-container-highest": "#dfe4df",
+            "inverse-primary": "#99d2c1",
+            "cv-primary-subtle": "#E6EFEC",
+            "surface-variant": "#dfe4df",
+            "cv-danger-subtle": "#F8E7E7",
+            "cv-text-inverse": "#FFFFFF",
+            "secondary-container": "#9df2be",
+            "primary-container": "#245c4f",
+            "outline-variant": "#bfc9c4",
+            "tertiary": "#003e6d",
+            "on-error": "#ffffff",
+            "cv-border": "#E6E9E7",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#d2e4ff",
+            "cv-primary-active": "#123630"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "title-md": ["Manrope"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Manrope"],
+            "code-md": ["JetBrains Mono"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Manrope"],
+            "label-xs": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-xl": ["Manrope"]
+          },
+          "fontSize": {
+            "title-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["30px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-xs": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .material-symbols-outlined.fill-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="min-h-full flex flex-col justify-between font-body-sm text-body-sm text-cv-text bg-cv-background antialiased selection:bg-cv-primary selection:text-white">
+<!-- ==================== TOP NAVIGATION: STANDALONE SECURE PORTAL HEADER ==================== -->
+<header class="sticky top-0 z-30 w-full h-14 bg-cv-surface border-b border-cv-border">
+<div class="max-w-[1440px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between">
+<!-- Brand Anchor & Classification -->
+<div class="flex items-center gap-3">
+<a class="flex items-center gap-2 group focus:outline-none" href="#">
+<div class="w-8 h-8 rounded-lg bg-cv-primary flex items-center justify-center text-white shadow-sm">
+<span class="material-symbols-outlined fill-icon text-white text-[18px]" data-icon="cloud">cloud</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-cv-text">CloudVault</span>
+</a>
+<div class="h-4 w-px bg-cv-border"></div>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-cv-surface-muted border border-cv-border text-cv-text-muted"><span class="material-symbols-outlined text-[13px] text-cv-primary" data-icon="published_with_changes">published_with_changes</span><span class="font-label-xs text-label-xs font-semibold uppercase tracking-wider text-cv-primary">CLEARANCE EXTENDED</span></div>
+</div>
+<!-- Right Header Status Pill & Help Link -->
+<div class="flex items-center gap-4"><div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cv-surface-muted border border-cv-border text-cv-text"><span class="w-2 h-2 rounded-full bg-cv-success animate-pulse"></span><span class="font-body-sm text-body-sm text-cv-text-muted">Authenticated as</span><span class="font-label-md text-label-md font-medium text-cv-text">recipient@partner-org.com</span></div><div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#FFF8EE] text-[#7A4D00] border border-[#F2DEB9] font-label-sm text-xs font-medium"><span class="material-symbols-outlined text-[16px] text-[#A86A00]" data-icon="timelapse">timelapse</span><span>Grace Period Active (24h Window)</span></div><div class="hidden sm:block h-4 w-px bg-cv-border"></div><a class="hidden sm:flex items-center gap-1 font-label-md text-label-md text-cv-text-muted hover:text-cv-text transition-colors duration-150" href="#help"><span class="material-symbols-outlined text-[16px]" data-icon="help_outline">help_outline</span><span>Help &amp; Security Center</span></a></div>
+</div>
+</header>
+<!-- ==================== MAIN CONTENT: EXPIRATION PORTAL CANVAS ==================== -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-4 md:px-6 py-6 space-y-6"><!-- Re-Authorization Grace Period Status Banner -->
+<div class="w-full bg-[#FFF8EE] border border-[#F2DEB9] rounded-lg p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+<div class="flex items-start sm:items-center gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-cv-primary text-cv-text-inverse flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[22px]" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<div class="flex items-center gap-2 flex-wrap">
+<h1 class="font-headline-sm text-headline-sm font-bold text-cv-text">Re-Authorization Approved — 24-Hour Grace Period Active</h1>
+<span class="px-2 py-0.5 rounded text-[11px] font-label-xs font-semibold bg-cv-success-subtle text-cv-success border border-cv-success/30 uppercase tracking-wider">Clearance Re-Issued</span>
+</div>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5 leading-relaxed">
+        Sender <strong class="font-medium text-cv-text">Martin Kariuki</strong> granted a temporary one-time 24h clearance extension on <span class="font-medium text-cv-text">Nov 2, 2025 at 14:00 UTC</span>. Ephemeral decryption keys have been re-issued and download access is restored until <strong class="font-semibold text-cv-text">Nov 3, 2025 at 14:00 UTC</strong>.
+      </p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white border border-[#F2DEB9] text-[#7A4D00] font-label-sm text-xs font-bold shadow-xs">
+<span class="w-2 h-2 rounded-full bg-[#A86A00] animate-pulse"></span>
+<span>EXPIRES IN 23h 58m</span>
+</div>
+</div>
+</div>
+<!-- Bento Layout Grid: 8 Cols Manifest & Hero + 4 Cols Telemetry -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left / Main Column (8 Cols) -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Hero Archive Download Card -->
+<section class="bg-cv-surface border border-cv-border rounded-lg p-6 lg:p-8 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-cv-primary"></div>
+<div class="flex flex-col md:flex-row items-start gap-6">
+<!-- Archive File Icon Block -->
+<div class="w-20 h-20 rounded-lg bg-cv-primary-subtle border border-cv-primary/20 flex flex-col items-center justify-center shrink-0 text-cv-primary shadow-xs">
+<span class="material-symbols-outlined text-[36px]" data-icon="folder_zip">folder_zip</span>
+<span class="font-label-xs text-label-xs uppercase tracking-wider font-semibold mt-0.5">TAR.GZ</span>
+</div>
+<!-- Header Info & Badges -->
+<div class="flex-1 min-w-0">
+<div class="flex flex-wrap items-center gap-2 mb-2">
+<span class="px-2.5 py-0.5 rounded-full bg-cv-success-subtle text-cv-success text-xs font-label-md font-semibold flex items-center gap-1 border border-cv-success/30">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-success"></span>
+              Status: Re-Authorized
+            </span>
+<span class="px-2.5 py-0.5 rounded-full bg-[#FFF8EE] text-[#7A4D00] text-xs font-label-md font-semibold border border-[#F2DEB9] flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-[#A86A00]" data-icon="schedule">schedule</span>
+              24h Temporary Window
+            </span>
+<span class="px-2.5 py-0.5 rounded-full bg-cv-primary-subtle text-cv-primary text-xs font-label-md font-medium border border-cv-primary/20 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="key">key</span>
+              AES-256 Key Re-Issued
+            </span>
+<span class="px-2.5 py-0.5 rounded-full bg-cv-surface-muted text-cv-text-muted text-xs font-label-md font-medium border border-cv-border">
+              18.6 GB Archive
+            </span>
+</div>
+<!-- Filename -->
+<h2 class="font-headline-md text-headline-md text-cv-text tracking-tight break-all font-bold">
+            Dataset_Q4_Full_Archive.tar.gz
+          </h2>
+<!-- Metadata line -->
+<div class="mt-3 flex flex-wrap items-center gap-y-1.5 gap-x-4 font-body-sm text-body-sm text-cv-text-muted">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-cv-primary" data-icon="person">person</span>
+<span>Shared by <strong class="text-cv-text font-medium">Martin Kariuki</strong> (martin.k@cloudvault.internal) • CloudVault Inc.</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-cv-text-muted" data-icon="badge">badge</span>
+<span>Approval Token: <code class="font-code-md text-xs text-cv-text bg-cv-surface-muted px-1.5 py-0.5 rounded border border-cv-border">auth_req_77a9e1_approved</code></span>
+</div>
+<div class="flex items-center gap-1.5 text-[#A86A00] font-medium">
+<span class="material-symbols-outlined text-[16px]" data-icon="timer">timer</span>
+<span>Access Window Closes: Nov 3, 2025 at 14:00 UTC (23h 58m remaining)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px bg-cv-border my-6"></div>
+<!-- Action Row -->
+<div class="space-y-4">
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+<!-- Primary CTA Button -->
+<button class="flex-1 inline-flex items-center justify-center gap-2 px-6 h-12 rounded-lg bg-cv-primary text-cv-text-inverse font-headline-sm text-base font-semibold hover:bg-cv-primary-hover active:bg-cv-primary-active transition-colors duration-150 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cv-primary cursor-pointer" id="downloadBtn">
+<span class="material-symbols-outlined text-[22px]" data-icon="download">download</span>
+<span>Download Archive Now (18.6 GB)</span>
+</button>
+<!-- Secondary Button -->
+<button class="inline-flex items-center justify-center gap-2 px-4 h-12 rounded-lg bg-cv-surface border border-cv-border-strong text-cv-text font-label-md text-label-md hover:bg-cv-surface-hover active:bg-cv-surface-muted transition-colors duration-150">
+<span class="material-symbols-outlined text-[20px]" data-icon="cloud_download">cloud_download</span>
+<span>Save to my CloudVault</span>
+</button>
+</div>
+<!-- Auxiliary Links -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-cv-text-muted font-label-md text-label-md">
+<div class="flex items-center gap-4">
+<button class="inline-flex items-center gap-1.5 hover:text-cv-text transition-colors duration-150" id="copyUrlBtn">
+<span class="material-symbols-outlined text-[18px]" data-icon="link">link</span>
+<span>Copy Temporary Direct URL</span>
+</button>
+<button class="inline-flex items-center gap-1.5 hover:text-cv-text transition-colors duration-150" id="toggleCliBtn">
+<span class="material-symbols-outlined text-[18px]" data-icon="terminal">terminal</span>
+<span>Generate CLI / cURL Script</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5 text-xs text-cv-text-muted">
+<span class="material-symbols-outlined text-[15px] text-cv-success" data-icon="verified">verified</span>
+<span>High-Speed Node Provisioned</span>
+</div>
+</div>
+</div>
+<!-- Security Compliance Note -->
+<div class="mt-6 pt-4 border-t border-cv-border flex items-center gap-2 text-cv-text-muted font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-cv-primary" data-icon="lock">lock</span>
+<span>One-time grace extension logged for compliance (ISO 27001 Access Control §9.4). Re-authorization cannot be extended a second time.</span>
+</div>
+</section>
+<!-- Archive Contents Manifest -->
+<section class="bg-cv-surface border border-cv-border rounded-lg shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-cv-border flex items-center justify-between bg-cv-surface">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-cv-primary" data-icon="list_alt">list_alt</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-cv-text font-bold">Archive Contents Manifest</h3>
+<p class="font-label-xs text-label-xs text-cv-text-muted">14 items itemized • Uncompressed size: 31.2 GB</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-label-sm text-cv-text-muted bg-cv-surface-muted px-2.5 py-1 rounded border border-cv-border">Tar Format POSIX.1-2001</span>
+</div>
+</div>
+<!-- Manifest Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="h-10 bg-cv-surface-muted border-b border-cv-border text-cv-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<th class="px-6 py-2 font-medium">Artifact / File Name</th>
+<th class="px-4 py-2 font-medium">Format</th>
+<th class="px-4 py-2 font-medium">Size</th>
+<th class="px-6 py-2 font-medium text-right">Integrity Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-cv-border font-body-sm text-body-sm">
+<tr class="h-13 hover:bg-cv-surface-hover transition-colors">
+<td class="px-6 py-3.5 flex items-center gap-3">
+<span class="material-symbols-outlined text-cv-primary text-[20px]" data-icon="database">database</span>
+<span class="font-medium text-cv-text font-code-md text-xs">training_set_q4_normalized.parquet</span>
+</td>
+<td class="px-4 py-3.5 text-cv-text-muted">Apache Parquet</td>
+<td class="px-4 py-3.5 font-code-md text-xs text-cv-text">8.4 GB</td>
+<td class="px-6 py-3.5 text-right">
+<span class="inline-flex items-center gap-1 text-xs font-label-sm text-cv-success">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+                  Validated
+                </span>
+</td>
+</tr>
+<tr class="h-13 hover:bg-cv-surface-hover transition-colors">
+<td class="px-6 py-3.5 flex items-center gap-3">
+<span class="material-symbols-outlined text-cv-info text-[20px]" data-icon="memory">memory</span>
+<span class="font-medium text-cv-text font-code-md text-xs">validation_tensor_weights.h5</span>
+</td>
+<td class="px-4 py-3.5 text-cv-text-muted">HDF5 Model Weights</td>
+<td class="px-4 py-3.5 font-code-md text-xs text-cv-text">4.1 GB</td>
+<td class="px-6 py-3.5 text-right">
+<span class="inline-flex items-center gap-1 text-xs font-label-sm text-cv-success">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+                  Validated
+                </span>
+</td>
+</tr>
+<tr class="h-13 hover:bg-cv-surface-hover transition-colors">
+<td class="px-6 py-3.5 flex items-center gap-3">
+<span class="material-symbols-outlined text-[#A86A00] text-[20px]" data-icon="data_object">data_object</span>
+<span class="font-medium text-cv-text font-code-md text-xs">model_config_v2.json</span>
+</td>
+<td class="px-4 py-3.5 text-cv-text-muted">JSON Schema</td>
+<td class="px-4 py-3.5 font-code-md text-xs text-cv-text">180 KB</td>
+<td class="px-6 py-3.5 text-right">
+<span class="inline-flex items-center gap-1 text-xs font-label-sm text-cv-success">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+                  Validated
+                </span>
+</td>
+</tr>
+<tr class="h-13 hover:bg-cv-surface-hover transition-colors">
+<td class="px-6 py-3.5 flex items-center gap-3">
+<span class="material-symbols-outlined text-cv-file-audio text-[20px]" data-icon="table_chart">table_chart</span>
+<span class="font-medium text-cv-text font-code-md text-xs">feature_embeddings_2025.arrow</span>
+</td>
+<td class="px-4 py-3.5 text-cv-text-muted">Apache Arrow IPC</td>
+<td class="px-4 py-3.5 font-code-md text-xs text-cv-text">5.2 GB</td>
+<td class="px-6 py-3.5 text-right">
+<span class="inline-flex items-center gap-1 text-xs font-label-sm text-cv-success">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+                  Validated
+                </span>
+</td>
+</tr>
+<tr class="h-13 hover:bg-cv-surface-hover transition-colors">
+<td class="px-6 py-3.5 flex items-center gap-3">
+<span class="material-symbols-outlined text-cv-text-muted text-[20px]" data-icon="tag">tag</span>
+<span class="font-medium text-cv-text font-code-md text-xs">checksums.sha256</span>
+</td>
+<td class="px-4 py-3.5 text-cv-text-muted">Plaintext Checksums</td>
+<td class="px-4 py-3.5 font-code-md text-xs text-cv-text">1.2 KB</td>
+<td class="px-6 py-3.5 text-right">
+<span class="inline-flex items-center gap-1 text-xs font-label-sm text-cv-success">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+                  Validated
+                </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Manifest Footer -->
+<div class="px-6 py-3.5 bg-cv-surface-muted border-t border-cv-border flex items-center justify-between font-label-sm text-label-sm text-cv-text-muted">
+<span class="font-medium text-cv-text">+ 9 more dataset artifacts in nested directory /raw_slices/</span>
+<button class="text-cv-primary hover:underline font-semibold flex items-center gap-1">
+<span>View full manifest tree</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Right Column (4 Cols): Telemetry & Network Inspector -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Grace Period Telemetry & Cryptographic Audit -->
+<section class="bg-cv-surface border border-cv-border rounded-lg p-5 shadow-sm space-y-5">
+<div class="flex items-center justify-between pb-3 border-b border-cv-border">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-cv-primary" data-icon="verified_user">verified_user</span>
+<h3 class="font-title-md text-title-md text-cv-text font-bold">Grace Period Telemetry</h3>
+</div>
+<span class="px-2 py-0.5 rounded text-[11px] font-label-xs font-semibold bg-cv-success-subtle text-cv-success uppercase tracking-wider border border-cv-success/30">
+          Approved
+        </span>
+</div>
+<!-- Telemetry Parameters -->
+<div class="space-y-3 font-body-sm text-body-sm">
+<div class="flex items-start justify-between py-1 border-b border-cv-border">
+<span class="text-xs text-cv-text-muted font-label-xs uppercase">Ephemeral Token</span>
+<span class="font-code-md text-xs text-cv-text bg-cv-surface-muted px-2 py-0.5 rounded border border-cv-border select-all">xfr_tok_98f4a18c_grace24h</span>
+</div>
+<div class="flex items-start justify-between py-1 border-b border-cv-border">
+<span class="text-xs text-cv-text-muted font-label-xs uppercase">Original Expiry</span>
+<span class="font-code-md text-xs text-cv-text-muted">Nov 1, 2025 at 23:59 UTC</span>
+</div>
+<div class="flex items-start justify-between py-1 border-b border-cv-border">
+<span class="text-xs text-cv-text-muted font-label-xs uppercase">Re-Authorized</span>
+<span class="font-code-md text-xs text-cv-text font-medium text-right">Nov 2, 2025 • Martin Kariuki</span>
+</div>
+<div class="flex items-start justify-between py-1 border-b border-cv-border">
+<span class="text-xs text-cv-text-muted font-label-xs uppercase">Hard Cutoff</span>
+<span class="font-code-md text-xs text-[#A86A00] font-bold">Nov 3, 2025 at 14:00 UTC (Strict 24h TTL)</span>
+</div>
+</div>
+<!-- SHA-256 Block (Restored & Verified) -->
+<div class="space-y-1.5 pt-1">
+<div class="flex items-center justify-between">
+<label class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted">SHA-256 Checksum (Restored)</label>
+<span class="text-cv-success text-[11px] font-label-xs font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]" data-icon="check">check</span> Verified
+          </span>
+</div>
+<div class="p-2.5 rounded bg-cv-surface-muted border border-cv-border font-code-md text-xs text-cv-text break-all select-all leading-relaxed">
+          4f9e8a71d803b879c93df530009ec302c3104e1e07b22ba815121b6601eae2c0
+        </div>
+</div>
+<!-- Root CA Certificate Verification -->
+<div class="p-3.5 rounded-lg bg-cv-primary-subtle/50 border border-cv-primary/20 space-y-2">
+<div class="flex items-center gap-2 text-cv-primary font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-[18px]" data-icon="verified">verified</span>
+<span>CloudVault Root CA (Re-Validated)</span>
+</div>
+<div class="space-y-1 text-xs text-cv-text-muted font-body-sm">
+<p class="flex justify-between">
+<span>Issuer:</span>
+<span class="font-code-md text-cv-text">CloudVault Security Intermediate G3</span>
+</p>
+<p class="flex justify-between">
+<span>Signature Algorithm:</span>
+<span class="font-code-md text-cv-text">RSA-PSS 4096-bit</span>
+</p>
+</div>
+</div>
+</section>
+<!-- Transfer Optimization Card -->
+<section class="bg-cv-surface border border-cv-border rounded-lg p-5 shadow-sm space-y-4">
+<div class="flex items-center gap-2 pb-3 border-b border-cv-border">
+<span class="material-symbols-outlined text-cv-primary" data-icon="speed">speed</span>
+<h3 class="font-title-md text-title-md text-cv-text font-bold">Transfer Optimization</h3>
+</div>
+<div class="space-y-3 font-body-sm text-body-sm">
+<div class="flex items-start justify-between">
+<div>
+<p class="font-medium text-cv-text">Multi-Threaded CDN</p>
+<p class="text-xs text-cv-text-muted">16 parallel edge nodes active</p>
+</div>
+<span class="px-2 py-0.5 rounded text-xs font-code-md bg-cv-surface-muted border border-cv-border text-cv-text">
+            16 Streams
+          </span>
+</div>
+<div class="flex items-start justify-between">
+<div>
+<p class="font-medium text-cv-text">Network Protocol</p>
+<p class="text-xs text-cv-text-muted">QUIC Zero-RTT Handshake</p>
+</div>
+<span class="px-2 py-0.5 rounded text-xs font-code-md bg-cv-surface-muted border border-cv-border text-cv-text">
+            TLS 1.3 / HTTP/3
+          </span>
+</div>
+<div class="flex items-start justify-between">
+<div>
+<p class="font-medium text-cv-text">Estimated Transfer</p>
+<p class="text-xs text-cv-text-muted">Target rate ~150 MB/s</p>
+</div>
+<span class="px-2 py-0.5 rounded text-xs font-code-md font-semibold text-cv-primary bg-cv-primary-subtle border border-cv-primary/30">
+            ~2m 08s
+          </span>
+</div>
+</div>
+<div class="pt-3 border-t border-cv-border">
+<div class="flex items-center justify-between text-xs text-cv-text-muted font-label-xs mb-2">
+<span>Source: Vault-US-East</span>
+<span class="text-cv-primary font-medium">99.98% SLA Direct</span>
+<span>Destination: Client</span>
+</div>
+<div class="w-full bg-cv-surface-muted h-1.5 rounded-full overflow-hidden flex">
+<div class="bg-cv-primary w-full h-full animate-pulse"></div>
+</div>
+</div>
+</section>
+<!-- Compliance & Security Assurance Box -->
+<div class="p-4 rounded-lg bg-surface border border-cv-border space-y-2">
+<div class="flex items-center gap-2 text-cv-text font-label-md text-label-md font-medium">
+<span class="material-symbols-outlined text-cv-primary text-[18px]" data-icon="policy">policy</span>
+<span class="font-semibold">Enterprise Compliance Notice</span>
+</div>
+<p class="text-xs text-cv-text-muted font-body-sm leading-relaxed">
+        By downloading, you acknowledge that access logs including recipient identity, timestamp, IP address, and hash verifications are logged according to ISO 27001 &amp; SOC2 controls.
+      </p>
+</div>
+</div>
+</div></main>
+<!-- ==================== FOOTER: STRICT ENTERPRISE COMPLIANCE ==================== -->
+<footer class="w-full bg-cv-surface border-t border-cv-border py-6 px-4 sm:px-6 mt-8">
+<div class="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+<!-- Compliance Accreditations -->
+<div class="flex items-center gap-2 text-cv-text-muted font-body-sm text-body-sm text-center md:text-left">
+<span class="material-symbols-outlined text-[16px] text-cv-primary shrink-0" data-icon="lock_open">lock_open</span>
+<span>Protected by CloudVault Enterprise Security • TLS 1.3 • SOC2 Type II Certified • ISO/IEC 27001</span>
+</div>
+<!-- Legal & Trust Center Links -->
+<div class="flex items-center gap-6 text-cv-text-muted font-label-sm text-label-sm flex-wrap justify-center">
+<a class="hover:text-cv-text transition-colors duration-150" href="#privacy">Privacy Policy</a>
+<a class="hover:text-cv-text transition-colors duration-150" href="#terms">Terms of Service</a>
+<a class="hover:text-cv-text transition-colors duration-150" href="#trust">Enterprise Trust Center</a>
+<a class="text-cv-danger hover:text-cv-danger-hover transition-colors duration-150 flex items-center gap-1" href="#report">
+<span class="material-symbols-outlined text-[14px]" data-icon="flag">flag</span>
+<span>Report Suspicious Link</span>
+</a>
+</div>
+</div>
+</footer>
+<!-- Micro-interaction script for user action -->
+<script>
+    document.getElementById('requestExtensionBtn')?.addEventListener('click', function() {
+      const toast = document.getElementById('requestSuccessToast');
+      if (toast) {
+        toast.classList.remove('hidden');
+        this.disabled = true;
+        this.classList.add('opacity-70', 'cursor-not-allowed');
+        this.innerHTML = `
+          <span class="material-symbols-outlined text-[18px] animate-spin" data-icon="sync">sync</span>
+          <span>Extension Request Submitted</span>
+        `;
+      }
+    });
+  </script>
+</body></html>

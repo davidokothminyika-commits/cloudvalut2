@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-cv-background" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Enterprise User Directory & Access Governance - CloudVault</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Manrope:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "cv-background": "#F8F9FA",
+            "on-error": "#ffffff",
+            "tertiary": "#003e6d",
+            "background": "#f6fbf5",
+            "cv-primary-subtle-hover": "#D6E5E0",
+            "cv-warning": "#A86A00",
+            "cv-primary-hover": "#19483D",
+            "cv-file-audio": "#7A4BA8",
+            "cv-border-focus": "#245C4F",
+            "cv-success": "#247A50",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#d2e4ff",
+            "secondary-fixed-dim": "#85d8a6",
+            "surface-dim": "#d7dbd6",
+            "outline-variant": "#bfc9c4",
+            "tertiary-container": "#245587",
+            "on-primary-fixed": "#00201a",
+            "on-tertiary-fixed": "#001c37",
+            "cv-border-strong": "#D2D7D4",
+            "tertiary-fixed-dim": "#a0c9ff",
+            "on-tertiary-container": "#a1caff",
+            "cv-info": "#2A5A8C",
+            "cv-warning-subtle": "#FBF0DC",
+            "on-surface-variant": "#404945",
+            "on-secondary-fixed-variant": "#005231",
+            "cv-border": "#E6E9E7",
+            "cv-text-subtle": "#9AA29D",
+            "cv-surface-muted": "#F3F5F4",
+            "primary-fixed-dim": "#99d2c1",
+            "inverse-primary": "#99d2c1",
+            "surface-variant": "#dfe4df",
+            "outline": "#707975",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#edf2ed",
+            "cv-info-subtle": "#E6EEF7",
+            "on-primary-container": "#9ad2c2",
+            "cv-text-inverse": "#FFFFFF",
+            "on-surface": "#181d1a",
+            "cv-surface-hover": "#F0F2F1",
+            "cv-danger-hover": "#A83030",
+            "cv-danger": "#C43D3D",
+            "primary-fixed": "#b5eedd",
+            "surface-tint": "#31685a",
+            "on-secondary-fixed": "#002111",
+            "on-secondary-container": "#177047",
+            "cv-success-subtle": "#E5F2EB",
+            "on-tertiary-fixed-variant": "#12497a",
+            "cv-text": "#202522",
+            "secondary-container": "#9df2be",
+            "surface-bright": "#f6fbf5",
+            "inverse-surface": "#2c322e",
+            "error-container": "#ffdad6",
+            "surface-container": "#ebefea",
+            "on-background": "#181d1a",
+            "error": "#ba1a1a",
+            "cv-primary-subtle": "#E6EFEC",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "cv-surface": "#FFFFFF",
+            "cv-danger-subtle": "#F8E7E7",
+            "surface-container-low": "#f0f5f0",
+            "primary-container": "#245c4f",
+            "secondary-fixed": "#a0f4c1",
+            "surface-container-high": "#e5e9e4",
+            "secondary": "#0f6c43",
+            "cv-primary": "#245C4F",
+            "cv-text-muted": "#737B76",
+            "primary": "#034438",
+            "surface-container-highest": "#dfe4df",
+            "on-primary-fixed-variant": "#155043",
+            "surface": "#f6fbf5",
+            "on-error-container": "#93000a",
+            "cv-primary-active": "#123630"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "body-lg": ["Inter"],
+            "title-md": ["Manrope"],
+            "label-md": ["Inter"],
+            "headline-sm": ["Manrope"],
+            "headline-xl": ["Manrope"],
+            "body-md": ["Inter"],
+            "code-md": ["JetBrains Mono"],
+            "headline-md": ["Manrope"],
+            "label-xs": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["30px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "title-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-xs": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    input:focus, select:focus, button:focus {
+      outline: none;
+    }
+    /* Custom scrollbars for high density tables */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F9FA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D2D7D4;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9AA29D;
+    }
+  </style>
+</head>
+<body class="h-full font-body-sm text-cv-text bg-cv-background antialiased flex flex-col">
+<!-- Fixed Left Sidebar (SideNavBar Anchor) -->
+<aside class="fixed top-0 left-0 h-screen w-60 z-30 bg-cv-surface border-r border-cv-border select-none flex flex-col justify-between p-4">
+<div class="flex flex-col gap-4">
+<!-- App Brand Header -->
+<div class="flex items-center gap-3 px-2 py-1">
+<div class="h-9 w-9 rounded bg-cv-primary flex items-center justify-center text-cv-text-inverse font-bold text-headline-sm">
+<span class="material-symbols-outlined text-cv-text-inverse" data-icon="cloud">cloud</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm font-bold text-cv-text tracking-tight leading-tight">CloudVault</span>
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted">Enterprise Storage</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex flex-col gap-1 mt-2">
+<div class="px-3 py-1 font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted">Storage & Assets</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-cv-text-muted" data-icon="folder">folder</span>
+<span>All Files</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-cv-text-muted" data-icon="schedule">schedule</span>
+<span>Recent</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-cv-text-muted" data-icon="group">group</span>
+<span>Shared</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-cv-text-muted" data-icon="star">star</span>
+<span>Starred</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-cv-text-muted" data-icon="delete">delete</span>
+<span>Trash</span>
+</a>
+<div class="pt-4 px-3 py-1 font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted">Administration</div>
+<!-- Active Target Navigation item matching user requirement: User Management -->
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-cv-primary-subtle text-cv-primary font-medium font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-cv-primary" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-medium">User Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-cv-text-muted" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Bottom Utilities -->
+<div class="flex flex-col gap-1 border-t border-cv-border pt-3">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-cv-text-muted" data-icon="description">description</span>
+<span>Documentation</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-cv-text-muted" data-icon="cloud">cloud</span>
+<span>Storage Management</span>
+</a>
+<!-- Quick Session Indicator -->
+<div class="mt-2 p-2.5 rounded-lg bg-cv-surface-muted border border-cv-border flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-xs text-label-xs text-cv-text font-medium leading-none">Vault Realm SCIM</span>
+<span class="font-label-xs text-label-xs text-cv-success mt-1 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-success inline-block"></span> Synced 2m ago
+          </span>
+</div>
+<button aria-label="Collapse navigation" class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="keyboard_double_arrow_left">keyboard_double_arrow_left</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Sticky TopNavBar Container -->
+<div class="ml-60 flex flex-col min-h-screen">
+<header class="sticky top-0 z-20 h-14 w-full bg-cv-surface border-b border-cv-border">
+<div class="flex items-center justify-between h-14 px-6 w-full max-w-[1440px] ml-auto">
+<!-- Search Input -->
+<div class="flex items-center gap-3 w-96">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-cv-text-muted" data-icon="search">search</span>
+<input class="w-full h-9 pl-9 pr-8 text-body-sm font-body-sm bg-cv-surface rounded-md border border-cv-border text-cv-text placeholder-cv-text-muted focus:border-cv-border-focus focus:ring-1 focus:ring-cv-border-focus" placeholder="Search directory, signing keys, policies..." type="text"/>
+<kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 font-code-md text-[10px] text-cv-text-muted bg-cv-surface-muted px-1.5 py-0.5 rounded border border-cv-border">⌘K</kbd>
+</div>
+</div>
+<!-- Right Side Nav Actions -->
+<div class="flex items-center gap-4">
+<!-- Live SCIM Realm Status -->
+<div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded bg-cv-success-subtle text-cv-success font-label-xs text-label-xs border border-cv-success/20">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-success animate-pulse"></span>
+<span>FIPS 140-2 Level 3 Active</span>
+</div>
+<!-- Notification Trigger -->
+<button aria-label="Notifications" class="relative p-2 rounded-md text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-cv-danger"></span>
+</button>
+<!-- Upload Primary CTA Anchor from JSON -->
+<button class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-cv-text-inverse font-label-md text-label-md transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="upload">upload</span>
+<span>Upload</span>
+</button>
+<div class="h-5 w-px bg-cv-border"></div>
+<!-- Super Admin Profile Trigger -->
+<div class="flex items-center gap-2.5 pl-1 cursor-pointer group">
+<div class="relative w-8 h-8 rounded-full overflow-hidden border border-cv-border-strong bg-cv-primary-subtle flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Close up photographic corporate portrait of a security administrator wearing sleek dark minimalist attire in a softly lit technical datacenter control room with natural neutral tones and crisp light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPif3jvK-qUIFRwfk6uW5mFv3iVMIJn-YIYu1J74f-Sq-163J674IhPvvts9O6-1JBx0pnqWNHO15N40U7xBSUMrmsxJQ5i_88fH2x_bSWQ1RyfSI1c7kmhcYcsWIIcyKdHoq3yrKVvYxeC9YRk3FplOQC_bkwLMRSVGDy7GU2ChuXzy7v_7gmc008asZV9_1-bMGyYLbE4VUzs0U4nJylkDC3Sqbkr0ax64UGiGyS"/>
+</div>
+<div class="hidden xl:flex flex-col items-start leading-tight">
+<span class="font-label-md text-label-md text-cv-text font-semibold">Dr. Rostova</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">Master Realm Admin</span>
+</div>
+<span class="material-symbols-outlined text-cv-text-muted group-hover:text-cv-text text-[18px]" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace Content Area -->
+<main class="flex-1 w-full max-w-[1440px] px-6 py-6 mx-auto">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-cv-text-muted font-label-xs text-label-xs mb-3 select-none">
+<span class="hover:text-cv-text cursor-pointer">Admin</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="hover:text-cv-text cursor-pointer">Access Governance</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span aria-current="page" class="text-cv-text font-semibold">User Management</span>
+</nav>
+<!-- Page Title & Header Actions -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-cv-border">
+<div>
+<h1 class="font-headline-md text-headline-md text-cv-text tracking-tight font-bold">Enterprise User Directory & Access Governance</h1>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-1 max-w-4xl">
+            Manage directory accounts, SCIM sync status, cryptographic signing roles, storage quota allotments, and MFA hardware credentials.
+          </p>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<button class="h-10 px-4 rounded-md border border-cv-border-strong bg-cv-surface hover:bg-cv-surface-hover text-cv-text font-label-md text-label-md transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="pie_chart">pie_chart</span>
+<span>Bulk Quota Allocation</span>
+</button>
+<button class="h-10 px-4 rounded-md bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-cv-text-inverse font-label-md text-label-md transition-colors flex items-center gap-2 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="person_add">person_add</span>
+<span>Invite Enterprise User</span>
+</button>
+</div>
+</div>
+<!-- Summary KPI Chips / Bento Metric Bar -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4 my-6">
+<div class="p-4 rounded-lg bg-cv-surface border border-cv-border shadow-[0_1px_2px_rgba(32,37,34,0.05)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-cv-text-muted">
+<span class="font-label-sm text-label-sm font-medium">Total Directory Users</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="badge">badge</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-cv-text font-bold">1,428</span>
+<span class="font-label-xs text-label-xs text-cv-success flex items-center font-medium">+14 this week</span>
+</div>
+<div class="mt-1 font-label-xs text-label-xs text-cv-text-muted">Federated identity store active</div>
+</div>
+<div class="p-4 rounded-lg bg-cv-surface border border-cv-border shadow-[0_1px_2px_rgba(32,37,34,0.05)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-cv-text-muted">
+<span class="font-label-sm text-label-sm font-medium">Active Now (Nodes)</span>
+<span class="material-symbols-outlined text-[18px] text-cv-success" data-icon="sensors">sensors</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-cv-text font-bold">312</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">Across 6 edge realms</span>
+</div>
+<div class="mt-1 font-label-xs text-label-xs text-cv-text-muted">0 anomalous ingress alerts</div>
+</div>
+<div class="p-4 rounded-lg bg-cv-surface border border-cv-border shadow-[0_1px_2px_rgba(32,37,34,0.05)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-cv-text-muted">
+<span class="font-label-sm text-label-sm font-medium">SAML / SCIM Synced</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="sync">sync</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-cv-primary font-bold">98.6%</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">1,408 syncd</span>
+</div>
+<div class="mt-1 font-label-xs text-label-xs text-cv-warning">20 pending SCIM reconciliations</div>
+</div>
+<div class="p-4 rounded-lg bg-cv-surface border border-cv-border shadow-[0_1px_2px_rgba(32,37,34,0.05)] flex flex-col justify-between">
+<div class="flex items-center justify-between text-cv-text-muted">
+<span class="font-label-sm text-label-sm font-medium">FIDO2 Hardware Enforced</span>
+<span class="material-symbols-outlined text-[18px] text-cv-primary" data-icon="security_key">security_key</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-cv-text font-bold">1,390</span>
+<span class="font-label-xs text-label-xs text-cv-success font-medium">97.3% mandate</span>
+</div>
+<div class="mt-1 font-label-xs text-label-xs text-cv-text-muted">Hardware passkey standard</div>
+</div>
+</section>
+<!-- Action Toolbar & Filters -->
+<div class="p-3 bg-cv-surface rounded-lg border border-cv-border mb-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-[0_1px_2px_rgba(32,37,34,0.05)]">
+<!-- Search input field -->
+<div class="relative flex-1 min-w-[280px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-cv-text-muted text-[18px]" data-icon="filter_list">filter_list</span>
+<input class="w-full h-10 pl-9 pr-4 text-body-sm font-body-sm bg-cv-surface rounded-md border border-cv-border text-cv-text placeholder-cv-text-muted focus:border-cv-border-focus focus:ring-1 focus:ring-cv-border-focus" placeholder="Filter by name, email, department, or signing key ID..." type="text"/>
+</div>
+<!-- Filter Dropdowns Cluster -->
+<div class="flex items-center flex-wrap gap-2">
+<!-- Role Filter -->
+<div class="relative">
+<select class="h-10 pl-3 pr-8 rounded-md bg-cv-surface border border-cv-border text-cv-text text-body-sm font-body-sm hover:bg-cv-surface-hover focus:border-cv-border-focus focus:ring-1 focus:ring-cv-border-focus appearance-none cursor-pointer">
+<option>Role: All Roles</option>
+<option>Super Admin</option>
+<option>Security Officer</option>
+<option>Data Architect</option>
+<option>Compliance Auditor</option>
+<option>Enterprise Member</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-cv-text-muted text-[18px]" data-icon="expand_more">expand_more</span>
+</div>
+<!-- Status Filter -->
+<div class="relative">
+<select class="h-10 pl-3 pr-8 rounded-md bg-cv-surface border border-cv-border text-cv-text text-body-sm font-body-sm hover:bg-cv-surface-hover focus:border-cv-border-focus focus:ring-1 focus:ring-cv-border-focus appearance-none cursor-pointer">
+<option>Status: Active</option>
+<option>All Statuses</option>
+<option>Suspended</option>
+<option>Pending SCIM</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-cv-text-muted text-[18px]" data-icon="expand_more">expand_more</span>
+</div>
+<!-- MFA Status Filter -->
+<div class="relative">
+<select class="h-10 pl-3 pr-8 rounded-md bg-cv-surface border border-cv-border text-cv-text text-body-sm font-body-sm hover:bg-cv-surface-hover focus:border-cv-border-focus focus:ring-1 focus:ring-cv-border-focus appearance-none cursor-pointer">
+<option>MFA: Enforced / Hardware</option>
+<option>Hardware Token Only</option>
+<option>TOTP Fallback</option>
+<option>Exempt (Restricted)</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-cv-text-muted text-[18px]" data-icon="expand_more">expand_more</span>
+</div>
+<!-- Clear Filters Button -->
+<button class="h-10 w-10 flex items-center justify-center rounded-md border border-cv-border bg-cv-surface text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="Reset all applied filters" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="refresh">refresh</span>
+</button>
+</div>
+</div>
+<!-- High Density Enterprise Users Table -->
+<div class="w-full bg-cv-surface rounded-lg border border-cv-border overflow-hidden shadow-[0_1px_3px_rgba(32,37,34,0.08)]">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<!-- Table Header -->
+<thead>
+<tr class="bg-cv-surface-muted h-10 border-b border-cv-border">
+<th class="w-10 px-4 text-center" scope="col">
+<input aria-label="Select all users" class="w-4 h-4 rounded-sm border-cv-border-strong text-cv-primary focus:ring-cv-border-focus cursor-pointer" type="checkbox"/>
+</th>
+<th class="px-3 text-label-xs font-label-xs uppercase tracking-wider text-cv-text-muted font-medium" scope="col">User & Corporate Email</th>
+<th class="px-3 text-label-xs font-label-xs uppercase tracking-wider text-cv-text-muted font-medium" scope="col">Department / Realm</th>
+<th class="px-3 text-label-xs font-label-xs uppercase tracking-wider text-cv-text-muted font-medium" scope="col">Role & Clearance</th>
+<th class="px-3 text-label-xs font-label-xs uppercase tracking-wider text-cv-text-muted font-medium min-w-[190px]" scope="col">Storage Quota Assigned</th>
+<th class="px-3 text-label-xs font-label-xs uppercase tracking-wider text-cv-text-muted font-medium" scope="col">MFA / Keystone Status</th>
+<th class="px-3 text-label-xs font-label-xs uppercase tracking-wider text-cv-text-muted font-medium" scope="col">Last Active Node</th>
+<th class="px-4 text-right text-label-xs font-label-xs uppercase tracking-wider text-cv-text-muted font-medium" scope="col">Actions</th>
+</tr>
+</thead>
+<!-- Table Body -->
+<tbody class="divide-y divide-cv-border text-body-sm font-body-sm">
+<!-- Row 1: Elena Rostova -->
+<tr class="h-[56px] hover:bg-cv-surface-hover transition-colors group">
+<td class="w-10 px-4 text-center">
+<input aria-label="Select Dr. Elena Rostova" class="w-4 h-4 rounded-sm border-cv-border-strong text-cv-primary focus:ring-cv-border-focus cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-3 py-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-cv-primary-subtle text-cv-primary flex items-center justify-center font-bold font-label-xs text-label-xs shrink-0">
+                      ER
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-medium text-cv-text leading-tight group-hover:text-cv-primary transition-colors">Dr. Elena Rostova</span>
+<span class="font-code-md text-[12px] text-cv-text-muted leading-tight truncate">elena.rostova@partner-org.com</span>
+</div>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col">
+<span class="text-cv-text font-medium">Cryptography & Core Infra</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">realm-auth-pki</span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-cv-primary-subtle text-cv-primary border border-cv-primary/20">
+                      Super Admin
+                    </span>
+<span class="font-code-md text-[11px] text-cv-text-muted bg-cv-surface-muted px-1.5 py-0.5 rounded border border-cv-border">
+                      L5
+                    </span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-xs text-label-xs">
+<span class="text-cv-text font-medium">18.6 GB <span class="text-cv-text-muted font-normal">/ 500 GB</span></span>
+<span class="text-cv-text-muted">3.7%</span>
+</div>
+<div class="w-full bg-cv-surface-muted h-1.5 rounded-full overflow-hidden border border-cv-border">
+<div class="bg-cv-primary h-full rounded-full" style="width: 3.7%"></div>
+</div>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="inline-flex items-center gap-1.5 text-label-xs font-label-xs text-cv-text font-medium">
+<span class="material-symbols-outlined text-[16px] text-cv-success" data-icon="verified_user">verified_user</span>
+<span>YubiKey 5C NFC</span>
+<span class="text-[10px] text-cv-text-muted">(Primary)</span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col">
+<span class="font-code-md text-[12px] text-cv-text flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-success"></span> node-us-east-01
+                    </span>
+<span class="font-label-xs text-label-xs text-cv-success">Active now</span>
+</div>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="Edit Role" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="Adjust Quota" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="storage">storage</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-danger hover:bg-cv-danger-subtle transition-colors" title="Revoke Session" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="no_accounts">no_accounts</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="More options" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Marcus Vance -->
+<tr class="h-[56px] hover:bg-cv-surface-hover transition-colors group">
+<td class="w-10 px-4 text-center">
+<input aria-label="Select Marcus Vance" class="w-4 h-4 rounded-sm border-cv-border-strong text-cv-primary focus:ring-cv-border-focus cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-3 py-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-cv-info-subtle text-cv-info flex items-center justify-center font-bold font-label-xs text-label-xs shrink-0">
+                      MV
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-medium text-cv-text leading-tight group-hover:text-cv-primary transition-colors">Marcus Vance</span>
+<span class="font-code-md text-[12px] text-cv-text-muted leading-tight truncate">m.vance@partner-org.com</span>
+</div>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col">
+<span class="text-cv-text font-medium">Distributed Systems</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">realm-infra-shard</span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-cv-surface-muted text-cv-text border border-cv-border">
+                      Security Officer
+                    </span>
+<span class="font-code-md text-[11px] text-cv-text-muted bg-cv-surface-muted px-1.5 py-0.5 rounded border border-cv-border">
+                      L4
+                    </span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-xs text-label-xs">
+<span class="text-cv-text font-medium">84.2 GB <span class="text-cv-text-muted font-normal">/ 1 TB</span></span>
+<span class="text-cv-text-muted">8.4%</span>
+</div>
+<div class="w-full bg-cv-surface-muted h-1.5 rounded-full overflow-hidden border border-cv-border">
+<div class="bg-cv-primary h-full rounded-full" style="width: 8.4%"></div>
+</div>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="inline-flex items-center gap-1.5 text-label-xs font-label-xs text-cv-text font-medium">
+<span class="material-symbols-outlined text-[16px] text-cv-success" data-icon="fingerprint">fingerprint</span>
+<span>TouchID Hardware Enclave</span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col">
+<span class="font-code-md text-[12px] text-cv-text flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-border-strong"></span> node-eu-west-01
+                    </span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">12m ago</span>
+</div>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="Edit Role" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="Adjust Quota" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="storage">storage</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-danger hover:bg-cv-danger-subtle transition-colors" title="Revoke Session" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="no_accounts">no_accounts</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="More options" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Sarah Lin -->
+<tr class="h-[56px] hover:bg-cv-surface-hover transition-colors group">
+<td class="w-10 px-4 text-center">
+<input aria-label="Select Sarah Lin" class="w-4 h-4 rounded-sm border-cv-border-strong text-cv-primary focus:ring-cv-border-focus cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-3 py-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-cv-warning-subtle text-cv-warning flex items-center justify-center font-bold font-label-xs text-label-xs shrink-0">
+                      SL
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-medium text-cv-text leading-tight group-hover:text-cv-primary transition-colors">Sarah Lin</span>
+<span class="font-code-md text-[12px] text-cv-text-muted leading-tight truncate">slin@partner-org.com</span>
+</div>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col">
+<span class="text-cv-text font-medium">Legal & Compliance</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">realm-audit-gdpr</span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-cv-surface-muted text-cv-text border border-cv-border">
+                      Compliance Auditor
+                    </span>
+<span class="font-code-md text-[11px] text-cv-text-muted bg-cv-surface-muted px-1.5 py-0.5 rounded border border-cv-border">
+                      L3
+                    </span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-xs text-label-xs">
+<span class="text-cv-text font-medium">4.2 GB <span class="text-cv-text-muted font-normal">/ 250 GB</span></span>
+<span class="text-cv-text-muted">1.7%</span>
+</div>
+<div class="w-full bg-cv-surface-muted h-1.5 rounded-full overflow-hidden border border-cv-border">
+<div class="bg-cv-primary h-full rounded-full" style="width: 1.7%"></div>
+</div>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="inline-flex items-center gap-1.5 text-label-xs font-label-xs text-cv-warning font-medium">
+<span class="material-symbols-outlined text-[16px] text-cv-warning" data-icon="password">password</span>
+<span>Google Auth TOTP</span>
+<span class="text-[10px] text-cv-text-muted">(Policy Review)</span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col">
+<span class="font-code-md text-[12px] text-cv-text flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-border-strong"></span> node-us-east-02
+                    </span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">2h ago</span>
+</div>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="Edit Role" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="Adjust Quota" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="storage">storage</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-danger hover:bg-cv-danger-subtle transition-colors" title="Revoke Session" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="no_accounts">no_accounts</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="More options" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Alex Chen -->
+<tr class="h-[56px] hover:bg-cv-surface-hover transition-colors group">
+<td class="w-10 px-4 text-center">
+<input aria-label="Select Alex Chen" class="w-4 h-4 rounded-sm border-cv-border-strong text-cv-primary focus:ring-cv-border-focus cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-3 py-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-cv-primary-subtle text-cv-primary flex items-center justify-center font-bold font-label-xs text-label-xs shrink-0">
+                      AC
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-medium text-cv-text leading-tight group-hover:text-cv-primary transition-colors">Alex Chen</span>
+<span class="font-code-md text-[12px] text-cv-text-muted leading-tight truncate">a.chen@partner-org.com</span>
+</div>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col">
+<span class="text-cv-text font-medium">SecOps Infrastructure</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">realm-secops-edge</span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-cv-primary-subtle text-cv-primary border border-cv-primary/20">
+                      Admin (SecOps)
+                    </span>
+<span class="font-code-md text-[11px] text-cv-text-muted bg-cv-surface-muted px-1.5 py-0.5 rounded border border-cv-border">
+                      L4
+                    </span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-xs text-label-xs">
+<span class="text-cv-text font-medium">48.0 GB <span class="text-cv-text-muted font-normal">/ 2 TB</span></span>
+<span class="text-cv-text-muted">2.4%</span>
+</div>
+<div class="w-full bg-cv-surface-muted h-1.5 rounded-full overflow-hidden border border-cv-border">
+<div class="bg-cv-primary h-full rounded-full" style="width: 2.4%"></div>
+</div>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="inline-flex items-center gap-1.5 text-label-xs font-label-xs text-cv-text font-medium">
+<span class="material-symbols-outlined text-[16px] text-cv-success" data-icon="key">key</span>
+<span>YubiKey 5Ci</span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col">
+<span class="font-code-md text-[12px] text-cv-text flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-success"></span> node-ap-se-01
+                    </span>
+<span class="font-label-xs text-label-xs text-cv-success">Active now</span>
+</div>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="Edit Role" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="Adjust Quota" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="storage">storage</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-danger hover:bg-cv-danger-subtle transition-colors" title="Revoke Session" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="no_accounts">no_accounts</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="More options" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: David K. Miller -->
+<tr class="h-[56px] hover:bg-cv-surface-hover transition-colors group">
+<td class="w-10 px-4 text-center">
+<input aria-label="Select David K. Miller" class="w-4 h-4 rounded-sm border-cv-border-strong text-cv-primary focus:ring-cv-border-focus cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-3 py-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-cv-surface-muted text-cv-text flex items-center justify-center font-bold font-label-xs text-label-xs shrink-0">
+                      DM
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-medium text-cv-text leading-tight group-hover:text-cv-primary transition-colors">David K. Miller</span>
+<span class="font-code-md text-[12px] text-cv-text-muted leading-tight truncate">dmiller@partner-org.com</span>
+</div>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col">
+<span class="text-cv-text font-medium">Machine Learning & Datasets</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">realm-ml-corpus</span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-cv-surface-muted text-cv-text border border-cv-border">
+                      Data Architect
+                    </span>
+<span class="font-code-md text-[11px] text-cv-text-muted bg-cv-surface-muted px-1.5 py-0.5 rounded border border-cv-border">
+                      L3
+                    </span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-xs text-label-xs">
+<span class="text-cv-text font-medium">342.0 GB <span class="text-cv-text-muted font-normal">/ 5 TB</span></span>
+<span class="text-cv-text-muted">6.8%</span>
+</div>
+<div class="w-full bg-cv-surface-muted h-1.5 rounded-full overflow-hidden border border-cv-border">
+<div class="bg-cv-primary h-full rounded-full" style="width: 6.8%"></div>
+</div>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="inline-flex items-center gap-1.5 text-label-xs font-label-xs text-cv-text font-medium">
+<span class="material-symbols-outlined text-[16px] text-cv-success" data-icon="security_key">security_key</span>
+<span>YubiKey Bio</span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col">
+<span class="font-code-md text-[12px] text-cv-text flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-border-strong"></span> node-us-east-01
+                    </span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">1d ago</span>
+</div>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="Edit Role" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="Adjust Quota" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="storage">storage</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-danger hover:bg-cv-danger-subtle transition-colors" title="Revoke Session" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="no_accounts">no_accounts</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="More options" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Emma Watson-Reid -->
+<tr class="h-[56px] hover:bg-cv-surface-hover transition-colors group">
+<td class="w-10 px-4 text-center">
+<input aria-label="Select Emma Watson-Reid" class="w-4 h-4 rounded-sm border-cv-border-strong text-cv-primary focus:ring-cv-border-focus cursor-pointer" type="checkbox"/>
+</td>
+<td class="px-3 py-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-cv-surface-muted text-cv-text flex items-center justify-center font-bold font-label-xs text-label-xs shrink-0">
+                      EW
+                    </div>
+<div class="flex flex-col min-w-0">
+<span class="font-medium text-cv-text leading-tight group-hover:text-cv-primary transition-colors">Emma Watson-Reid</span>
+<span class="font-code-md text-[12px] text-cv-text-muted leading-tight truncate">e.reid@partner-org.com</span>
+</div>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col">
+<span class="text-cv-text font-medium">Governance</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">realm-gov-eu</span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-cv-surface-muted text-cv-text-muted border border-cv-border">
+                      Enterprise Member
+                    </span>
+<span class="font-code-md text-[11px] text-cv-text-muted bg-cv-surface-muted px-1.5 py-0.5 rounded border border-cv-border">
+                      L1
+                    </span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-xs text-label-xs">
+<span class="text-cv-text font-medium">1.1 GB <span class="text-cv-text-muted font-normal">/ 100 GB</span></span>
+<span class="text-cv-text-muted">1.1%</span>
+</div>
+<div class="w-full bg-cv-surface-muted h-1.5 rounded-full overflow-hidden border border-cv-border">
+<div class="bg-cv-primary h-full rounded-full" style="width: 1.1%"></div>
+</div>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="inline-flex items-center gap-1.5 text-label-xs font-label-xs text-cv-text font-medium">
+<span class="material-symbols-outlined text-[16px] text-cv-success" data-icon="passkey">passkey</span>
+<span>WebAuthn Platform</span>
+</div>
+</td>
+<td class="px-3 py-2">
+<div class="flex flex-col">
+<span class="font-code-md text-[12px] text-cv-text flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-border-strong"></span> node-eu-central-01
+                    </span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">3d ago</span>
+</div>
+</td>
+<td class="px-4 py-2 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="Edit Role" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="Adjust Quota" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="storage">storage</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-danger hover:bg-cv-danger-subtle transition-colors" title="Revoke Session" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="no_accounts">no_accounts</span>
+</button>
+<button class="p-1 rounded text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover transition-colors" title="More options" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination & Audit Export -->
+<div class="px-4 py-3 bg-cv-surface border-t border-cv-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="font-body-sm text-body-sm text-cv-text-muted">
+              Showing <span class="font-medium text-cv-text">1</span> to <span class="font-medium text-cv-text">6</span> of <span class="font-medium text-cv-text">1,428</span> users
+            </span>
+<div class="h-4 w-px bg-cv-border hidden sm:block"></div>
+<button class="text-cv-primary hover:text-cv-primary-hover font-label-md text-label-md inline-flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="file_download">file_download</span>
+<span>Download SCIM Audit CSV</span>
+</button>
+</div>
+<!-- Pagination Controls -->
+<div class="flex items-center gap-1">
+<button class="h-8 px-2.5 rounded border border-cv-border bg-cv-surface hover:bg-cv-surface-hover text-cv-text-muted hover:text-cv-text font-label-md text-label-md disabled:opacity-50 transition-colors" disabled="" type="button">
+              Previous
+            </button>
+<button class="h-8 w-8 rounded border border-cv-primary bg-cv-primary text-cv-text-inverse font-label-md text-label-md font-medium" type="button">
+              1
+            </button>
+<button class="h-8 w-8 rounded border border-cv-border bg-cv-surface hover:bg-cv-surface-hover text-cv-text font-label-md text-label-md transition-colors" type="button">
+              2
+            </button>
+<button class="h-8 w-8 rounded border border-cv-border bg-cv-surface hover:bg-cv-surface-hover text-cv-text font-label-md text-label-md transition-colors" type="button">
+              3
+            </button>
+<span class="px-1 text-cv-text-muted">...</span>
+<button class="h-8 px-2 rounded border border-cv-border bg-cv-surface hover:bg-cv-surface-hover text-cv-text font-label-md text-label-md transition-colors" type="button">
+              238
+            </button>
+<button class="h-8 px-2.5 rounded border border-cv-border bg-cv-surface hover:bg-cv-surface-hover text-cv-text font-label-md text-label-md transition-colors" type="button">
+              Next
+            </button>
+</div>
+</div>
+</div>
+<!-- Security & SCIM Policy Banner -->
+<aside class="mt-6 p-4 rounded-lg bg-cv-surface border border-cv-border flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<div class="p-2 rounded bg-cv-primary-subtle text-cv-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="vpn_lock">vpn_lock</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-cv-text">SCIM 2.0 Identity Governance Policy Active</h4>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">
+              Automated provisioning hooks are bound to Okta Universal Directory and Azure AD tenant <span class="font-code-md text-[12px] text-cv-text">tenant-cv-882a</span>. Deprovisioning automatically initiates a cryptographic key revocation sweep across all distributed edge nodes.
+            </p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="h-9 px-3 rounded-md border border-cv-border-strong bg-cv-surface hover:bg-cv-surface-hover text-cv-text font-label-md text-label-md transition-colors" type="button">
+            View Sync Logs
+          </button>
+<button class="h-9 px-3 rounded-md bg-cv-surface-muted hover:bg-cv-surface-hover text-cv-text font-label-md text-label-md transition-colors" type="button">
+            Configure Scopes
+          </button>
+</div>
+</aside>
+</main>
+</div>
+<script>
+    // Lightweight interactive selection helpers
+    document.addEventListener('DOMContentLoaded', () => {
+      const selectAll = document.querySelector('thead input[type="checkbox"]');
+      const rowCheckboxes = document.querySelectorAll('tbody input[type="checkbox"]');
+
+      if (selectAll) {
+        selectAll.addEventListener('change', (e) => {
+          rowCheckboxes.forEach(cb => cb.checked = e.target.checked);
+        });
+      }
+    });
+  </script>
+</body></html>

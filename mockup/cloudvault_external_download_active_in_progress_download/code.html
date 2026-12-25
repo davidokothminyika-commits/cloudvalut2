@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-background text-on-background" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudVault — External Download (Active In-Progress Download)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "cv-border-focus": "#245C4F",
+            "secondary-fixed-dim": "#85d8a6",
+            "secondary": "#0f6c43",
+            "cv-text-muted": "#737B76",
+            "on-tertiary-fixed": "#001c37",
+            "inverse-primary": "#99d2c1",
+            "secondary-fixed": "#a0f4c1",
+            "on-background": "#181d1a",
+            "on-secondary-container": "#177047",
+            "on-secondary-fixed": "#002111",
+            "on-primary-fixed-variant": "#155043",
+            "on-tertiary": "#ffffff",
+            "cv-background": "#F8F9FA",
+            "cv-primary-hover": "#19483D",
+            "tertiary": "#003e6d",
+            "cv-file-audio": "#7A4BA8",
+            "cv-text": "#202522",
+            "on-surface-variant": "#404945",
+            "tertiary-fixed": "#d2e4ff",
+            "on-primary-fixed": "#00201a",
+            "background": "#f6fbf5",
+            "surface-container-highest": "#dfe4df",
+            "primary-fixed-dim": "#99d2c1",
+            "cv-surface-hover": "#F0F2F1",
+            "cv-danger": "#C43D3D",
+            "cv-warning-subtle": "#FBF0DC",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#12497a",
+            "cv-danger-hover": "#A83030",
+            "cv-primary-active": "#123630",
+            "surface-bright": "#f6fbf5",
+            "inverse-on-surface": "#edf2ed",
+            "cv-border": "#E6E9E7",
+            "surface-tint": "#31685a",
+            "surface": "#f6fbf5",
+            "primary-container": "#245c4f",
+            "cv-surface": "#FFFFFF",
+            "cv-primary-subtle": "#E6EFEC",
+            "surface-container-high": "#e5e9e4",
+            "surface-container-lowest": "#ffffff",
+            "surface-container": "#ebefea",
+            "on-secondary": "#ffffff",
+            "cv-info-subtle": "#E6EEF7",
+            "outline-variant": "#bfc9c4",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "cv-info": "#2A5A8C",
+            "cv-primary-subtle-hover": "#D6E5E0",
+            "inverse-surface": "#2c322e",
+            "error": "#ba1a1a",
+            "cv-success-subtle": "#E5F2EB",
+            "on-tertiary-container": "#a1caff",
+            "on-primary-container": "#9ad2c2",
+            "cv-text-subtle": "#9AA29D",
+            "cv-success": "#247A50",
+            "primary": "#034438",
+            "on-secondary-fixed-variant": "#005231",
+            "cv-border-strong": "#D2D7D4",
+            "cv-surface-muted": "#F3F5F4",
+            "cv-danger-subtle": "#F8E7E7",
+            "surface-dim": "#d7dbd6",
+            "cv-primary": "#245C4F",
+            "cv-text-inverse": "#FFFFFF",
+            "surface-variant": "#dfe4df",
+            "on-surface": "#181d1a",
+            "outline": "#707975",
+            "tertiary-fixed-dim": "#a0c9ff",
+            "cv-warning": "#A86A00",
+            "primary-fixed": "#b5eedd",
+            "surface-container-low": "#f0f5f0",
+            "tertiary-container": "#245587",
+            "secondary-container": "#9df2be",
+            "on-error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "headline-md": ["Manrope"],
+            "label-sm": ["Inter"],
+            "code-md": ["JetBrains Mono"],
+            "body-sm": ["Inter"],
+            "label-xs": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "body-md": ["Inter"],
+            "headline-xl": ["Manrope"],
+            "title-md": ["Manrope"],
+            "headline-sm": ["Manrope"],
+            "label-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-xs": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-lg": ["30px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "title-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+      font-size: 20px;
+      line-height: 1;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .animate-pulse-dot {
+      animation: pulseDot 1.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-full flex flex-col font-body-sm text-cv-text antialiased selection:bg-cv-primary-subtle selection:text-cv-primary">
+<!-- Enterprise Header / Top Bar (Clean, no top/bottom border as per shell rules) -->
+<header class="sticky top-0 z-30 bg-cv-surface shadow-[0_1px_3px_rgba(32,37,34,0.06)]">
+<div class="max-w-[1440px] mx-auto px-6 h-14 flex items-center justify-between">
+<!-- Left: Brand & Clearance -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-cv-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="cloud">cloud</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold text-cv-text tracking-tight">CloudVault</span>
+</div>
+<span class="h-4 w-[1px] bg-cv-border-strong"></span>
+<div class="flex items-center gap-2 px-2.5 py-1 rounded bg-cv-success-subtle text-cv-success border border-cv-border font-label-xs text-label-xs font-semibold tracking-wider uppercase">
+<span class="w-2 h-2 rounded-full bg-cv-success animate-pulse-dot"></span>
+          CLEARANCE ACTIVE • DIRECT STREAMING
+        </div>
+</div>
+<!-- Center: Target Stream Routing Info -->
+<div class="hidden md:flex items-center gap-6 font-code-md text-[13px] text-cv-text-muted">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-cv-primary" data-icon="terminal">terminal</span>
+<span>Target: <strong class="text-cv-text font-medium">192.168.1.45</strong> (recipient@partner-org.com)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-cv-primary" data-icon="lock">lock</span>
+<span>Pipe: <strong class="text-cv-text font-medium">TLS 1.3 / HTTP/3 QUIC</strong></span>
+</div>
+</div>
+<!-- Right: Utility Actions -->
+<div class="flex items-center gap-3">
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-cv-text hover:bg-cv-surface-hover border border-cv-border font-label-sm text-label-sm transition-colors duration-150" href="#help">
+<span class="material-symbols-outlined text-[18px] text-cv-text-muted" data-icon="security">security</span>
+<span>Help &amp; Security Center</span>
+</a>
+<div class="w-8 h-8 rounded-lg bg-cv-surface-muted border border-cv-border flex items-center justify-center text-cv-text-muted font-code-md text-label-xs font-medium">
+          POP4
+        </div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 max-w-[1440px] w-full mx-auto px-6 py-6 space-y-6">
+<!-- Active In-Progress Download Hero Panel -->
+<section class="bg-cv-surface rounded-lg border border-cv-border p-6 shadow-[0_1px_3px_rgba(32,37,34,0.05)]">
+<!-- Top Row: File Details & High-level Status -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-cv-border">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-cv-primary-subtle text-cv-primary flex items-center justify-center shrink-0 border border-cv-border">
+<span class="material-symbols-outlined text-[28px]" data-icon="inventory_2">inventory_2</span>
+</div>
+<div>
+<div class="flex items-center gap-3 flex-wrap">
+<h1 class="font-headline-sm text-headline-sm text-cv-text tracking-tight font-bold">Dataset_Q4_Full_Archive.tar.gz</h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cv-primary-subtle text-cv-primary font-label-xs text-label-xs font-semibold tracking-wider uppercase border border-cv-primary/20">
+<span class="w-2 h-2 rounded-full bg-cv-primary animate-pulse-dot"></span>
+                DOWNLOADING — STREAM ACTIVE
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-1">
+              Encrypted Multi-Part Enterprise Delivery Payload • Total Container: <span class="font-code-md text-cv-text font-medium">18.60 GB</span> (SHA-256 Validated)
+            </p>
+</div>
+</div>
+<!-- Controls Toolbar -->
+<div class="flex items-center gap-2 self-start md:self-center">
+<button class="inline-flex items-center gap-1.5 px-4 h-10 rounded-lg bg-cv-surface text-cv-text border border-cv-border-strong hover:bg-cv-surface-hover font-label-md text-label-md font-medium transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="pause">pause</span>
+<span>Pause Download</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 h-10 rounded-lg text-cv-danger hover:bg-cv-danger-subtle font-label-md text-label-md font-medium transition-colors duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+<span>Cancel</span>
+</button>
+<span class="h-6 w-[1px] bg-cv-border mx-1"></span>
+<!-- Dropdown / Options Menu -->
+<button class="w-10 h-10 rounded-lg border border-cv-border flex items-center justify-center text-cv-text hover:bg-cv-surface-hover transition-colors duration-150" title="Download Options" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Main Progress Gauge Section -->
+<div class="py-6 space-y-3">
+<div class="flex items-end justify-between">
+<div class="space-y-1">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-cv-text tracking-tight font-extrabold">64.2%</span>
+<span class="font-body-sm text-body-sm text-cv-text-muted">completed</span>
+</div>
+<p class="font-code-md text-[13px] text-cv-text-muted">
+              Transferred: <strong class="text-cv-text font-medium">11.94 GB</strong> of 18.60 GB • Remaining: <strong class="text-cv-text font-medium">6.66 GB</strong>
+</p>
+</div>
+<div class="text-right">
+<span class="font-headline-sm text-headline-sm text-cv-primary font-bold">47s</span>
+<p class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider">Estimated Time Remaining</p>
+</div>
+</div>
+<!-- High Precision Progress Bar -->
+<div class="h-3 w-full bg-cv-surface-muted rounded-full overflow-hidden border border-cv-border relative">
+<div class="h-full bg-cv-primary rounded-full transition-all duration-300 relative" style="width: 64.2%;">
+<div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+</div>
+</div>
+</div>
+<!-- Real-time Transfer Metrics Grid (KPI Bento) -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
+<div class="p-3.5 rounded-lg bg-cv-surface-muted border border-cv-border">
+<div class="flex items-center justify-between text-cv-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider font-semibold">Transfer Speed</span>
+<span class="material-symbols-outlined text-[18px] text-cv-primary" data-icon="speed">speed</span>
+</div>
+<div class="mt-1.5 flex items-baseline gap-1.5">
+<span class="font-code-md text-[20px] font-bold text-cv-text">142.8</span>
+<span class="font-label-sm text-label-sm text-cv-text-muted font-medium">MB/s</span>
+</div>
+<p class="mt-1 font-code-md text-[11px] text-cv-text-muted">Peak: 168.4 MB/s • Avg: 139.2 MB/s</p>
+</div>
+<div class="p-3.5 rounded-lg bg-cv-surface-muted border border-cv-border">
+<div class="flex items-center justify-between text-cv-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider font-semibold">Active Parallel Streams</span>
+<span class="material-symbols-outlined text-[18px] text-cv-primary" data-icon="hub">hub</span>
+</div>
+<div class="mt-1.5 flex items-baseline gap-1.5">
+<span class="font-code-md text-[20px] font-bold text-cv-text">16 / 16</span>
+<span class="font-label-sm text-label-sm text-cv-success font-medium">Optimal</span>
+</div>
+<p class="mt-1 font-body-sm text-[11px] text-cv-text-muted">Dynamic worker threads active</p>
+</div>
+<div class="p-3.5 rounded-lg bg-cv-surface-muted border border-cv-border">
+<div class="flex items-center justify-between text-cv-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider font-semibold">Chunk Verification</span>
+<span class="material-symbols-outlined text-[18px] text-cv-primary" data-icon="verified">verified</span>
+</div>
+<div class="mt-1.5 flex items-baseline gap-1.5">
+<span class="font-code-md text-[20px] font-bold text-cv-text">1,528</span>
+<span class="font-label-sm text-label-sm text-cv-text-muted font-medium">/ 2,380</span>
+</div>
+<p class="mt-1 font-code-md text-[11px] text-cv-success">100% SHA-256 rolling match</p>
+</div>
+<div class="p-3.5 rounded-lg bg-cv-surface-muted border border-cv-border">
+<div class="flex items-center justify-between text-cv-text-muted">
+<span class="font-label-xs text-label-xs uppercase tracking-wider font-semibold">Elapsed Duration</span>
+<span class="material-symbols-outlined text-[18px] text-cv-primary" data-icon="timer">timer</span>
+</div>
+<div class="mt-1.5 flex items-baseline gap-1.5">
+<span class="font-code-md text-[20px] font-bold text-cv-text">01m 24s</span>
+<span class="font-label-sm text-label-sm text-cv-text-muted font-medium">elapsed</span>
+</div>
+<p class="mt-1 font-body-sm text-[11px] text-cv-text-muted">Total session projection: 2m 11s</p>
+</div>
+</div>
+<!-- Quick Action Utilities Strip -->
+<div class="mt-4 pt-4 border-t border-cv-border flex flex-wrap items-center justify-between gap-4 font-body-sm text-body-sm">
+<div class="flex items-center gap-6">
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-cv-primary border-cv-border-strong focus:ring-cv-primary" type="checkbox"/>
+<span class="text-cv-text text-[13px] font-medium">Background Download (Continue if tab is closed)</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input class="w-4 h-4 rounded text-cv-primary border-cv-border-strong focus:ring-cv-primary" type="checkbox"/>
+<span class="text-cv-text text-[13px] font-medium">Throttle Speed (Limit to 50 MB/s)</span>
+</label>
+</div>
+<button class="inline-flex items-center gap-1.5 text-cv-primary hover:underline font-label-sm text-label-sm font-semibold" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="link">link</span>
+<span>Copy Direct Stream URL</span>
+</button>
+</div>
+</section>
+<!-- Two-Column Grid: Telemetry Matrix & Verification Deep-Dive -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: Live Multi-Threaded Chunk Visualizer & Throughput Graph (7 cols) -->
+<div class="lg:col-span-7 space-y-6">
+<!-- Multi-Threaded Stream Visualizer -->
+<div class="bg-cv-surface rounded-lg border border-cv-border p-5 shadow-[0_1px_2px_rgba(32,37,34,0.05)]">
+<div class="flex items-center justify-between pb-3 border-b border-cv-border">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-cv-primary text-[20px]" data-icon="view_stream">view_stream</span>
+<h2 class="font-title-md text-title-md font-bold text-cv-text">Live Multi-Threaded Chunk Visualizer</h2>
+</div>
+<div class="flex items-center gap-3 text-label-xs font-label-xs">
+<span class="flex items-center gap-1.5 text-cv-text-muted">
+<span class="w-2.5 h-2.5 rounded-sm bg-cv-primary"></span> Complete
+              </span>
+<span class="flex items-center gap-1.5 text-cv-text-muted">
+<span class="w-2.5 h-2.5 rounded-sm bg-secondary-fixed-dim"></span> Streaming
+              </span>
+<span class="flex items-center gap-1.5 text-cv-text-muted">
+<span class="w-2.5 h-2.5 rounded-sm bg-cv-surface-muted border border-cv-border"></span> Pending
+              </span>
+</div>
+</div>
+<p class="text-cv-text-muted font-body-sm text-[13px] my-3">
+            Real-time multi-range buffer allocation across 16 parallel edge sockets:
+          </p>
+<!-- 16 Worker Threads List / Micro-bars -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+<!-- Stream 1 -->
+<div class="p-2.5 rounded bg-cv-surface-muted border border-cv-border flex flex-col gap-1.5">
+<div class="flex justify-between items-center font-code-md text-[11px]">
+<span class="font-bold text-cv-text">Stream #01 [0.0 - 1.16 GB]</span>
+<span class="text-cv-success font-semibold">100% DONE</span>
+</div>
+<div class="h-1.5 w-full bg-cv-border rounded-full overflow-hidden">
+<div class="h-full bg-cv-primary w-full"></div>
+</div>
+</div>
+<!-- Stream 2 -->
+<div class="p-2.5 rounded bg-cv-surface-muted border border-cv-border flex flex-col gap-1.5">
+<div class="flex justify-between items-center font-code-md text-[11px]">
+<span class="font-bold text-cv-text">Stream #02 [1.16 - 2.32 GB]</span>
+<span class="text-cv-success font-semibold">100% DONE</span>
+</div>
+<div class="h-1.5 w-full bg-cv-border rounded-full overflow-hidden">
+<div class="h-full bg-cv-primary w-full"></div>
+</div>
+</div>
+<!-- Stream 3 -->
+<div class="p-2.5 rounded bg-cv-surface-muted border border-cv-border flex flex-col gap-1.5">
+<div class="flex justify-between items-center font-code-md text-[11px]">
+<span class="font-bold text-cv-text">Stream #03 [2.32 - 3.48 GB]</span>
+<span class="text-cv-success font-semibold">100% DONE</span>
+</div>
+<div class="h-1.5 w-full bg-cv-border rounded-full overflow-hidden">
+<div class="h-full bg-cv-primary w-full"></div>
+</div>
+</div>
+<!-- Stream 4 -->
+<div class="p-2.5 rounded bg-cv-surface-muted border border-cv-border flex flex-col gap-1.5">
+<div class="flex justify-between items-center font-code-md text-[11px]">
+<span class="font-bold text-cv-text">Stream #04 [3.48 - 4.65 GB]</span>
+<span class="text-cv-success font-semibold">100% DONE</span>
+</div>
+<div class="h-1.5 w-full bg-cv-border rounded-full overflow-hidden">
+<div class="h-full bg-cv-primary w-full"></div>
+</div>
+</div>
+<!-- Stream 8 -->
+<div class="p-2.5 rounded bg-cv-surface-muted border border-cv-border flex flex-col gap-1.5">
+<div class="flex justify-between items-center font-code-md text-[11px]">
+<span class="font-bold text-cv-text">Stream #08 [8.13 - 9.29 GB]</span>
+<span class="text-cv-primary font-semibold">74% (14.2 MB/s)</span>
+</div>
+<div class="h-1.5 w-full bg-cv-border rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed-dim rounded-full" style="width: 74%"></div>
+</div>
+</div>
+<!-- Stream 10 -->
+<div class="p-2.5 rounded bg-cv-surface-muted border border-cv-border flex flex-col gap-1.5">
+<div class="flex justify-between items-center font-code-md text-[11px]">
+<span class="font-bold text-cv-text">Stream #10 [10.4 - 11.6 GB]</span>
+<span class="text-cv-primary font-semibold">68% (12.8 MB/s)</span>
+</div>
+<div class="h-1.5 w-full bg-cv-border rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed-dim rounded-full" style="width: 68%"></div>
+</div>
+</div>
+<!-- Stream 12 -->
+<div class="p-2.5 rounded bg-cv-surface-muted border border-cv-border flex flex-col gap-1.5">
+<div class="flex justify-between items-center font-code-md text-[11px]">
+<span class="font-bold text-cv-text">Stream #12 [12.7 - 13.8 GB]</span>
+<span class="text-cv-primary font-semibold">61% (11.9 MB/s)</span>
+</div>
+<div class="h-1.5 w-full bg-cv-border rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed-dim rounded-full" style="width: 61%"></div>
+</div>
+</div>
+<!-- Stream 16 -->
+<div class="p-2.5 rounded bg-cv-surface-muted border border-cv-border flex flex-col gap-1.5">
+<div class="flex justify-between items-center font-code-md text-[11px]">
+<span class="font-bold text-cv-text">Stream #16 [17.4 - 18.6 GB]</span>
+<span class="text-cv-primary font-semibold">52% (9.4 MB/s)</span>
+</div>
+<div class="h-1.5 w-full bg-cv-border rounded-full overflow-hidden">
+<div class="h-full bg-secondary-fixed-dim rounded-full" style="width: 52%"></div>
+</div>
+</div>
+</div>
+<!-- Aggregate Micro Matrix Grid -->
+<div class="mt-4 pt-3 border-t border-cv-border">
+<span class="font-label-xs text-label-xs uppercase text-cv-text-muted tracking-wider block mb-2">Discrete 8MB Payload Chunk Allocation (2,380 Chunks)</span>
+<div class="grid grid-cols-24 gap-1 h-6">
+<!-- Completed Chunks -->
+<div class="bg-cv-primary rounded-[2px]" title="Chunk #01-100 Verified"></div>
+<div class="bg-cv-primary rounded-[2px]"></div>
+<div class="bg-cv-primary rounded-[2px]"></div>
+<div class="bg-cv-primary rounded-[2px]"></div>
+<div class="bg-cv-primary rounded-[2px]"></div>
+<div class="bg-cv-primary rounded-[2px]"></div>
+<div class="bg-cv-primary rounded-[2px]"></div>
+<div class="bg-cv-primary rounded-[2px]"></div>
+<div class="bg-cv-primary rounded-[2px]"></div>
+<div class="bg-cv-primary rounded-[2px]"></div>
+<div class="bg-cv-primary rounded-[2px]"></div>
+<div class="bg-cv-primary rounded-[2px]"></div>
+<div class="bg-cv-primary rounded-[2px]"></div>
+<div class="bg-cv-primary rounded-[2px]"></div>
+<div class="bg-cv-primary rounded-[2px]"></div>
+<!-- In progress -->
+<div class="bg-secondary-fixed-dim rounded-[2px] animate-pulse"></div>
+<div class="bg-secondary-fixed-dim rounded-[2px]"></div>
+<div class="bg-secondary-fixed-dim rounded-[2px]"></div>
+<!-- Pending -->
+<div class="bg-cv-border rounded-[2px]"></div>
+<div class="bg-cv-border rounded-[2px]"></div>
+<div class="bg-cv-border rounded-[2px]"></div>
+<div class="bg-cv-border rounded-[2px]"></div>
+<div class="bg-cv-border rounded-[2px]"></div>
+<div class="bg-cv-border rounded-[2px]"></div>
+</div>
+</div>
+</div>
+<!-- Throughput Sparkline Visualization -->
+<div class="bg-cv-surface rounded-lg border border-cv-border p-5 shadow-[0_1px_2px_rgba(32,37,34,0.05)]">
+<div class="flex items-center justify-between pb-3 border-b border-cv-border">
+<div>
+<h2 class="font-title-md text-title-md font-bold text-cv-text">Throughput Telemetry (Past 60 Seconds)</h2>
+<p class="font-body-sm text-[12px] text-cv-text-muted">Bandwidth sustained at 142.8 MB/s with QUIC Congestion Control (BBRv3)</p>
+</div>
+<span class="font-code-md text-[12px] text-cv-primary font-semibold px-2 py-1 bg-cv-primary-subtle rounded border border-cv-border">
+              Steady ~142 MB/s
+            </span>
+</div>
+<!-- Throughput SVG Curve -->
+<div class="mt-4 relative h-36 w-full">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 600 120">
+<!-- Grid Lines -->
+<line stroke="#E6E9E7" stroke-dasharray="4,4" stroke-width="1" x1="0" x2="600" y1="20" y2="20"></line>
+<line stroke="#E6E9E7" stroke-dasharray="4,4" stroke-width="1" x1="0" x2="600" y1="60" y2="60"></line>
+<line stroke="#E6E9E7" stroke-dasharray="4,4" stroke-width="1" x1="0" x2="600" y1="100" y2="100"></line>
+<!-- Bandwidth fill curve -->
+<path d="M 0,110 
+                       L 30,85 
+                       L 70,50 
+                       L 120,42 
+                       L 180,38 
+                       L 240,46 
+                       L 300,32 
+                       L 360,35 
+                       L 420,28 
+                       L 480,33 
+                       L 540,29 
+                       L 600,26 
+                       L 600,120 
+                       L 0,120 Z" fill="#E6EFEC" opacity="0.6"></path>
+<!-- Main Bandwidth Line -->
+<path d="M 0,110 
+                       L 30,85 
+                       L 70,50 
+                       L 120,42 
+                       L 180,38 
+                       L 240,46 
+                       L 300,32 
+                       L 360,35 
+                       L 420,28 
+                       L 480,33 
+                       L 540,29 
+                       L 600,26" fill="none" stroke="#245C4F" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<!-- Active pulse dot at head -->
+<circle class="animate-ping" cx="600" cy="26" fill="#245C4F" r="4.5"></circle>
+<circle cx="600" cy="26" fill="#0f6c43" r="3.5"></circle>
+</svg>
+<div class="absolute bottom-1 left-2 font-code-md text-[10px] text-cv-text-muted">-60s</div>
+<div class="absolute bottom-1 left-1/2 -translate-x-1/2 font-code-md text-[10px] text-cv-text-muted">-30s</div>
+<div class="absolute bottom-1 right-2 font-code-md text-[10px] text-cv-text-muted">Now</div>
+<div class="absolute top-1 left-2 font-code-md text-[10px] text-cv-text-muted">180 MB/s</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Integrity & Network Verification (5 cols) -->
+<div class="lg:col-span-5 space-y-6">
+<!-- Cryptographic Digest Status -->
+<div class="bg-cv-surface rounded-lg border border-cv-border p-5 shadow-[0_1px_2px_rgba(32,37,34,0.05)]">
+<div class="flex items-center gap-2 pb-3 border-b border-cv-border">
+<span class="material-symbols-outlined text-cv-primary text-[20px]" data-icon="fingerprint">fingerprint</span>
+<h2 class="font-title-md text-title-md font-bold text-cv-text">Cryptographic Digest &amp; Integrity</h2>
+</div>
+<div class="mt-4 space-y-3 font-body-sm text-[13px]">
+<div class="p-3 rounded bg-cv-surface-muted border border-cv-border space-y-1.5">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted block">Expected Target Checksum (SHA-256)</span>
+<p class="font-code-md text-[12px] text-cv-text break-all font-medium">
+                e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+              </p>
+</div>
+<div class="p-3 rounded bg-cv-surface-muted border border-cv-border space-y-1.5">
+<span class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted block">Running Stream Hash Digest</span>
+<div class="flex items-center justify-between">
+<p class="font-code-md text-[12px] text-cv-text break-all font-medium">
+                  e3b0c44298fc1c149afbf4c8... [Validated to Chunk 1528]
+                </p>
+<span class="shrink-0 px-2 py-0.5 rounded bg-cv-success-subtle text-cv-success font-code-md text-[11px] font-bold">100% INTACT</span>
+</div>
+</div>
+<!-- Integrity Metric Counters -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<div class="p-2.5 rounded border border-cv-border bg-cv-surface text-center">
+<span class="font-code-md text-headline-sm text-cv-success font-bold">0</span>
+<p class="font-label-xs text-label-xs text-cv-text-muted uppercase mt-0.5">Corrupted Chunks</p>
+</div>
+<div class="p-2.5 rounded border border-cv-border bg-cv-surface text-center">
+<span class="font-code-md text-headline-sm text-cv-text font-bold">0</span>
+<p class="font-label-xs text-label-xs text-cv-text-muted uppercase mt-0.5">Re-requested Packets</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Protocol & Network Diagnostics -->
+<div class="bg-cv-surface rounded-lg border border-cv-border p-5 shadow-[0_1px_2px_rgba(32,37,34,0.05)]">
+<div class="flex items-center gap-2 pb-3 border-b border-cv-border">
+<span class="material-symbols-outlined text-cv-primary text-[20px]" data-icon="router">router</span>
+<h2 class="font-title-md text-title-md font-bold text-cv-text">Edge Node &amp; Protocol Diagnostics</h2>
+</div>
+<div class="mt-4 space-y-3 font-body-sm text-[13px]">
+<!-- Edge Node Route Path -->
+<div class="flex items-center gap-2 text-cv-text">
+<span class="w-2 h-2 rounded-full bg-cv-success"></span>
+<span class="font-medium">Edge Node Route:</span>
+</div>
+<div class="p-2.5 rounded bg-cv-surface-muted border border-cv-border font-code-md text-[12px] text-cv-text space-y-1">
+<div class="flex items-center justify-between">
+<span>Ashburn Node #04 (US-East)</span>
+<span class="text-cv-text-muted">Edge Ingest</span>
+</div>
+<div class="text-cv-text-muted">↓ Direct QUIC / Multipath Tunnel</div>
+<div class="flex items-center justify-between font-bold">
+<span>Client Endpoint: 192.168.1.45</span>
+<span class="text-cv-success">Connected</span>
+</div>
+</div>
+<!-- Latency / Jitter / Loss Table -->
+<div class="divide-y divide-cv-border border-y border-cv-border py-1">
+<div class="py-2 flex justify-between items-center">
+<span class="text-cv-text-muted">Zero-RTT Handshake Latency</span>
+<span class="font-code-md font-bold text-cv-text">18 ms</span>
+</div>
+<div class="py-2 flex justify-between items-center">
+<span class="text-cv-text-muted">Jitter Variation</span>
+<span class="font-code-md font-bold text-cv-text">1.2 ms</span>
+</div>
+<div class="py-2 flex justify-between items-center">
+<span class="text-cv-text-muted">Packet Loss Rate</span>
+<span class="font-code-md font-bold text-cv-success">0.00%</span>
+</div>
+<div class="py-2 flex justify-between items-center">
+<span class="text-cv-text-muted">Cipher Suite</span>
+<span class="font-code-md text-[12px] text-cv-text">AEAD-CHACHA20-POLY1305</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Post-Download Auto-Action Box -->
+<div class="p-4 rounded-lg bg-cv-primary-subtle border border-cv-primary/20 flex items-start gap-3">
+<span class="material-symbols-outlined text-cv-primary shrink-0 mt-0.5" data-icon="task_alt">task_alt</span>
+<div class="space-y-1">
+<span class="font-label-md text-label-md font-bold text-cv-primary block">Automatic Post-Download Actions</span>
+<p class="font-body-sm text-[12px] text-cv-text">
+              Upon completion, CloudVault will perform a terminal zero-copy SHA-256 validation sweep, append cryptographic transfer receipt <span class="font-code-md font-semibold text-cv-primary">#TR-8942-CV</span>, and release system locks.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Enterprise Footer / System Status -->
+<footer class="mt-auto bg-cv-surface border-t border-cv-border py-4">
+<div class="max-w-[1440px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-3 text-cv-text-muted font-body-sm text-[12px]">
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1.5 font-medium text-cv-text">
+<span class="w-2 h-2 rounded-full bg-cv-success"></span>
+          CloudVault Edge Mesh Online
+        </span>
+<span>•</span>
+<span>Cluster: <span class="font-code-md">cv-ashburn-04.us-east.prod</span></span>
+<span>•</span>
+<span>Build: <span class="font-code-md">v4.18.2-enterprise</span></span>
+</div>
+<div>
+<span>Encrypted session licensed to Partner Org ID: <strong class="text-cv-text font-medium">ORG-7741-SEC</strong></span>
+</div>
+</div>
+</footer>
+</body></html>

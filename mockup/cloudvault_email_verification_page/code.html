@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudVault - Verify Corporate Email</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Container Queries and Forms -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config Verbatim -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#e5e9e4",
+            "tertiary-fixed": "#d2e4ff",
+            "primary-fixed-dim": "#99d2c1",
+            "outline": "#707975",
+            "secondary-fixed-dim": "#85d8a6",
+            "tertiary": "#003e6d",
+            "surface": "#f6fbf5",
+            "secondary": "#0f6c43",
+            "on-secondary-container": "#177047",
+            "cv-primary-active": "#123630",
+            "on-background": "#181d1a",
+            "tertiary-container": "#245587",
+            "cv-border": "#E6E9E7",
+            "background": "#f6fbf5",
+            "cv-danger": "#C43D3D",
+            "cv-primary-hover": "#19483D",
+            "surface-tint": "#31685a",
+            "on-secondary-fixed": "#002111",
+            "inverse-surface": "#2c322e",
+            "cv-text": "#202522",
+            "cv-primary-subtle-hover": "#D6E5E0",
+            "inverse-primary": "#99d2c1",
+            "outline-variant": "#bfc9c4",
+            "cv-danger-subtle": "#F8E7E7",
+            "cv-background": "#F8F9FA",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed-variant": "#005231",
+            "on-surface-variant": "#404945",
+            "on-surface": "#181d1a",
+            "cv-primary-subtle": "#E6EFEC",
+            "cv-text-muted": "#737B76",
+            "primary-fixed": "#b5eedd",
+            "on-primary-fixed-variant": "#155043",
+            "secondary-container": "#9df2be",
+            "cv-text-inverse": "#FFFFFF",
+            "cv-surface": "#FFFFFF",
+            "cv-info": "#2A5A8C",
+            "on-tertiary": "#ffffff",
+            "cv-surface-hover": "#F0F2F1",
+            "cv-text-subtle": "#9AA29D",
+            "primary": "#034438",
+            "cv-border-strong": "#D2D7D4",
+            "on-tertiary-fixed": "#001c37",
+            "primary-container": "#245c4f",
+            "surface-container-highest": "#dfe4df",
+            "inverse-on-surface": "#edf2ed",
+            "cv-surface-muted": "#F3F5F4",
+            "cv-border-focus": "#245C4F",
+            "on-primary-fixed": "#00201a",
+            "cv-success": "#247A50",
+            "tertiary-fixed-dim": "#a0c9ff",
+            "surface-dim": "#d7dbd6",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f0f5f0",
+            "surface-bright": "#f6fbf5",
+            "surface-container-lowest": "#ffffff",
+            "on-error": "#ffffff",
+            "surface-variant": "#dfe4df",
+            "cv-danger-hover": "#A83030",
+            "cv-file-audio": "#7A4BA8",
+            "on-primary-container": "#9ad2c2",
+            "on-error-container": "#93000a",
+            "cv-success-subtle": "#E5F2EB",
+            "on-tertiary-fixed-variant": "#12497a",
+            "secondary-fixed": "#a0f4c1",
+            "error": "#ba1a1a",
+            "cv-warning-subtle": "#FBF0DC",
+            "cv-primary": "#245C4F",
+            "cv-warning": "#A86A00",
+            "cv-info-subtle": "#E6EEF7",
+            "surface-container": "#ebefea",
+            "on-tertiary-container": "#a1caff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Manrope"],
+            "headline-lg": ["Manrope"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Manrope"],
+            "headline-xl": ["Manrope"],
+            "label-md": ["Inter"],
+            "code-md": ["JetBrains Mono"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-xs": ["Inter"],
+            "title-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "headline-lg": ["30px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-xs": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cv-background text-cv-text min-h-screen flex flex-col font-body-md antialiased select-none selection:bg-cv-primary-subtle selection:text-cv-primary">
+<!-- Header: Brand anchor and Security Gateway Badge -->
+<header class="w-full border-b border-cv-border bg-cv-surface">
+<div class="max-w-[1440px] mx-auto h-14 px-6 flex items-center justify-between">
+<!-- Logo and Subtext -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-cv-primary text-cv-text-inverse flex items-center justify-center font-bold font-headline-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="cloud">cloud</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold text-cv-text tracking-tight leading-none">CloudVault</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted mt-0.5">Enterprise Storage</span>
+</div>
+</div>
+<!-- Trust & Protocol Indicator -->
+<div class="flex items-center gap-2 px-2.5 py-1 rounded bg-cv-surface-muted border border-cv-border text-cv-text-muted">
+<span class="material-symbols-outlined text-[15px] text-cv-primary" data-icon="verified_user">verified_user</span>
+<span class="font-label-xs text-label-xs tracking-wider uppercase text-cv-text">Identity Verification Gateway</span>
+</div>
+</div>
+</header>
+<!-- Central Canvas -->
+<main class="flex-1 flex items-center justify-center p-6">
+<div class="w-full max-w-[440px]">
+<!-- Minimalist Card Container -->
+<div class="bg-cv-surface border border-cv-border rounded-lg shadow-sm p-8">
+<!-- Icon: Refined mail verification icon in subtle emerald container -->
+<div class="mb-6 flex justify-start">
+<div class="w-12 h-12 rounded-lg bg-cv-primary-subtle text-cv-primary flex items-center justify-center border border-cv-primary-subtle-hover">
+<span class="material-symbols-outlined text-[24px]" data-icon="mark_email_read">mark_email_read</span>
+</div>
+</div>
+<!-- Typography: Headline & Subtext -->
+<h1 class="font-headline-sm text-headline-sm text-cv-text mb-2 tracking-tight">
+          Verify your corporate email address
+        </h1>
+<p class="font-body-sm text-body-sm text-cv-text-muted mb-6 leading-relaxed">
+          We sent a 6-digit cryptographic verification code to <span class="font-medium text-cv-text">elena.rostova@partner-org.com</span>. Enter the code below to activate your workspace node.
+        </p>
+<!-- Form: Verification Interface -->
+<form class="space-y-6" id="verification-form" onsubmit="event.preventDefault();">
+<!-- Monospace Code Input Grid -->
+<div>
+<div class="flex items-center justify-between mb-2">
+<label class="font-label-sm text-label-sm text-cv-text font-medium" for="otp-0">
+                Authentication Code
+              </label>
+<!-- Timer / Monospace Readout -->
+<div class="flex items-center gap-1.5 text-cv-text-muted">
+<span class="material-symbols-outlined text-[14px]" data-icon="timer">timer</span>
+<span class="font-code-md text-code-md text-cv-text-muted tracking-tight" id="timer-display">Code expires in 09:42</span>
+</div>
+</div>
+<!-- Tabular Inputs -->
+<div class="grid grid-cols-6 gap-2" id="otp-container">
+<input class="w-full h-12 text-center font-code-md text-lg bg-cv-surface border border-cv-border-strong rounded text-cv-text focus:outline-none focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-colors" id="otp-0" inputmode="numeric" maxlength="1" type="text" value="8"/>
+<input class="w-full h-12 text-center font-code-md text-lg bg-cv-surface border border-cv-border-strong rounded text-cv-text focus:outline-none focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-colors" id="otp-1" inputmode="numeric" maxlength="1" type="text" value="4"/>
+<input class="w-full h-12 text-center font-code-md text-lg bg-cv-surface border border-cv-border-strong rounded text-cv-text focus:outline-none focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-colors" id="otp-2" inputmode="numeric" maxlength="1" type="text" value="2"/>
+<input class="w-full h-12 text-center font-code-md text-lg bg-cv-surface border border-cv-border rounded text-cv-text placeholder:text-cv-text-subtle focus:outline-none focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-colors" id="otp-3" inputmode="numeric" maxlength="1" placeholder="•" type="text"/>
+<input class="w-full h-12 text-center font-code-md text-lg bg-cv-surface border border-cv-border rounded text-cv-text placeholder:text-cv-text-subtle focus:outline-none focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-colors" id="otp-4" inputmode="numeric" maxlength="1" placeholder="•" type="text"/>
+<input class="w-full h-12 text-center font-code-md text-lg bg-cv-surface border border-cv-border rounded text-cv-text placeholder:text-cv-text-subtle focus:outline-none focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-colors" id="otp-5" inputmode="numeric" maxlength="1" placeholder="•" type="text"/>
+</div>
+</div>
+<!-- Primary CTA Button -->
+<button class="w-full h-10 px-4 rounded bg-cv-primary text-cv-text-inverse font-label-md text-label-md font-medium border border-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active transition-colors duration-150 flex items-center justify-center gap-2" type="submit">
+<span>Verify &amp; Initialize Vault</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+<!-- Secondary Options -->
+<div class="mt-6 pt-6 border-t border-cv-border flex flex-col gap-2.5">
+<div class="flex items-center justify-between text-cv-text-muted">
+<span class="font-body-sm text-body-sm">Didn't receive code?</span>
+<button class="font-label-sm text-label-sm text-cv-text-subtle cursor-not-allowed" disabled="" type="button">
+              Resend Code <span class="font-code-md text-label-xs">(available in 28s)</span>
+</button>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-cv-text-muted">Wrong recipient?</span>
+<a class="font-label-sm text-label-sm text-cv-primary hover:text-cv-primary-hover underline underline-offset-4 decoration-cv-border-strong hover:decoration-cv-primary transition-colors" href="#">
+              Change email address
+            </a>
+</div>
+</div>
+<!-- Callout Notice for SCIM / SAML Provisioning -->
+<div class="mt-6 p-3 rounded bg-cv-surface-muted border border-cv-border flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-cv-text-muted mt-0.5 shrink-0" data-icon="info">info</span>
+<p class="font-label-xs text-label-xs text-cv-text-muted leading-relaxed">
+            For automated SAML/SCIM domain provisioning, contact your workspace administrator.
+          </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Editorial Utility Footer: Compliance & Security Specifications -->
+<footer class="w-full border-t border-cv-border bg-cv-surface py-3 px-6">
+<div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-cv-text-muted font-label-xs text-label-xs">
+<!-- Security Protocol Certifications -->
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-cv-success" data-icon="check_circle">check_circle</span>
+<span class="tracking-wide">SOC 2 Type II Certified</span>
+</div>
+<div class="w-1 h-1 rounded-full bg-cv-border-strong"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-cv-success" data-icon="check_circle">check_circle</span>
+<span class="tracking-wide">ISO/IEC 27001 Access Control</span>
+</div>
+<div class="w-1 h-1 rounded-full bg-cv-border-strong"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-cv-primary" data-icon="lock">lock</span>
+<span class="tracking-wide">256-Bit Hardware Keystore</span>
+</div>
+</div>
+<!-- Protocol Metadata -->
+<div class="flex items-center gap-4 text-cv-text-subtle font-code-md text-[11px]">
+<span>NODE: US-EAST-SEC-04</span>
+<span>SESSION: #a4f9-291d-cc81</span>
+</div>
+</div>
+</footer>
+<!-- Micro-Interactions: OTP Input Navigation & Countdown Timer -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const inputs = Array.from(document.querySelectorAll('#otp-container input'));
+      
+      inputs.forEach((input, index) => {
+        // Handle auto-tab on numeric keystrokes
+        input.addEventListener('input', (e) => {
+          const val = e.target.value.replace(/[^0-9]/g, '');
+          e.target.value = val;
+          if (val && index < inputs.length - 1) {
+            inputs[index + 1].focus();
+            inputs[index + 1].select();
+          }
+        });
+
+        // Handle backspace navigation
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !input.value && index > 0) {
+            inputs[index - 1].focus();
+            inputs[index - 1].select();
+          }
+        });
+
+        // Paste support
+        input.addEventListener('paste', (e) => {
+          e.preventDefault();
+          const pasteData = (e.clipboardData || window.clipboardData).getData('text').trim().replace(/[^0-9]/g, '');
+          if (pasteData) {
+            for (let i = 0; i < inputs.length; i++) {
+              if (pasteData[i]) {
+                inputs[i].value = pasteData[i];
+              }
+            }
+            const targetFocus = Math.min(pasteData.length, inputs.length - 1);
+            inputs[targetFocus].focus();
+          }
+        });
+      });
+
+      // Countdown timer simulation for verification code validity
+      let totalSeconds = 9 * 60 + 42;
+      const timerElement = document.getElementById('timer-display');
+
+      setInterval(() => {
+        if (totalSeconds > 0) {
+          totalSeconds--;
+          const minutes = Math.floor(totalSeconds / 60);
+          const seconds = totalSeconds % 60;
+          const formattedMinutes = String(minutes).padStart(2, '0');
+          const formattedSeconds = String(seconds).padStart(2, '0');
+          if (timerElement) {
+            timerElement.textContent = `Code expires in ${formattedMinutes}:${formattedSeconds}`;
+          }
+        }
+      }, 1000);
+    });
+  </script>
+</body></html>

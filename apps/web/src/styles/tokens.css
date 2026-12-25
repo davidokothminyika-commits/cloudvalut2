@@ -1,0 +1,32 @@
+/*
+ * CloudVault design tokens (PRD §16.6, §16.4, §16.5).
+ * Base palette is fixed by the PRD. Semantic and surface tokens extend it
+ * without introducing new accent colors (see docs/design-system.md).
+ */
+:root {
+  color-scheme: light;
+
+  /* Foundational palette */
+  --cv-background: #f8f9fa;
+  --cv-surface: #ffffff;
+  --cv-primary: #245c4f;
+  --cv-primary-hover: #19483d;
+  --cv-text: #202522;
+  --cv-muted: #737b76;
+  --cv-border: #e6e9e7;
+  --cv-danger: #c43d3d;
+  --cv-success: #247a50;
+
+  /* Status messaging only (never used for file-type meaning) */
+  --cv-info: #2d6a7e;
+  --cv-warning: #8a5a00;
+
+  /* Surfaces and borders */
+  --cv-surface-muted: #f1f3f2;
+  --cv-surface-hover: #f4f6f5;
+  --cv-border-strong: #ccd2ce;
+  --cv-border-focus: #245c4f;
+  --cv-primary-subtle: #e9f1ee;
+  --cv-primary-subtle-hover: #ddeae5;
+  --cv-danger-subtle: #fceeee;
+}

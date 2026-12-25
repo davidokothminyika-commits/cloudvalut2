@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudVault - Reset Account Password &amp; Master Passphrase Recovery</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#e5e9e4",
+            "tertiary-fixed": "#d2e4ff",
+            "primary-fixed-dim": "#99d2c1",
+            "outline": "#707975",
+            "secondary-fixed-dim": "#85d8a6",
+            "tertiary": "#003e6d",
+            "surface": "#f6fbf5",
+            "secondary": "#0f6c43",
+            "on-secondary-container": "#177047",
+            "cv-primary-active": "#123630",
+            "on-background": "#181d1a",
+            "tertiary-container": "#245587",
+            "cv-border": "#E6E9E7",
+            "background": "#f6fbf5",
+            "cv-danger": "#C43D3D",
+            "cv-primary-hover": "#19483D",
+            "surface-tint": "#31685a",
+            "on-secondary-fixed": "#002111",
+            "inverse-surface": "#2c322e",
+            "cv-text": "#202522",
+            "cv-primary-subtle-hover": "#D6E5E0",
+            "inverse-primary": "#99d2c1",
+            "outline-variant": "#bfc9c4",
+            "cv-danger-subtle": "#F8E7E7",
+            "cv-background": "#F8F9FA",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed-variant": "#005231",
+            "on-surface-variant": "#404945",
+            "on-surface": "#181d1a",
+            "cv-primary-subtle": "#E6EFEC",
+            "cv-text-muted": "#737B76",
+            "primary-fixed": "#b5eedd",
+            "on-primary-fixed-variant": "#155043",
+            "secondary-container": "#9df2be",
+            "cv-text-inverse": "#FFFFFF",
+            "cv-surface": "#FFFFFF",
+            "cv-info": "#2A5A8C",
+            "on-tertiary": "#ffffff",
+            "cv-surface-hover": "#F0F2F1",
+            "cv-text-subtle": "#9AA29D",
+            "primary": "#034438",
+            "cv-border-strong": "#D2D7D4",
+            "on-tertiary-fixed": "#001c37",
+            "primary-container": "#245c4f",
+            "surface-container-highest": "#dfe4df",
+            "inverse-on-surface": "#edf2ed",
+            "cv-surface-muted": "#F3F5F4",
+            "cv-border-focus": "#245C4F",
+            "on-primary-fixed": "#00201a",
+            "cv-success": "#247A50",
+            "tertiary-fixed-dim": "#a0c9ff",
+            "surface-dim": "#d7dbd6",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f0f5f0",
+            "surface-bright": "#f6fbf5",
+            "surface-container-lowest": "#ffffff",
+            "on-error": "#ffffff",
+            "surface-variant": "#dfe4df",
+            "cv-danger-hover": "#A83030",
+            "cv-file-audio": "#7A4BA8",
+            "on-primary-container": "#9ad2c2",
+            "on-error-container": "#93000a",
+            "cv-success-subtle": "#E5F2EB",
+            "on-tertiary-fixed-variant": "#12497a",
+            "secondary-fixed": "#a0f4c1",
+            "error": "#ba1a1a",
+            "cv-warning-subtle": "#FBF0DC",
+            "cv-primary": "#245C4F",
+            "cv-warning": "#A86A00",
+            "cv-info-subtle": "#E6EEF7",
+            "surface-container": "#ebefea",
+            "on-tertiary-container": "#a1caff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline-md": ["Manrope", "sans-serif"],
+            "headline-lg": ["Manrope", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "headline-sm": ["Manrope", "sans-serif"],
+            "headline-xl": ["Manrope", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "code-md": ["JetBrains Mono", "monospace"],
+            "label-sm": ["Inter", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "label-xs": ["Inter", "sans-serif"],
+            "title-md": ["Manrope", "sans-serif"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "headline-lg": ["30px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-xs": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cv-background text-cv-text min-h-screen flex flex-col justify-between antialiased selection:bg-cv-primary-subtle selection:text-cv-primary">
+<!-- Header Navigation: Semantic task-focused top shell (no borders, tonal separation) -->
+<header class="w-full bg-cv-surface sticky top-0 z-20">
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<!-- Brand Wordmark & Icon -->
+<a class="flex items-center gap-2 group" href="#">
+<div class="w-7 h-7 rounded bg-cv-primary text-white flex items-center justify-center font-bold text-xs tracking-tight">
+            CV
+          </div>
+<span class="font-headline-sm text-headline-sm font-bold text-cv-text tracking-tight">CloudVault</span>
+</a>
+<div class="h-4 w-[1px] bg-cv-border-strong hidden sm:block"></div>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-cv-text-muted bg-cv-surface-muted font-label-xs text-label-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-primary"></span>
+          Account Recovery Gateway
+        </span>
+</div>
+<!-- Linear Back Navigation -->
+<div>
+<a class="inline-flex items-center gap-1.5 text-cv-text-muted hover:text-cv-text font-label-md text-label-md transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back to Sign In</span>
+</a>
+</div>
+</div>
+</header>
+<!-- Main Recovery Canvas -->
+<main class="flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
+<div class="w-full max-w-[440px]">
+<!-- Authentication Container Card -->
+<div class="bg-cv-surface border border-cv-border rounded-lg shadow-sm p-6 sm:p-8">
+<!-- Card Header Icon & Headings -->
+<div class="text-left mb-6">
+<div class="w-10 h-10 rounded-full bg-cv-primary-subtle text-cv-primary flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-[20px]" data-icon="lock_reset">lock_reset</span>
+</div>
+<h1 class="font-headline-sm text-headline-sm font-semibold text-cv-text mb-2">
+            Reset Account Password
+          </h1>
+<p class="font-body-sm text-body-sm text-cv-text-muted">
+            Enter your registered corporate email and workspace realm to receive an authenticated password reset link.
+          </p>
+</div>
+<!-- Recovery Form -->
+<form class="space-y-4" onsubmit="event.preventDefault(); document.getElementById('success-banner').classList.remove('hidden');">
+<!-- Field 1: Workspace Realm -->
+<div>
+<label class="block font-label-md text-label-md font-medium text-cv-text mb-2" for="realm">
+              Workspace Realm / Organization Slug
+            </label>
+<div class="relative">
+<input autocomplete="organization" class="w-full h-10 bg-cv-surface border border-cv-border rounded-[6px] px-3 font-code-md text-code-md text-cv-text placeholder:text-cv-text-subtle focus:border-cv-primary focus:ring-2 focus:ring-cv-primary focus:ring-opacity-25 focus:outline-none transition-colors duration-150" id="realm" name="realm" placeholder="acme-corp.cloudvault.internal" required="" type="text"/>
+<span class="absolute right-3 top-2.5 text-cv-text-subtle material-symbols-outlined text-[18px]">
+                domain
+              </span>
+</div>
+<p class="mt-1 font-label-xs text-label-xs text-cv-text-muted">Domain partition identifier assigned to your corporate tenant</p>
+</div>
+<!-- Field 2: Corporate Email -->
+<div>
+<label class="block font-label-md text-label-md font-medium text-cv-text mb-2" for="email">
+              Corporate Work Email
+            </label>
+<div class="relative">
+<input autocomplete="email" class="w-full h-10 bg-cv-surface border border-cv-border rounded-[6px] px-3 font-body-sm text-body-sm text-cv-text placeholder:text-cv-text-subtle focus:border-cv-primary focus:ring-2 focus:ring-cv-primary focus:ring-opacity-25 focus:outline-none transition-colors duration-150" id="email" name="email" placeholder="developer@partner-org.com" required="" type="email"/>
+<span class="absolute right-3 top-2.5 text-cv-text-subtle material-symbols-outlined text-[18px]">
+                mail
+              </span>
+</div>
+</div>
+<!-- Informational Notice (Zero-Knowledge Architecture) -->
+<div class="p-3 bg-cv-surface-muted border-l-2 border-cv-primary rounded-r-[6px] my-4">
+<div class="flex gap-2.5 items-start">
+<span class="material-symbols-outlined text-cv-primary text-[18px] shrink-0 mt-0.5">
+                encrypted
+              </span>
+<p class="font-label-xs text-label-xs text-cv-text-muted leading-relaxed">
+<strong class="font-medium text-cv-text">Zero-Knowledge Notice:</strong> CloudVault utilizes zero-knowledge client encryption. Resetting your master password requires your 24-word Master Recovery Key or approval from your organization's Key Administrator to re-encrypt existing storage volumes.
+              </p>
+</div>
+</div>
+<!-- Success Alert Placeholder (Dynamic via JS) -->
+<div class="hidden p-3 bg-cv-success-subtle border border-cv-success text-cv-success rounded-[6px] flex items-start gap-2" id="success-banner">
+<span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5">check_circle</span>
+<div class="font-label-xs text-label-xs leading-normal">
+              An authenticated dispatch ticket has been routed to your organization's authorization broker. Please inspect your verified corporate inbox.
+            </div>
+</div>
+<!-- Primary Submit Action -->
+<button class="w-full h-10 bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-white font-label-md text-label-md rounded-[6px] transition-colors duration-150 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-cv-primary focus:ring-offset-2" type="submit">
+<span>Send Authenticated Reset Link</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</form>
+<!-- Secondary Actions & Alternative Identity Pathways -->
+<div class="mt-6 pt-5 border-t border-cv-border space-y-3 text-center">
+<div>
+<a class="inline-flex items-center gap-1.5 font-label-xs text-label-xs font-medium text-cv-primary hover:text-cv-primary-hover transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[15px]">vpn_key</span>
+<span>Have an emergency Master Recovery Key? Restore Vault via Keypair</span>
+</a>
+</div>
+<div>
+<a class="font-label-xs text-label-xs text-cv-text-muted hover:text-cv-text transition-colors duration-150" href="#">
+              Return to Sign In
+            </a>
+</div>
+</div>
+</div>
+<!-- Additional Administrative Self-Help Badge Card -->
+<div class="mt-4 px-4 py-3 bg-cv-surface border border-cv-border rounded-lg flex items-center justify-between text-cv-text-muted">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+<span class="font-label-xs text-label-xs">Need Realm Provisioning Help?</span>
+</div>
+<a class="font-label-xs text-label-xs text-cv-primary hover:text-cv-primary-hover font-medium" href="#">Contact SysAdmin</a>
+</div>
+</div>
+</main>
+<!-- Security Compliance & Standard Verification Footer -->
+<footer class="w-full py-4 px-6 text-center">
+<div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-cv-text-muted font-label-xs text-label-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-cv-success text-[14px]">verified_user</span>
+<span>TLS 1.3 Hardware Encrypted Session Gate</span>
+</div>
+<div class="flex items-center gap-4">
+<span>ISO 27001 §9.4 Compliant</span>
+<span class="w-1 h-1 rounded-full bg-cv-border-strong"></span>
+<span>SOC 2 Type II Certified</span>
+<span class="w-1 h-1 rounded-full bg-cv-border-strong"></span>
+<span>Zero-Knowledge Identity Vault</span>
+</div>
+</div>
+</footer>
+</body></html>

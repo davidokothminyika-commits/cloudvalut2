@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudVault — Lightbox &amp; Media Preview Modal</title>
+<!-- Typography: Manrope, Inter, JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration verbatim as specified -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#a0f4c1",
+            "secondary-fixed-dim": "#85d8a6",
+            "on-secondary-container": "#177047",
+            "on-background": "#181d1a",
+            "cv-surface-hover": "#F0F2F1",
+            "cv-surface-muted": "#F3F5F4",
+            "inverse-primary": "#99d2c1",
+            "inverse-surface": "#2c322e",
+            "cv-border-strong": "#D2D7D4",
+            "cv-success-subtle": "#E5F2EB",
+            "cv-text": "#202522",
+            "surface-container-lowest": "#ffffff",
+            "cv-primary-active": "#123630",
+            "primary-fixed-dim": "#99d2c1",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#155043",
+            "on-error-container": "#93000a",
+            "on-secondary": "#ffffff",
+            "cv-primary-hover": "#19483D",
+            "cv-info": "#2A5A8C",
+            "on-tertiary": "#ffffff",
+            "cv-primary": "#245C4F",
+            "cv-border-focus": "#245C4F",
+            "cv-file-audio": "#7A4BA8",
+            "tertiary-container": "#245587",
+            "surface-variant": "#dfe4df",
+            "cv-primary-subtle-hover": "#D6E5E0",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#12497a",
+            "outline-variant": "#bfc9c4",
+            "cv-danger-hover": "#A83030",
+            "cv-primary-subtle": "#E6EFEC",
+            "tertiary": "#003e6d",
+            "surface-container-high": "#e5e9e4",
+            "cv-text-inverse": "#FFFFFF",
+            "tertiary-fixed-dim": "#a0c9ff",
+            "on-surface": "#181d1a",
+            "on-tertiary-fixed": "#001c37",
+            "error": "#ba1a1a",
+            "primary-container": "#245c4f",
+            "cv-background": "#F8F9FA",
+            "cv-info-subtle": "#E6EEF7",
+            "outline": "#707975",
+            "surface-bright": "#f6fbf5",
+            "cv-border": "#E6E9E7",
+            "cv-warning": "#A86A00",
+            "secondary": "#0f6c43",
+            "background": "#f6fbf5",
+            "primary-fixed": "#b5eedd",
+            "on-secondary-fixed-variant": "#005231",
+            "surface-container": "#ebefea",
+            "secondary-container": "#9df2be",
+            "surface-container-highest": "#dfe4df",
+            "on-primary-container": "#9ad2c2",
+            "on-surface-variant": "#404945",
+            "surface-tint": "#31685a",
+            "primary": "#034438",
+            "surface-dim": "#d7dbd6",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#002111",
+            "cv-text-subtle": "#9AA29D",
+            "cv-danger-subtle": "#F8E7E7",
+            "cv-success": "#247A50",
+            "surface-container-low": "#f0f5f0",
+            "cv-surface": "#FFFFFF",
+            "on-tertiary-container": "#a1caff",
+            "cv-warning-subtle": "#FBF0DC",
+            "inverse-on-surface": "#edf2ed",
+            "cv-danger": "#C43D3D",
+            "surface": "#f6fbf5",
+            "cv-text-muted": "#737B76",
+            "tertiary-fixed": "#d2e4ff",
+            "on-primary-fixed": "#00201a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-xl": ["Manrope"],
+            "body-lg": ["Inter"],
+            "label-xs": ["Inter"],
+            "code-md": ["JetBrains Mono"],
+            "body-md": ["Inter"],
+            "title-md": ["Manrope"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Manrope"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Manrope"],
+            "label-md": ["Inter"],
+            "headline-md": ["Manrope"]
+          },
+          "fontSize": {
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-xs": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["30px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+    }
+    .checkerboard-dark {
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+      background-image: 
+        linear-gradient(45deg, rgba(255, 255, 255, 0.02) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.02) 75%),
+        linear-gradient(45deg, rgba(255, 255, 255, 0.02) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.02) 75%);
+    }
+  </style>
+</head>
+<body class="bg-cv-background text-cv-text font-body-md text-body-md antialiased h-full overflow-hidden select-none">
+<!-- BACKGROUND: The Dimmed CloudVault Media Workspace Layer (Visible beneath backdrop) -->
+<div aria-hidden="true" class="fixed inset-0 pointer-events-none flex opacity-20 filter blur-[1px] select-none">
+<!-- Mock Workspace Sidebar -->
+<aside class="w-60 h-full border-r border-cv-border bg-cv-surface p-4 flex flex-col justify-between">
+<div class="space-y-4">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 bg-cv-primary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[18px]">cloud</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold text-cv-text">CloudVault</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-cv-primary-subtle text-cv-primary font-medium text-label-md font-label-md">
+<span class="material-symbols-outlined text-[18px]">folder</span>
+<span>All Files</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-cv-text-muted font-normal text-label-md font-label-md">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>Recent</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-cv-text-muted font-normal text-label-md font-label-md">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span>Shared</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Mock Gallery Canvas Grid -->
+<main class="flex-1 bg-cv-background flex flex-col">
+<div class="h-14 border-b border-cv-border bg-cv-surface px-6 flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm font-bold text-cv-text">Media &amp; Visual Artifacts</span>
+<div class="w-48 h-8 rounded bg-cv-surface-muted border border-cv-border"></div>
+</div>
+<div class="p-6 grid grid-cols-4 gap-6">
+<div class="h-44 rounded-lg border border-cv-border bg-cv-surface shadow-sm"></div>
+<div class="h-44 rounded-lg border border-cv-border bg-cv-surface shadow-sm"></div>
+<div class="h-44 rounded-lg border border-cv-border bg-cv-surface shadow-sm"></div>
+<div class="h-44 rounded-lg border border-cv-border bg-cv-surface shadow-sm"></div>
+</div>
+</main>
+</div>
+<!-- FULL-SCREEN LIGHTBOX OVERLAY SHELL -->
+<!-- Strict semantic overlay: translucent ambient backdrop focusing solely on the high-fidelity inspection dialog -->
+<div class="fixed inset-0 z-50 flex flex-col bg-[#0d1614]/90 backdrop-blur-md transition-all duration-200">
+<!-- 1. LIGHTBOX HEADER BAR (Fixed Top Navigation & Telemetry Control) -->
+<header class="h-14 w-full bg-[#121c19]/95 border-b border-white/10 px-4 md:px-6 flex items-center justify-between z-30 shrink-0">
+<!-- Left: Breadcrumb hierarchy, format badge, and cryptographic trust status -->
+<div class="flex items-center gap-3 min-w-0">
+<!-- Close trigger (quick escape) -->
+<button aria-label="Close Preview" class="p-1.5 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors duration-150" id="close-modal-btn" title="Close (ESC)">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<div class="flex items-center gap-2 overflow-hidden text-label-sm font-label-sm">
+<span class="text-white/40 hidden lg:inline">Workspace</span>
+<span class="text-white/30 hidden lg:inline">/</span>
+<span class="text-white/40 hidden sm:inline">Media</span>
+<span class="text-white/30 hidden sm:inline">/</span>
+<span class="text-white/40 hidden md:inline">Images</span>
+<span class="text-white/30 hidden md:inline">/</span>
+<span class="font-code-md text-code-md font-medium text-white truncate max-w-[200px] sm:max-w-xs md:max-w-md">cloudvault_architecture_diagram_v4.png</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-white/10 text-white/80 font-code-md text-[10px] uppercase font-medium">PNG</span>
+<span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cv-success/20 border border-cv-success/30 text-cv-success-subtle font-label-xs text-label-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+<span>Verified SHA-256</span>
+</span>
+</div>
+<!-- Center: Image Manipulation & Zoom Controls -->
+<div class="hidden xl:flex items-center gap-1 bg-black/40 border border-white/10 rounded-lg px-2 py-1 text-white/80 shadow-sm">
+<button class="p-1 rounded hover:bg-white/10 hover:text-white transition-colors duration-150" id="zoom-out" title="Zoom Out (-)">
+<span class="material-symbols-outlined text-[18px]">zoom_out</span>
+</button>
+<span class="px-2 font-code-md text-code-md text-white text-xs w-28 text-center select-none font-medium" id="zoom-value">100% (1:1)</span>
+<button class="p-1 rounded hover:bg-white/10 hover:text-white transition-colors duration-150" id="zoom-in" title="Zoom In (+)">
+<span class="material-symbols-outlined text-[18px]">zoom_in</span>
+</button>
+<div class="h-4 w-px bg-white/15 mx-1"></div>
+<button class="p-1 rounded hover:bg-white/10 hover:text-white transition-colors duration-150" id="zoom-fit" title="Fit to Screen">
+<span class="material-symbols-outlined text-[18px]">fit_screen</span>
+</button>
+<button class="p-1 rounded hover:bg-white/10 hover:text-white transition-colors duration-150" id="zoom-reset" title="1:1 Actual Size">
+<span class="material-symbols-outlined text-[18px]">density_medium</span>
+</button>
+<button class="p-1 rounded hover:bg-white/10 hover:text-white transition-colors duration-150" id="rotate-asset" title="Rotate 90°">
+<span class="material-symbols-outlined text-[18px]">rotate_right</span>
+</button>
+<div class="h-4 w-px bg-white/15 mx-1"></div>
+<button class="p-1 rounded hover:bg-white/10 hover:text-white transition-colors duration-150" id="contrast-toggle" title="Invert Colors / High-Contrast Inspection">
+<span class="material-symbols-outlined text-[18px]">contrast</span>
+</button>
+</div>
+<!-- Right: Action Bar (Export, Attestation, Inspector Toggle, Close) -->
+<div class="flex items-center gap-2">
+<button class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white font-label-sm text-label-sm border border-white/15 transition-colors duration-150 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">fingerprint</span>
+<span>Inspect Merkle Proof</span>
+</button>
+<button class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white font-label-sm text-label-sm border border-white/15 transition-colors duration-150 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span>Share Link</span>
+</button>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-white font-label-sm text-label-sm border border-cv-primary transition-colors duration-150 shadow-sm font-medium" href="#download">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>Download (6.4 MB)</span>
+</a>
+<!-- Toggle Metadata Inspector Drawer -->
+<button class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors duration-150 ml-1" id="toggle-drawer" title="Toggle Metadata Drawer">
+<span class="material-symbols-outlined text-[20px]">info</span>
+</button>
+<!-- ESC Button with keyboard indicator -->
+<button class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white/80 hover:text-white border border-white/10 transition-colors duration-150 font-label-xs text-label-xs" id="esc-button">
+<span>ESC</span>
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</header>
+<!-- 2. MAIN BODY: VIEWPORT + COLLAPSIBLE INSPECTOR DRAWER -->
+<div class="relative flex-1 flex overflow-hidden checkerboard-dark">
+<!-- PREVIOUS ASSET BUTTON -->
+<button aria-label="Previous Asset" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 group flex items-center justify-center w-11 h-11 rounded-full bg-black/60 hover:bg-black/85 border border-white/15 text-white/80 hover:text-white transition-all duration-150 shadow-md">
+<span class="material-symbols-outlined text-[24px]">chevron_left</span>
+<span class="absolute -bottom-6 opacity-0 group-hover:opacity-100 transition-opacity font-code-md text-[10px] text-white/60 bg-black/80 px-1 rounded border border-white/10">[←]</span>
+</button>
+<!-- NEXT ASSET BUTTON -->
+<button aria-label="Next Asset" class="absolute right-4 md:right-[390px] top-1/2 -translate-y-1/2 z-20 group flex items-center justify-center w-11 h-11 rounded-full bg-black/60 hover:bg-black/85 border border-white/15 text-white/80 hover:text-white transition-all duration-150 shadow-md">
+<span class="material-symbols-outlined text-[24px]">chevron_right</span>
+<span class="absolute -bottom-6 opacity-0 group-hover:opacity-100 transition-opacity font-code-md text-[10px] text-white/60 bg-black/80 px-1 rounded border border-white/10">[→]</span>
+</button>
+<!-- CENTER: Interactive Preview Canvas Area -->
+<div class="flex-1 relative flex items-center justify-center p-6 md:p-12 overflow-auto select-none" id="canvas-container">
+<!-- Target High-Res Diagram Rendering -->
+<div class="relative max-w-full max-h-full flex items-center justify-center transition-transform duration-200" id="image-wrapper">
+<div class="relative rounded-lg border border-white/20 bg-cv-surface/5 p-2 shadow-2xl backdrop-blur-xs ring-1 ring-black/40">
+<img alt="CloudVault Architecture Diagram v4 Technical Schematic" class="max-h-[calc(100vh-230px)] max-w-full w-auto object-contain rounded border border-white/10 shadow-inner block" data-alt="A clean, highly technical architectural diagram representing the CloudVault enterprise cryptographic storage engine. The visual features crisp schematic nodes, microservice topologies, cryptographic hash pipelines, and hardware security module cluster maps. The aesthetic is strictly editorial and corporate, utilizing deep slate backgrounds with mint and emerald connection vectors, razor-sharp borders, and high-legibility enterprise typography." id="preview-target" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyM4P0mhyJ19Wlwx2R9gcRjLw7cYgW6uHQ_K56oI57QH6WQXt6B6PUe5RiMY3_kJCbsX2uStHPKMz1oD_JuriLwyvhVRrgcpcR96ZJfsy57lzduXuMWn_Uu01C5tdEjJLGTmLO-qVk5gUkArXhGtZ4bx__goujs44X7Gk7gGCHkn61w82a7uvbNYoCQw93OspkqY_DhFsigULTjVME1SZYqYTDvEHJDaOb4_5JIHkw"/>
+</div>
+</div>
+<!-- Floating Image Telemetry Pill (Bottom Left of Canvas) -->
+<div class="absolute bottom-6 left-6 z-20 flex items-center gap-3 bg-black/75 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-full text-white/90 text-label-xs font-label-xs shadow-lg">
+<span class="flex items-center gap-1.5 text-cv-success-subtle font-code-md font-medium">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+<span>3840 × 2160 px</span>
+</span>
+<span class="text-white/20">•</span>
+<span class="text-white/70">24-bit sRGB IEC61966-2.1</span>
+<span class="text-white/20">•</span>
+<span class="text-white/70 font-code-md">6.4 MB (6,418,290 bytes)</span>
+<span class="text-white/20">•</span>
+<span class="text-emerald-300 font-code-md font-medium">Lossless Compression</span>
+</div>
+</div>
+<!-- 3. RIGHT: COLLAPSIBLE TELEMETRY & METADATA INSPECTOR DRAWER -->
+<aside class="w-full sm:w-[375px] h-full bg-[#121c19] border-l border-white/10 flex flex-col shrink-0 z-20 shadow-2xl transition-all duration-300 overflow-hidden" id="inspector-drawer">
+<!-- Drawer Header with Integrated Tab Switching -->
+<div class="p-4 border-b border-white/10 bg-black/20">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-cv-primary text-[20px]">shield</span>
+<h2 class="font-headline-sm text-headline-sm text-white font-semibold">Security &amp; Metadata</h2>
+</div>
+<button class="p-1 rounded hover:bg-white/10 text-white/60 hover:text-white" id="close-drawer-btn" title="Collapse Inspector">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<!-- Drawer Navigation Tabs -->
+<nav class="flex border-b border-white/10 gap-1 text-label-xs font-label-xs">
+<button class="pb-2 px-2.5 font-medium text-emerald-400 border-b-2 border-emerald-400 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span>Metadata &amp; EXIF</span>
+</button>
+<button class="pb-2 px-2.5 font-normal text-white/50 hover:text-white transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">lock_reset</span>
+<span>Cryptographic Proof</span>
+</button>
+<button class="pb-2 px-2.5 font-normal text-white/50 hover:text-white transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">history</span>
+<span>Access &amp; Audit</span>
+</button>
+</nav>
+</div>
+<!-- Drawer Scrollable Content -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-6 text-white/90">
+<!-- Section 1: File Identity & Dimensional Attributes -->
+<div>
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-label-xs text-label-xs uppercase tracking-wider text-white/40 font-semibold">File Specifications</h3>
+<span class="font-code-md text-[11px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">WORM Locked</span>
+</div>
+<div class="bg-black/30 rounded-lg border border-white/10 divide-y divide-white/5 font-code-md text-xs">
+<div class="p-2.5 flex justify-between items-center">
+<span class="text-white/50 font-body-sm text-[13px]">Filename</span>
+<span class="text-white font-medium truncate max-w-[210px]" title="cloudvault_architecture_diagram_v4.png">cloudvault_architecture_diagram_v4.png</span>
+</div>
+<div class="p-2.5 flex justify-between items-center">
+<span class="text-white/50 font-body-sm text-[13px]">MIME Type</span>
+<span class="text-white">image/png</span>
+</div>
+<div class="p-2.5 flex justify-between items-center">
+<span class="text-white/50 font-body-sm text-[13px]">Native Dimensions</span>
+<span class="text-white">3840 × 2160 (Retina 4K UHD)</span>
+</div>
+<div class="p-2.5 flex justify-between items-center">
+<span class="text-white/50 font-body-sm text-[13px]">Color Profile</span>
+<span class="text-white">sRGB IEC61966-2.1</span>
+</div>
+<div class="p-2.5 flex justify-between items-center">
+<span class="text-white/50 font-body-sm text-[13px]">Exact File Size</span>
+<span class="text-white">6,418,290 bytes (6.4 MB)</span>
+</div>
+<div class="p-2.5 flex justify-between items-center">
+<span class="text-white/50 font-body-sm text-[13px]">Created Timestamp</span>
+<span class="text-white">Oct 24, 2024 • 14:18 UTC</span>
+</div>
+</div>
+</div>
+<!-- Section 2: Cryptographic Proof & Ledger Integrity -->
+<div>
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-label-xs text-label-xs uppercase tracking-wider text-white/40 font-semibold">Cryptographic Proof</h3>
+<span class="material-symbols-outlined text-cv-success text-[16px]">verified</span>
+</div>
+<div class="p-3 bg-black/40 rounded-lg border border-white/10 space-y-3 font-code-md text-xs">
+<div>
+<div class="flex items-center justify-between text-white/50 mb-1 text-[11px]">
+<span>SHA-256 Digest (FIPS 180-4)</span>
+<button class="text-emerald-400 hover:text-emerald-300 font-label-xs inline-flex items-center gap-0.5" onclick="navigator.clipboard.writeText('0xaa20b41c9f8721e053a479c83691de82071fe')">
+<span class="material-symbols-outlined text-[13px]">content_copy</span>
+<span>Copy</span>
+</button>
+</div>
+<div class="p-2 rounded bg-black/60 border border-white/5 text-[11px] text-emerald-300 break-all select-all">
+                  0xaa20b41c9f8721e053a479c83691de82071fe
+                </div>
+</div>
+<div class="flex justify-between items-center pt-2 border-t border-white/5">
+<span class="text-white/50 font-body-sm text-[13px]">Merkle Tree Leaf</span>
+<span class="text-white font-medium">Index #148,289</span>
+</div>
+<div class="flex justify-between items-center pt-2 border-t border-white/5">
+<span class="text-white/50 font-body-sm text-[13px]">Keystore Attestation</span>
+<span class="text-white text-[11px] text-right">HSM Enclave us-east-01<br/><span class="text-white/50">(FIPS 140-3 Level 4)</span></span>
+</div>
+<div class="flex justify-between items-center pt-2 border-t border-white/5">
+<span class="text-white/50 font-body-sm text-[13px]">Immutability Status</span>
+<span class="text-emerald-400 font-label-xs uppercase">FINRA WORM Compliant</span>
+</div>
+</div>
+</div>
+<!-- Section 3: Collaborators, Clearance, & Access Control -->
+<div>
+<h3 class="font-label-xs text-label-xs uppercase tracking-wider text-white/40 font-semibold mb-3">Clearance &amp; Provenance</h3>
+<div class="p-3 bg-black/30 rounded-lg border border-white/10 space-y-3 font-body-sm text-xs">
+<div class="flex items-center justify-between">
+<span class="text-white/50">Clearance Classification</span>
+<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-label-xs text-label-xs font-semibold">
+                  Confidential — Internal Architecture
+                </span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-white/5">
+<span class="text-white/50">Uploaded By</span>
+<div class="flex items-center gap-1.5 text-right">
+<div class="w-5 h-5 rounded-full bg-cv-primary text-[10px] text-white flex items-center justify-center font-bold">ER</div>
+<span class="text-white font-medium">Dr. Elena Rostova</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-white/5">
+<span class="text-white/50">Audited Downloads</span>
+<span class="font-code-md text-white font-medium">24 verified accesses</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Drawer Footer Action Triggers -->
+<div class="p-4 bg-black/30 border-t border-white/10 space-y-2 shrink-0">
+<div class="grid grid-cols-2 gap-2">
+<button class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white font-label-sm text-label-sm border border-white/15 transition-colors duration-150">
+<span class="material-symbols-outlined text-[16px]">vpn_key</span>
+<span>View Keystore</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white font-label-sm text-label-sm border border-white/15 transition-colors duration-150">
+<span class="material-symbols-outlined text-[16px]">data_object</span>
+<span>Audit JSON</span>
+</button>
+</div>
+<button class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-white font-label-sm text-label-sm border border-cv-primary transition-colors duration-150 font-medium">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Verify Proof via Cryptographic Oracle</span>
+</button>
+</div>
+</aside>
+</div>
+<!-- 4. LIGHTBOX FOOTER BAR: ASSET CAROUSEL FILMSTRIP -->
+<footer class="h-20 w-full bg-[#101916]/95 border-t border-white/10 px-4 md:px-6 flex items-center justify-between z-30 shrink-0">
+<!-- Counter & Gallery Label -->
+<div class="flex items-center gap-3 min-w-[150px]">
+<div class="flex flex-col">
+<span class="text-white font-label-sm text-label-sm font-semibold">Media Filmstrip</span>
+<span class="font-code-md text-xs text-white/50">Asset 1 of 89</span>
+</div>
+</div>
+<!-- Adjacent Visual Media Assets Carousel Strip -->
+<div class="flex items-center gap-3 overflow-x-auto py-1 max-w-2xl px-2 custom-scrollbar">
+<!-- Thumbnail 1 (Active Item: current diagram) -->
+<button class="group relative flex-shrink-0 h-14 w-20 rounded-md border-2 border-emerald-400 overflow-hidden bg-black/60 ring-2 ring-emerald-500/20 shadow-md">
+<div class="w-full h-full bg-[#182823] flex items-center justify-center text-emerald-400">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+</div>
+<span class="absolute inset-0 bg-emerald-500/10"></span>
+<span class="absolute bottom-0 inset-x-0 bg-black/80 font-code-md text-[8px] text-emerald-300 px-1 truncate text-center">v4_arch.png</span>
+</button>
+<!-- Thumbnail 2: enterprise_kms_enclave_topology.svg -->
+<button class="group relative flex-shrink-0 h-14 w-20 rounded-md border border-white/20 hover:border-white/50 overflow-hidden bg-black/40 transition-colors">
+<div class="w-full h-full bg-[#1c2421] flex items-center justify-center text-white/60 group-hover:text-white">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+</div>
+<span class="absolute bottom-0 inset-x-0 bg-black/80 font-code-md text-[8px] text-white/60 group-hover:text-white px-1 truncate text-center">kms_enclave.svg</span>
+</button>
+<!-- Thumbnail 3: brand_identity_guidelines_hero.webp -->
+<button class="group relative flex-shrink-0 h-14 w-20 rounded-md border border-white/20 hover:border-white/50 overflow-hidden bg-black/40 transition-colors">
+<div class="w-full h-full bg-[#202724] flex items-center justify-center text-white/60 group-hover:text-white">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+</div>
+<span class="absolute bottom-0 inset-x-0 bg-black/80 font-code-md text-[8px] text-white/60 group-hover:text-white px-1 truncate text-center">brand_hero.webp</span>
+</button>
+<!-- Thumbnail 4: admin_telemetry_dashboard.png -->
+<button class="group relative flex-shrink-0 h-14 w-20 rounded-md border border-white/20 hover:border-white/50 overflow-hidden bg-black/40 transition-colors">
+<div class="w-full h-full bg-[#1d2723] flex items-center justify-center text-white/60 group-hover:text-white">
+<span class="material-symbols-outlined text-[20px]">monitoring</span>
+</div>
+<span class="absolute bottom-0 inset-x-0 bg-black/80 font-code-md text-[8px] text-white/60 group-hover:text-white px-1 truncate text-center">telemetry.png</span>
+</button>
+<!-- Thumbnail 5: bbrv3_multipath.png -->
+<button class="group relative flex-shrink-0 h-14 w-20 rounded-md border border-white/20 hover:border-white/50 overflow-hidden bg-black/40 transition-colors">
+<div class="w-full h-full bg-[#192420] flex items-center justify-center text-white/60 group-hover:text-white">
+<span class="material-symbols-outlined text-[20px]">alt_route</span>
+</div>
+<span class="absolute bottom-0 inset-x-0 bg-black/80 font-code-md text-[8px] text-white/60 group-hover:text-white px-1 truncate text-center">bbrv3_net.png</span>
+</button>
+</div>
+<!-- Right Footer Controls: Fullscreen & Auto-Play / View Options -->
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 transition-colors duration-150" title="Slide Presentation Mode">
+<span class="material-symbols-outlined text-[18px]">slideshow</span>
+</button>
+<button class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 transition-colors duration-150" title="Toggle Fullscreen">
+<span class="material-symbols-outlined text-[18px]">fullscreen</span>
+</button>
+</div>
+</footer>
+</div>
+<!-- Micro-interactions Script for Lightbox Inspection -->
+<script>
+    (function initLightboxInteractive() {
+      let currentScale = 1.0;
+      let currentRotation = 0;
+      let isInverted = false;
+      const targetImg = document.getElementById('preview-target');
+      const zoomValue = document.getElementById('zoom-value');
+      const drawer = document.getElementById('inspector-drawer');
+      const toggleDrawerBtn = document.getElementById('toggle-drawer');
+      const closeDrawerBtn = document.getElementById('close-drawer-btn');
+
+      function updateTransform() {
+        if (!targetImg) return;
+        targetImg.style.transform = `scale(${currentScale}) rotate(${currentRotation}deg)`;
+        if (zoomValue) {
+          zoomValue.textContent = `${Math.round(currentScale * 100)}% (${currentScale === 1.0 ? '1:1' : 'Custom'})`;
+        }
+      }
+
+      document.getElementById('zoom-in')?.addEventListener('click', () => {
+        if (currentScale < 3.0) {
+          currentScale = +(currentScale + 0.25).toFixed(2);
+          updateTransform();
+        }
+      });
+
+      document.getElementById('zoom-out')?.addEventListener('click', () => {
+        if (currentScale > 0.3) {
+          currentScale = +(currentScale - 0.25).toFixed(2);
+          updateTransform();
+        }
+      });
+
+      document.getElementById('zoom-fit')?.addEventListener('click', () => {
+        currentScale = 0.85;
+        updateTransform();
+      });
+
+      document.getElementById('zoom-reset')?.addEventListener('click', () => {
+        currentScale = 1.0;
+        currentRotation = 0;
+        updateTransform();
+      });
+
+      document.getElementById('rotate-asset')?.addEventListener('click', () => {
+        currentRotation = (currentRotation + 90) % 360;
+        updateTransform();
+      });
+
+      document.getElementById('contrast-toggle')?.addEventListener('click', () => {
+        isInverted = !isInverted;
+        if (targetImg) {
+          targetImg.style.filter = isInverted ? 'invert(1) hue-rotate(180deg) contrast(1.2)' : 'none';
+        }
+      });
+
+      function toggleDrawer() {
+        if (!drawer) return;
+        drawer.classList.toggle('hidden');
+      }
+
+      toggleDrawerBtn?.addEventListener('click', toggleDrawer);
+      closeDrawerBtn?.addEventListener('click', toggleDrawer);
+
+      // Keyboard Esc Support
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          console.log('Close triggered via Escape key');
+        } else if (e.key === 'ArrowRight') {
+          console.log('Next asset keyboard shortcut');
+        } else if (e.key === 'ArrowLeft') {
+          console.log('Previous asset keyboard shortcut');
+        }
+      });
+    })();
+  </script>
+</body></html>

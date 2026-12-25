@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CloudVault Enterprise Transfer — Connection Drop Recovery</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Fonts: Manrope (Headings), Inter (Body/Labels), JetBrains Mono (Code/Telemetry) -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Container Queries and Forms -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "cv-surface-muted": "#F3F5F4",
+            "primary-fixed-dim": "#99d2c1",
+            "cv-text-muted": "#737B76",
+            "surface-variant": "#dfe4df",
+            "secondary": "#0f6c43",
+            "cv-background": "#F8F9FA",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#dfe4df",
+            "tertiary": "#003e6d",
+            "on-tertiary": "#ffffff",
+            "surface": "#f6fbf5",
+            "on-primary-container": "#9ad2c2",
+            "outline": "#707975",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed": "#001c37",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#12497a",
+            "cv-warning": "#A86A00",
+            "on-tertiary-container": "#a1caff",
+            "cv-surface-hover": "#F0F2F1",
+            "surface-container-lowest": "#ffffff",
+            "cv-danger-subtle": "#F8E7E7",
+            "tertiary-fixed-dim": "#a0c9ff",
+            "background": "#f6fbf5",
+            "on-primary-fixed-variant": "#155043",
+            "inverse-on-surface": "#edf2ed",
+            "cv-text": "#202522",
+            "surface-container": "#ebefea",
+            "inverse-surface": "#2c322e",
+            "cv-success": "#247A50",
+            "on-secondary-container": "#177047",
+            "cv-file-audio": "#7A4BA8",
+            "secondary-fixed-dim": "#85d8a6",
+            "surface-container-low": "#f0f5f0",
+            "on-secondary-fixed": "#002111",
+            "cv-danger": "#C43D3D",
+            "cv-success-subtle": "#E5F2EB",
+            "cv-danger-hover": "#A83030",
+            "secondary-container": "#9df2be",
+            "primary-container": "#245c4f",
+            "on-surface": "#181d1a",
+            "outline-variant": "#bfc9c4",
+            "cv-primary-subtle-hover": "#D6E5E0",
+            "error": "#ba1a1a",
+            "cv-primary": "#245C4F",
+            "surface-bright": "#f6fbf5",
+            "surface-tint": "#31685a",
+            "cv-info": "#2A5A8C",
+            "primary-fixed": "#b5eedd",
+            "cv-border-focus": "#245C4F",
+            "on-primary": "#ffffff",
+            "cv-text-inverse": "#FFFFFF",
+            "cv-primary-active": "#123630",
+            "tertiary-container": "#245587",
+            "on-surface-variant": "#404945",
+            "surface-dim": "#d7dbd6",
+            "tertiary-fixed": "#d2e4ff",
+            "on-secondary-fixed-variant": "#005231",
+            "cv-info-subtle": "#E6EEF7",
+            "cv-text-subtle": "#9AA29D",
+            "cv-surface": "#FFFFFF",
+            "on-error": "#ffffff",
+            "primary": "#034438",
+            "cv-warning-subtle": "#FBF0DC",
+            "cv-border": "#E6E9E7",
+            "cv-primary-hover": "#19483D",
+            "secondary-fixed": "#a0f4c1",
+            "cv-primary-subtle": "#E6EFEC",
+            "surface-container-high": "#e5e9e4",
+            "inverse-primary": "#99d2c1",
+            "on-background": "#181d1a",
+            "cv-border-strong": "#D2D7D4",
+            "on-primary-fixed": "#00201a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "code-md": ["JetBrains Mono", "monospace"],
+            "label-sm": ["Inter", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "title-md": ["Manrope", "sans-serif"],
+            "headline-lg": ["Manrope", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "label-xs": ["Inter", "sans-serif"],
+            "headline-md": ["Manrope", "sans-serif"],
+            "headline-xl": ["Manrope", "sans-serif"],
+            "headline-sm": ["Manrope", "sans-serif"]
+          },
+          "fontSize": {
+            "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "title-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg": ["30px", { "lineHeight": "36px", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-xs": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @keyframes pulseStall {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .animate-pulse-slow {
+      animation: pulseStall 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    .striped-amber-bar {
+      background-image: repeating-linear-gradient(
+        45deg,
+        #A86A00 0px,
+        #A86A00 10px,
+        #FBF0DC 10px,
+        #FBF0DC 20px
+      );
+    }
+  </style>
+</head>
+<body class="bg-cv-background text-cv-text min-h-screen flex flex-col font-body-sm text-body-sm antialiased selection:bg-cv-primary-subtle selection:text-cv-primary">
+<!-- TOP STATUS APP BAR -->
+<header class="sticky top-0 z-30 h-14 w-full bg-cv-surface border-b border-cv-border px-6 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-cv-primary flex items-center justify-center text-white font-headline-sm text-headline-sm font-bold">
+<span class="material-symbols-outlined text-[18px]">cloud</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-cv-text">CloudVault</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted font-mono tracking-wider">ENTERPRISE GATEWAY</span>
+</div>
+</div>
+<div class="h-4 w-[1px] bg-cv-border"></div>
+<!-- Real-time Alert Badge in Top Bar -->
+<div class="flex items-center gap-2 px-2.5 py-1 rounded bg-cv-warning-subtle text-cv-warning border border-amber-300">
+<span class="inline-block w-2 h-2 rounded-full bg-cv-warning animate-ping"></span>
+<span class="font-label-xs text-label-xs font-semibold tracking-wide">CONNECTION INTERRUPTED • AUTO-RETRY IN PROGRESS</span>
+</div>
+</div>
+<!-- Client / Pipe Endpoint Telemetry -->
+<div class="flex items-center gap-5">
+<div class="hidden xl:flex items-center gap-4 text-cv-text-muted font-label-xs text-label-xs">
+<div class="flex items-center gap-1.5 font-code-md text-[12px] bg-cv-surface-muted px-2.5 py-1 rounded border border-cv-border">
+<span class="material-symbols-outlined text-[14px] text-cv-text-subtle">desktop_windows</span>
+<span>Target: 192.168.1.45 (recipient@partner-org.com)</span>
+</div>
+<div class="flex items-center gap-1.5 font-code-md text-[12px] bg-cv-surface-muted px-2.5 py-1 rounded border border-cv-border">
+<span class="material-symbols-outlined text-[14px] text-cv-warning">warning</span>
+<span>TLS 1.3 / HTTP/3 QUIC (Stalled / Re-establishing socket)</span>
+</div>
+</div>
+<div class="h-4 w-[1px] bg-cv-border hidden sm:block"></div>
+<!-- Help & Diagnostics Trigger -->
+<a class="flex items-center gap-1.5 font-label-md text-label-md text-cv-primary hover:text-cv-primary-hover transition-colors duration-150" href="#diagnostics">
+<span class="material-symbols-outlined text-[18px]">help_center</span>
+<span class="hidden md:inline">Help &amp; Diagnostics Center</span>
+</a>
+</div>
+</header>
+<!-- MAIN RECOVERY WORKSPACE CANVAS -->
+<main class="w-full max-w-[1440px] mx-auto px-4 md:px-6 py-6 flex-1 flex flex-col gap-6">
+<!-- CRITICAL ALERT & AUTO-RETRY BANNER -->
+<div class="rounded-lg border-2 border-amber-400 bg-cv-warning-subtle p-5 shadow-sm">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-amber-100 border border-amber-300 flex items-center justify-center text-cv-warning shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[24px]">wifi_off</span>
+</div>
+<div>
+<div class="flex items-center gap-3">
+<h1 class="font-headline-sm text-headline-sm font-bold text-cv-text">Network Connection Interrupted — Preserving Download State</h1>
+<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-cv-warning text-white uppercase tracking-wider animate-pulse" id="countdown-badge">
+                Auto-Retrying in <span id="timer-sec">4</span>s (Attempt 2 of 5)
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-1.5 max-w-4xl leading-relaxed">
+              Underlying socket dropped at byte offset <strong class="font-code-md text-cv-text font-semibold">11.94 GB (64.2%)</strong>. Zero-data loss chunk buffering active: <strong class="font-code-md text-cv-text font-semibold">1,528 verified chunks</strong> remain safely cached in local temporary storage. CloudVault is attempting automatic exponential backoff reconnection.
+            </p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0 self-start lg:self-center pl-14 lg:pl-0">
+<button class="px-4 py-2 rounded-[6px] bg-cv-primary text-white font-label-md text-label-md font-semibold hover:bg-cv-primary-hover active:bg-cv-primary-active transition-colors duration-150 flex items-center gap-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cv-primary" id="retry-now-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+<span>Retry Connection Now</span>
+</button>
+<button class="px-3.5 py-2 rounded-[6px] bg-white text-cv-text border border-cv-border-strong font-label-md text-label-md font-medium hover:bg-cv-surface-hover transition-colors duration-150 flex items-center gap-1.5 focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[16px] text-cv-text-muted">tune</span>
+<span>Configure Proxy / Port Settings</span>
+</button>
+</div>
+</div>
+</div>
+<!-- PRIMARY PROGRESS & RECOVERY CONTROLLER CARD -->
+<div class="bg-cv-surface rounded-lg border border-cv-border p-6 shadow-sm">
+<div class="flex flex-col md:flex-row md:items-center justify-between pb-5 border-b border-cv-border gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded bg-cv-primary-subtle border border-cv-primary-subtle-hover flex items-center justify-center text-cv-primary">
+<span class="material-symbols-outlined text-[28px]">archive</span>
+</div>
+<div>
+<div class="flex items-center gap-3">
+<span class="font-title-md text-title-md font-bold tracking-tight text-cv-text">Dataset_Q4_Full_Archive.tar.gz</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-50 text-cv-warning border border-amber-300">
+<span class="w-1.5 h-1.5 rounded-full bg-cv-warning animate-pulse"></span>
+                STREAM PAUSED • CHUNKS PRESERVED
+              </span>
+</div>
+<div class="flex items-center gap-4 font-label-sm text-label-sm text-cv-text-muted mt-1">
+<span>SHA-256: <code class="font-code-md text-[12px] text-cv-text">a8f9b23c...e901a</code></span>
+<span>•</span>
+<span>Encrypted Envelope (AES-256-GCM)</span>
+<span>•</span>
+<span>Origin Node: <span class="font-code-md text-cv-text">vault-us-east-4a</span></span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 self-start md:self-auto">
+<span class="material-symbols-outlined text-[18px] text-cv-success">verified_user</span>
+<span class="font-label-sm text-label-sm text-cv-success font-medium">State Hash: 0x487FA Verified</span>
+</div>
+</div>
+<!-- Detailed Progress Bar & Range Mapping -->
+<div class="pt-6">
+<div class="flex items-baseline justify-between mb-2">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md font-bold text-cv-text">64.2%</span>
+<span class="font-label-md text-label-md text-cv-text-muted">preserved</span>
+<span class="font-code-md text-body-sm text-cv-text font-medium ml-2">(11.94 GB of 18.60 GB • Remaining: 6.66 GB)</span>
+</div>
+<div class="font-label-md text-label-md text-cv-warning flex items-center gap-1.5 font-mono">
+<span class="material-symbols-outlined text-[16px]">timer_off</span>
+<span>ETA: --:-- (Reconnection pending)</span>
+</div>
+</div>
+<!-- Multi-Segment State Progress Bar -->
+<div class="relative w-full h-4 bg-cv-surface-muted rounded-full overflow-hidden border border-cv-border">
+<!-- Segment 1: Completed verified byte chunks (64.2%) -->
+<div class="absolute left-0 top-0 bottom-0 bg-cv-primary rounded-l-full" style="width: 64.2%;"></div>
+<!-- Segment 2: Stalled / dropped in-flight range (64.2% to 66.8%) -->
+<div class="absolute top-0 bottom-0 striped-amber-bar animate-pulse-slow" style="left: 64.2%; width: 2.6%;"></div>
+<!-- Segment 3: Unbuffered remaining chunks (66.8% to 100% -> background default) -->
+</div>
+<!-- Legend for visual breakdown -->
+<div class="flex flex-wrap items-center justify-between gap-4 mt-3 pt-2 text-[12px] font-label-xs text-cv-text-muted">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-cv-primary"></span>
+<span>Verified Disk Buffers (11.94 GB)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm striped-amber-bar border border-amber-400"></span>
+<span class="text-cv-warning font-semibold">Stalled In-Flight Stream Range (484 MB)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-sm bg-cv-surface-muted border border-cv-border"></span>
+<span>Unstreamed Sockets (6.18 GB)</span>
+</div>
+</div>
+<div class="font-code-md text-[11px] text-cv-text-subtle">
+            HTTP-Range: bytes 0-12820713471/19971522560
+          </div>
+</div>
+<!-- Action Bar Inside Primary Card -->
+<div class="flex flex-wrap items-center justify-between gap-3 mt-6 pt-5 border-t border-cv-border">
+<div class="flex flex-wrap items-center gap-3">
+<button class="px-5 py-2.5 rounded-[6px] bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-white font-label-md text-label-md font-semibold transition-colors duration-150 flex items-center gap-2 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span>Resume Download Now</span>
+</button>
+<button class="px-4 py-2.5 rounded-[6px] bg-white border border-cv-border-strong text-cv-text hover:bg-cv-surface-hover font-label-md text-label-md font-medium transition-colors duration-150 flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px] text-cv-text-muted">pause</span>
+<span>Keep Socket Open (Pause Auto-Retry)</span>
+</button>
+<button class="px-3 py-2.5 rounded-[6px] text-cv-primary hover:text-cv-primary-hover hover:bg-cv-primary-subtle font-label-md text-label-md font-medium transition-colors duration-150 flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Save Partial Session Token</span>
+</button>
+</div>
+<button class="px-3.5 py-2 rounded-[6px] text-cv-danger hover:bg-cv-danger-subtle font-label-md text-label-md font-medium transition-colors duration-150 flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+<span>Cancel Transfer</span>
+</button>
+</div>
+</div>
+</div>
+<!-- TELEMETRY METRICS 4-COLUMN GRID -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Metric 1 -->
+<div class="bg-cv-surface rounded-lg border border-cv-border p-4.5 shadow-sm">
+<div class="flex items-center justify-between text-cv-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<span>LAST SUSTAINED SPEED</span>
+<span class="material-symbols-outlined text-[16px] text-cv-warning">speed</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md font-bold text-cv-text font-mono">0.0 MB/s</span>
+<span class="font-label-xs text-label-xs text-cv-warning font-semibold">STALLED</span>
+</div>
+<div class="mt-1 text-[12px] text-cv-text-muted font-label-xs">
+          Peak prior to interruption: <span class="font-code-md text-cv-text">142.8 MB/s</span>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-cv-surface rounded-lg border border-cv-border p-4.5 shadow-sm">
+<div class="flex items-center justify-between text-cv-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<span>ACTIVE WORKER SOCKETS</span>
+<span class="material-symbols-outlined text-[16px] text-cv-warning">device_hub</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md font-bold text-cv-warning font-mono">0 / 16</span>
+<span class="font-label-xs text-label-xs text-cv-text-muted">Online</span>
+</div>
+<div class="mt-1 text-[12px] text-cv-text-muted font-label-xs">
+          Re-negotiating QUIC handshakes on port 443
+        </div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-cv-surface rounded-lg border border-cv-border p-4.5 shadow-sm">
+<div class="flex items-center justify-between text-cv-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<span>PRESERVED CACHE</span>
+<span class="material-symbols-outlined text-[16px] text-cv-success">inventory_2</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md font-bold text-cv-success font-mono">1,528 Chunks</span>
+<span class="font-label-xs text-label-xs text-cv-success font-semibold">100% OK</span>
+</div>
+<div class="mt-1 text-[12px] text-cv-text-muted font-label-xs">
+          SHA-256 rolling integrity verified (0 data lost)
+        </div>
+</div>
+<!-- Metric 4 -->
+<div class="bg-cv-surface rounded-lg border border-cv-border p-4.5 shadow-sm">
+<div class="flex items-center justify-between text-cv-text-muted font-label-xs text-label-xs uppercase tracking-wider">
+<span>CONNECTION DOWNTIME</span>
+<span class="material-symbols-outlined text-[16px] text-cv-warning">schedule</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md font-bold text-cv-text font-mono" id="downtime-counter">18s elapsed</span>
+</div>
+<div class="mt-1 text-[12px] text-cv-text-muted font-label-xs">
+          Socket timeout trigger: 30s threshold
+        </div>
+</div>
+</div>
+<!-- TWO-COLUMN DIAGNOSTIC & RECOVERY LAYOUT -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6" id="diagnostics">
+<!-- LEFT COLUMN: SOCKET STATE MATRIX & TIMELINE (7 COLS) -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<!-- Chunk Stream Visualizer Card -->
+<div class="bg-cv-surface rounded-lg border border-cv-border p-5 shadow-sm">
+<div class="flex items-center justify-between pb-3 border-b border-cv-border">
+<div>
+<h2 class="font-title-md text-title-md font-bold text-cv-text">Socket State &amp; Multi-Threaded Chunk Recovery Visualizer</h2>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">Real-time status of the 16 concurrent HTTP range buffers.</p>
+</div>
+<span class="font-code-md text-[12px] px-2 py-1 rounded bg-cv-surface-muted text-cv-text border border-cv-border">
+              RFC 9110 Range Compliant
+            </span>
+</div>
+<!-- 16 Stream Sockets Grid Matrix -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+<!-- Streams #01-#04: 100% Preserved & Sealed (Green) -->
+<div class="p-2.5 rounded border border-emerald-200 bg-cv-success-subtle flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-md text-[11px] font-semibold text-cv-success">
+<span>STREAM #01</span>
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+</div>
+<div class="font-label-xs text-[10px] text-cv-text uppercase">100% Sealed</div>
+<div class="font-code-md text-[10px] text-cv-text-muted">1.16 GB verified</div>
+</div>
+<div class="p-2.5 rounded border border-emerald-200 bg-cv-success-subtle flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-md text-[11px] font-semibold text-cv-success">
+<span>STREAM #02</span>
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+</div>
+<div class="font-label-xs text-[10px] text-cv-text uppercase">100% Sealed</div>
+<div class="font-code-md text-[10px] text-cv-text-muted">1.16 GB verified</div>
+</div>
+<div class="p-2.5 rounded border border-emerald-200 bg-cv-success-subtle flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-md text-[11px] font-semibold text-cv-success">
+<span>STREAM #03</span>
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+</div>
+<div class="font-label-xs text-[10px] text-cv-text uppercase">100% Sealed</div>
+<div class="font-code-md text-[10px] text-cv-text-muted">1.16 GB verified</div>
+</div>
+<div class="p-2.5 rounded border border-emerald-200 bg-cv-success-subtle flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-md text-[11px] font-semibold text-cv-success">
+<span>STREAM #04</span>
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+</div>
+<div class="font-label-xs text-[10px] text-cv-text uppercase">100% Sealed</div>
+<div class="font-code-md text-[10px] text-cv-text-muted">1.16 GB verified</div>
+</div>
+<!-- Streams #05-#07: Also Sealed -->
+<div class="p-2.5 rounded border border-emerald-200 bg-cv-success-subtle flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-md text-[11px] font-semibold text-cv-success">
+<span>STREAM #05</span>
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+</div>
+<div class="font-label-xs text-[10px] text-cv-text uppercase">100% Sealed</div>
+<div class="font-code-md text-[10px] text-cv-text-muted">1.16 GB verified</div>
+</div>
+<div class="p-2.5 rounded border border-emerald-200 bg-cv-success-subtle flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-md text-[11px] font-semibold text-cv-success">
+<span>STREAM #06</span>
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+</div>
+<div class="font-label-xs text-[10px] text-cv-text uppercase">100% Sealed</div>
+<div class="font-code-md text-[10px] text-cv-text-muted">1.16 GB verified</div>
+</div>
+<div class="p-2.5 rounded border border-emerald-200 bg-cv-success-subtle flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-md text-[11px] font-semibold text-cv-success">
+<span>STREAM #07</span>
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+</div>
+<div class="font-label-xs text-[10px] text-cv-text uppercase">100% Sealed</div>
+<div class="font-code-md text-[10px] text-cv-text-muted">1.16 GB verified</div>
+</div>
+<!-- Stream #08: Frozen mid-way (Amber) -->
+<div class="p-2.5 rounded border border-amber-300 bg-amber-50 flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-md text-[11px] font-semibold text-cv-warning">
+<span>STREAM #08</span>
+<span class="material-symbols-outlined text-[14px] animate-spin">refresh</span>
+</div>
+<div class="font-label-xs text-[10px] text-cv-warning font-bold uppercase">FROZEN (74%)</div>
+<div class="font-code-md text-[10px] text-cv-text-muted">Resume Ready</div>
+</div>
+<!-- Streams #09: Sealed -->
+<div class="p-2.5 rounded border border-emerald-200 bg-cv-success-subtle flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-md text-[11px] font-semibold text-cv-success">
+<span>STREAM #09</span>
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+</div>
+<div class="font-label-xs text-[10px] text-cv-text uppercase">100% Sealed</div>
+<div class="font-code-md text-[10px] text-cv-text-muted">1.16 GB verified</div>
+</div>
+<!-- Stream #10: Frozen mid-way (Amber) -->
+<div class="p-2.5 rounded border border-amber-300 bg-amber-50 flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-md text-[11px] font-semibold text-cv-warning">
+<span>STREAM #10</span>
+<span class="material-symbols-outlined text-[14px] animate-spin">refresh</span>
+</div>
+<div class="font-label-xs text-[10px] text-cv-warning font-bold uppercase">FROZEN (68%)</div>
+<div class="font-code-md text-[10px] text-cv-text-muted">Resume Ready</div>
+</div>
+<!-- Stream #11: Sealed -->
+<div class="p-2.5 rounded border border-emerald-200 bg-cv-success-subtle flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-md text-[11px] font-semibold text-cv-success">
+<span>STREAM #11</span>
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+</div>
+<div class="font-label-xs text-[10px] text-cv-text uppercase">100% Sealed</div>
+<div class="font-code-md text-[10px] text-cv-text-muted">1.16 GB verified</div>
+</div>
+<!-- Stream #12: Socket Dropped (Amber / Muted) -->
+<div class="p-2.5 rounded border border-amber-300 bg-cv-warning-subtle flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-md text-[11px] font-semibold text-cv-warning">
+<span>STREAM #12</span>
+<span class="material-symbols-outlined text-[14px]">link_off</span>
+</div>
+<div class="font-label-xs text-[10px] text-cv-warning font-bold uppercase">SOCKET DROPPED</div>
+<div class="font-code-md text-[10px] text-cv-text-muted">Awaiting Handshake</div>
+</div>
+<!-- Streams #13-#15: Queued unbuffered -->
+<div class="p-2.5 rounded border border-cv-border bg-cv-surface-muted flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-md text-[11px] text-cv-text-muted">
+<span>STREAM #13</span>
+<span class="material-symbols-outlined text-[14px] text-cv-text-subtle">hourglass_top</span>
+</div>
+<div class="font-label-xs text-[10px] text-cv-text-muted uppercase">QUEUED RANGE</div>
+<div class="font-code-md text-[10px] text-cv-text-subtle">Offset 15.1 GB</div>
+</div>
+<div class="p-2.5 rounded border border-cv-border bg-cv-surface-muted flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-md text-[11px] text-cv-text-muted">
+<span>STREAM #14</span>
+<span class="material-symbols-outlined text-[14px] text-cv-text-subtle">hourglass_top</span>
+</div>
+<div class="font-label-xs text-[10px] text-cv-text-muted uppercase">QUEUED RANGE</div>
+<div class="font-code-md text-[10px] text-cv-text-subtle">Offset 16.2 GB</div>
+</div>
+<div class="p-2.5 rounded border border-cv-border bg-cv-surface-muted flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-md text-[11px] text-cv-text-muted">
+<span>STREAM #15</span>
+<span class="material-symbols-outlined text-[14px] text-cv-text-subtle">hourglass_top</span>
+</div>
+<div class="font-label-xs text-[10px] text-cv-text-muted uppercase">QUEUED RANGE</div>
+<div class="font-code-md text-[10px] text-cv-text-subtle">Offset 17.4 GB</div>
+</div>
+<!-- Stream #16: Socket Dropped (Amber / Muted) -->
+<div class="p-2.5 rounded border border-amber-300 bg-cv-warning-subtle flex flex-col gap-1">
+<div class="flex items-center justify-between font-code-md text-[11px] font-semibold text-cv-warning">
+<span>STREAM #16</span>
+<span class="material-symbols-outlined text-[14px]">link_off</span>
+</div>
+<div class="font-label-xs text-[10px] text-cv-warning font-bold uppercase">SOCKET DROPPED</div>
+<div class="font-code-md text-[10px] text-cv-text-muted">Awaiting Handshake</div>
+</div>
+</div>
+<!-- Technical Guarantee Note -->
+<div class="mt-4 p-3 rounded bg-cv-surface-muted border border-cv-border flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px] text-cv-primary shrink-0">check_box</span>
+<span class="font-body-sm text-body-sm text-cv-text">
+<strong>RFC 9110 HTTP Range-Request support verified.</strong> No re-downloading of verified chunks will occur. Once transport sockets rebind, byte retrieval seamlessly resumes at exactly 12,820,713,472 bytes.
+            </span>
+</div>
+</div>
+<!-- Disconnect Incident Timeline Card -->
+<div class="bg-cv-surface rounded-lg border border-cv-border p-5 shadow-sm">
+<div class="flex items-center justify-between pb-3 border-b border-cv-border">
+<h2 class="font-title-md text-title-md font-bold text-cv-text">Socket Telemetry (Disconnect Incident Timeline)</h2>
+<span class="font-label-xs text-label-xs font-mono text-cv-warning bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+              LOG LEVEL: VERBOSE
+            </span>
+</div>
+<div class="mt-4 space-y-3 font-code-md text-[13px]">
+<div class="flex items-start gap-3 p-2 rounded bg-cv-surface-muted/60 border border-transparent">
+<span class="font-semibold text-cv-text-muted shrink-0 w-16">T-18s:</span>
+<span class="text-cv-text flex-1">QUIC Packet Loss spike detected on Edge Ingest Node (loss rate transitioned from 0.02% to 100.0%).</span>
+<span class="material-symbols-outlined text-[16px] text-cv-warning shrink-0">crisis_alert</span>
+</div>
+<div class="flex items-start gap-3 p-2 rounded bg-amber-50/70 border border-amber-200">
+<span class="font-semibold text-cv-warning shrink-0 w-16">T-12s:</span>
+<span class="text-cv-text flex-1">TCP/UDP Socket dropped by upstream ISP gateway. Client IP session cache locked in active state.</span>
+<span class="material-symbols-outlined text-[16px] text-cv-warning shrink-0">link_off</span>
+</div>
+<div class="flex items-start gap-3 p-2 rounded bg-cv-surface-muted/60 border border-transparent">
+<span class="font-semibold text-cv-text-muted shrink-0 w-16">T-06s:</span>
+<span class="text-cv-text flex-1">Backoff attempt #1 timed out (SYN-ACK timeout 3000ms). Escalating to alternate IPv4/IPv6 dual-stack handshake.</span>
+<span class="material-symbols-outlined text-[16px] text-cv-text-subtle shrink-0">hourglass_empty</span>
+</div>
+<div class="flex items-start gap-3 p-2 rounded bg-cv-primary-subtle border border-cv-primary/20">
+<span class="font-semibold text-cv-primary shrink-0 w-16">T-00s:</span>
+<span class="text-cv-text flex-1 font-medium">Backoff attempt #2 initiated (Target node: Ashburn #04). Awaiting UDP socket acknowledgment...</span>
+<span class="material-symbols-outlined text-[16px] text-cv-primary animate-spin shrink-0">progress_activity</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: EDGE NODE DIAGNOSTICS & MANUAL RECOVERY (5 COLS) -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Recovery & Edge Node Diagnostics Card -->
+<div class="bg-cv-surface rounded-lg border border-cv-border p-5 shadow-sm">
+<h2 class="font-title-md text-title-md font-bold text-cv-text pb-3 border-b border-cv-border">
+            Recovery &amp; Edge Node Diagnostics
+          </h2>
+<div class="mt-4 space-y-3">
+<div class="flex items-center justify-between text-body-sm py-1.5 border-b border-cv-border">
+<span class="text-cv-text-muted">Origin Edge Relay:</span>
+<span class="font-code-md text-cv-text font-semibold">Ashburn Node #04 (US-East)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm py-1.5 border-b border-cv-border">
+<span class="text-cv-text-muted">Client Endpoint:</span>
+<span class="font-code-md text-cv-text">192.168.1.45 (Local NIC)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm py-1.5 border-b border-cv-border">
+<span class="text-cv-text-muted">Transport Protocol:</span>
+<span class="font-code-md text-cv-text">QUIC 0-RTT → TLS 1.3 Multipath</span>
+</div>
+<div class="flex items-center justify-between text-body-sm py-1.5 border-b border-cv-border">
+<span class="text-cv-text-muted">Current Packet Loss:</span>
+<span class="font-code-md text-cv-danger font-semibold">100% (Transient drop)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm py-1.5">
+<span class="text-cv-text-muted">Session Reservation:</span>
+<span class="font-code-md text-cv-success font-medium">Valid for 3h 59m</span>
+</div>
+</div>
+<!-- Diagnostic Troubleshooting Advice Box -->
+<div class="mt-5 p-4 rounded-lg bg-surface border border-cv-border-strong flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-cv-primary shrink-0 mt-0.5">info</span>
+<div class="font-body-sm text-body-sm text-cv-text leading-relaxed">
+<strong>Diagnosing local drop:</strong> Check if your corporate VPN re-routed or Wi-Fi switched access points. Your cryptographic transfer state is securely preserved for 4 hours.
+            </div>
+</div>
+</div>
+<!-- Alternative Recovery Options -->
+<div class="bg-cv-surface rounded-lg border border-cv-border p-5 shadow-sm">
+<h2 class="font-title-md text-title-md font-bold text-cv-text pb-3 border-b border-cv-border">
+            Alternative Recovery Options
+          </h2>
+<div class="mt-4 space-y-4">
+<!-- Option 1: Alternate Relay Switch -->
+<div class="p-3.5 rounded border border-cv-border hover:border-cv-border-strong transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-cv-text">Switch to Alternate Edge Relay</span>
+<span class="material-symbols-outlined text-[18px] text-cv-text-muted">swap_horiz</span>
+</div>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-1">Bypass the degraded Ashburn path by pinning to Oregon (US-West) or Frankfurt (EU-Central).</p>
+<div class="mt-3 flex items-center gap-2">
+<select class="h-9 text-[13px] font-label-sm rounded border-cv-border bg-white text-cv-text focus:ring-cv-primary focus:border-cv-primary w-full">
+<option>US-West (Oregon Node #02) — Ping 48ms</option>
+<option>EU-Central (Frankfurt Node #01) — Ping 92ms</option>
+<option>AP-East (Tokyo Node #03) — Ping 135ms</option>
+</select>
+<button class="px-3 py-1.5 h-9 bg-white border border-cv-border-strong text-cv-text hover:bg-cv-surface-hover rounded font-label-sm text-label-sm font-semibold shrink-0" type="button">
+                  Switch
+                </button>
+</div>
+</div>
+<!-- Option 2: Export CLI Command -->
+<div class="p-3.5 rounded border border-cv-border hover:border-cv-border-strong transition-colors">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-cv-text">Export Resumable cURL / Wget Command</span>
+<button class="text-cv-primary hover:text-cv-primary-hover flex items-center gap-1 font-label-xs text-label-xs font-semibold" id="copy-curl-btn">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+<span id="copy-label">Copy</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-cv-text-muted mt-1">Pre-filled with byte range continuation header to resume via terminal.</p>
+<div class="mt-2 p-2 bg-cv-surface-muted rounded border border-cv-border font-code-md text-[11px] text-cv-text overflow-x-auto select-all">
+                curl -C 12820713472 -O "https://dl.cloudvault.internal/v2/tokens/9f1a0b?auth=cv_tok_84719"
+              </div>
+</div>
+<!-- Option 3: Download Partial Recovery File -->
+<div class="p-3.5 rounded border border-cv-border hover:border-cv-border-strong transition-colors flex items-center justify-between">
+<div>
+<span class="font-label-md text-label-md font-bold text-cv-text block">Download Partial Recovery File</span>
+<span class="font-body-sm text-body-sm text-cv-text-muted block mt-0.5">Export cached 11.94 GB as an offline <code class="font-code-md text-[12px] text-cv-text">.cvpart</code> archive.</span>
+</div>
+<button class="px-3 py-1.5 bg-white border border-cv-border-strong hover:bg-cv-surface-hover text-cv-text rounded font-label-sm text-label-sm font-semibold shrink-0 flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>Export</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- ENTERPRISE INTEGRITY & COMPLIANCE FOOTER -->
+<footer class="mt-auto border-t border-cv-border bg-cv-surface py-5 px-6">
+<div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-label-xs text-label-xs text-cv-text-muted">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-cv-primary"></span>
+<span>Protected by CloudVault Enterprise Security • Automatic Byte-Range Resumption Engine • ISO/IEC 27001</span>
+</div>
+<div class="flex items-center gap-6">
+<a class="hover:text-cv-text transition-colors" href="#compliance">Transfer Integrity Standards</a>
+<a class="hover:text-cv-text transition-colors" href="#support">Enterprise Support Hotline</a>
+<span class="font-mono text-cv-text-subtle">Engine Build: v4.12.8-prod</span>
+</div>
+</div>
+</footer>
+<!-- MICRO-INTERACTIONS SCRIPT -->
+<script>
+    // 1. Live Countdown Loop for Auto-Retry
+    let countdown = 4;
+    let attempt = 2;
+    const timerSecEl = document.getElementById('timer-sec');
+    const badgeEl = document.getElementById('countdown-badge');
+    
+    setInterval(() => {
+      if (countdown > 1) {
+        countdown--;
+        timerSecEl.innerText = countdown;
+      } else {
+        // Reset countdown to simulate exponential backoff or loop for demo fidelity
+        countdown = 5;
+        attempt = attempt < 5 ? attempt + 1 : 1;
+        timerSecEl.innerText = countdown;
+        badgeEl.innerHTML = `Auto-Retrying in <span id="timer-sec">${countdown}</span>s (Attempt ${attempt} of 5)`;
+      }
+    }, 1000);
+
+    // 2. Incremental Downtime Timer
+    let downtimeSec = 18;
+    const downtimeEl = document.getElementById('downtime-counter');
+    setInterval(() => {
+      downtimeSec++;
+      downtimeEl.innerText = downtimeSec + 's elapsed';
+    }, 1000);
+
+    // 3. Retry Button Trigger Micro-Action
+    const retryBtn = document.getElementById('retry-now-btn');
+    retryBtn.addEventListener('click', () => {
+      const origText = retryBtn.innerHTML;
+      retryBtn.innerHTML = `
+        <span class="material-symbols-outlined text-[18px] animate-spin">sync</span>
+        <span>Negotiating TLS Socket...</span>
+      `;
+      retryBtn.disabled = true;
+      retryBtn.classList.add('opacity-80');
+      
+      setTimeout(() => {
+        retryBtn.innerHTML = origText;
+        retryBtn.disabled = false;
+        retryBtn.classList.remove('opacity-80');
+        countdown = 5;
+      }, 2200);
+    });
+
+    // 4. Copy cURL Command Feedback
+    const copyBtn = document.getElementById('copy-curl-btn');
+    const copyLabel = document.getElementById('copy-label');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText('curl -C 12820713472 -O "https://dl.cloudvault.internal/v2/tokens/9f1a0b?auth=cv_tok_84719"');
+      copyLabel.innerText = 'Copied!';
+      setTimeout(() => {
+        copyLabel.innerText = 'Copy';
+      }, 2000);
+    });
+  </script>
+</body></html>
