@@ -14,6 +14,7 @@ interface HealthPayload {
 healthRouter.get("/health", (_req, res) => {
   const body: ApiSuccess<HealthPayload> = {
     success: true,
+    message: "Service is healthy",
     data: {
       status: "ok",
       environment: env.NODE_ENV,

@@ -51,3 +51,10 @@ export const TRASH_RETENTION_DAYS = 30;
 
 /** Maximum folder nesting depth (PRD §7.4). */
 export const MAX_FOLDER_DEPTH = 20;
+
+/** Maximum length of a file or folder display name (PRD §7.6). */
+export const MAX_NAME_LENGTH = 255;
+
+/** Default size of the recent-files list. */
+export const DEFAULT_RECENT_FILES_LIMIT = 10;
+export const MAX_RECENT_FILES_LIMIT = 50;

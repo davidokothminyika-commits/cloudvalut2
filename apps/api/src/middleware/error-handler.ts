@@ -33,9 +33,9 @@ export function errorHandler(
   }
 
   let statusCode = 500;
-  let code: ApiError["error"]["code"] = ERROR_CODE.INTERNAL_ERROR;
+  let code: ApiError["code"] = ERROR_CODE.INTERNAL_ERROR;
   let message = "Something went wrong";
-  let details: Record<string, string> | undefined;
+  let details: Record<string, string | number> | undefined;
 
   if (error instanceof AppError) {
     statusCode = error.statusCode;
@@ -58,11 +58,9 @@ export function errorHandler(
 
   const body: ApiError = {
     success: false,
-    error: {
-      code,
-      message,
-      ...(details ? { details } : {}),
-    },
+    message,
+    code,
+    ...(details ? { details } : {}),
   };
 
   res.status(statusCode).json(body);

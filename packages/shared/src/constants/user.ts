@@ -25,3 +25,11 @@ export const USERNAME_MIN_LENGTH = 3;
 export const USERNAME_MAX_LENGTH = 30;
 export const FULL_NAME_MAX_LENGTH = 100;
 export const EMAIL_MAX_LENGTH = 254;
+
+/** Avatar constraints (PRD §5.4): max 2 MB, JPEG/PNG/WebP only. */
+export const AVATAR_MAX_SIZE_BYTES = 2 * 1024 * 1024;
+export const AVATAR_ALLOWED_MIME_TYPES: readonly string[] = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+];

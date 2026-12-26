@@ -6,6 +6,7 @@ import pinoHttp from "pino-http";
 
 import { env } from "./config/env";
 import { logger } from "./config/logger";
+import { csrfProtection } from "./middleware/csrf";
 import { errorHandler } from "./middleware/error-handler";
 import { notFoundHandler } from "./middleware/not-found";
 import { apiRouter } from "./routes";
@@ -28,6 +29,9 @@ export function createApp(): Express {
   app.use(express.json({ limit: "100kb" }));
   app.use(express.urlencoded({ extended: false, limit: "100kb" }));
   app.use(pinoHttp({ logger }));
+
+  // Every state-changing request must carry a matching CSRF token (ADR 0003).
+  app.use(csrfProtection());
 
   app.use(API_PREFIX, apiRouter);
 

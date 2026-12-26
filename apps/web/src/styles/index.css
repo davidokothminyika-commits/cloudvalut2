@@ -24,15 +24,31 @@
     @apply outline-none ring-2 ring-border-focus ring-offset-2 ring-offset-background;
   }
 
-  /* Respect the user's reduced-motion preference (PRD §16.9). */
+  /*
+   * Reduced motion keeps gentle opacity transitions and drops movement
+   * (PRD §16.9, §16.12; docs/skills/animate). It is not "zero motion".
+   */
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
     *,
     *::before,
     *::after {
+      transition-property: opacity !important;
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
     }
+  }
+}
+
+@layer components {
+  /* Trigger-anchored popover: scales out of the account button and back. */
+  .menu-popover {
+    transform-origin: top right;
+    transition:
+      opacity var(--cv-duration-popover) var(--ease-out),
+      transform var(--cv-duration-popover) var(--ease-out);
   }
 }

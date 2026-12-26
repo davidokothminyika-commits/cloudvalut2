@@ -1,7 +1,7 @@
 ================================================================================
 CLOUDVAULT
 Product Requirements Document (PRD)
-Version: 1.1
+Version: 1.2
 Status: Ready for development
 Product type: Web-based cloud storage and file management platform
 Architecture: Full-stack, API-driven application
@@ -1342,6 +1342,21 @@ Context menus become a "..." button below md.
 On mobile: collapse sidebar, keep primary actions accessible, prevent
 horizontal overflow, adapt file tables, ensure workflows remain usable.
 
+Responsive requirements for every page and component:
+- Usable at 375px width with no horizontal scroll.
+- Prefer stacking over squeezing: flex rows and form action rows wrap or
+  stack on small screens. Long headings, emails, file names and status text
+  wrap or truncate; never push the page wider.
+- Primary actions stay reachable, and submit buttons may become full width on
+  mobile. Inputs use 16px text on mobile so iOS does not zoom on focus.
+- Interactive targets are at least 44x44px on touch screens. Dense desktop
+  sizes may be smaller at sm and above.
+- The mobile sidebar drawer is capped at 85vw, removes its hidden links from
+  the tab order when closed, and has an overlay that closes it.
+- Verify the responsive behavior of every page (auth, dashboard, files,
+  settings, error states) when UI is built or changed. Follow the motion and
+  interaction rules in §16.12 and docs/skills/animate.
+
 16.9 Accessibility
 Target WCAG 2.2 AA.
 - Sufficient color contrast.
@@ -1351,7 +1366,8 @@ Target WCAG 2.2 AA.
 - Accessible form labels.
 - Screen-reader-friendly controls.
 - Appropriate dialog behavior.
-- Reduced-motion support.
+- Reduced-motion support: keep gentle opacity transitions, drop movement and
+  position changes. Do not remove every transition (see §16.12).
 
 Modal/menu behavior: focus trap while open, Esc closes, focus returns to
 trigger on close, aria-modal="true", role="dialog".
@@ -1370,6 +1386,48 @@ Internet Explorer not supported.
 - Upload failure: toast offers Retry; dropzone remains populated.
 - Optimistic updates: favorite toggle and rename may be optimistic; on
   failure, roll back and show a toast.
+
+16.12 Motion, Interaction and Responsive Feel
+The repository records the Emil Kowalski "animate" skill in
+`docs/skills/animate/` (SKILL.md, RECIPES.md, MIT license, source commit).
+Its rules are mandatory requirements for UI motion, interaction feedback and
+responsive behavior in this project.
+
+Motion requirements:
+- Gate motion by frequency and purpose before writing any animation. Motion
+  must provide feedback, spatial consistency, state indication, or prevent a
+  jarring change. Do not animate keyboard-initiated actions or actions used
+  100+ times per day. Do not animate data the user reads "for style".
+- Use the motion tokens in `apps/web/src/styles/tokens.css`:
+  `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` for entrances/exits,
+  `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)` for on-screen movement,
+  and `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)` for drawers.
+  Do not invent curves or use weak built-in easings for deliberate motion.
+- Animate `transform` and `opacity` only. Never use `transition: all`,
+  `scale(0)` entrances, or `ease-in` on UI. Use transitions rather than
+  keyframes for rapidly triggered elements.
+- Durations: button press 100-160ms; dropdowns/popovers 150-250ms; drawers,
+  modals and sheets 200-500ms; all other UI stays under 300ms.
+- Button press feedback: `transform: scale(0.97)` on `:active` with a 160ms
+  ease-out transition. Popovers and menus scale from their trigger
+  (transform-origin at the trigger) with opacity. Drawers slide with the
+  drawer curve and the backdrop fades with them.
+- Gate `:hover` motion with `@media (hover: hover) and (pointer: fine)`. Touch
+  devices must not receive false hover motion.
+- Reduced motion: under `prefers-reduced-motion: reduce`, keep gentle opacity
+  transitions and remove movement/position changes. Do not disable all
+  transitions.
+- Never ship the forbidden list from docs/skills/animate/SKILL.md ("Never
+  Ship" table). If the gate says a thing should not animate, write no
+  animation.
+
+Responsive feel requirements:
+- Apply the responsive rules in §16.8 on every page, not only file pages.
+- Interaction feedback and layout changes must remain usable on touch: 44px
+  targets, 16px mobile input text, no horizontal overflow at 375px, and
+  wrapping/truncation for long names and messages.
+- New components must ship reduced-motion and touch behavior together with
+  the base implementation; they are not a follow-up task.
 
 ================================================================================
 17. SECURITY REQUIREMENTS

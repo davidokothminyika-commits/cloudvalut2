@@ -5,7 +5,7 @@ verified and reported (AGENTS.md §20).
 
 Status key: `[x]` done and verified · `[~]` written but not verified · `[ ]` not started.
 
-## Phase 1 — Foundation [IN PROGRESS]
+## Phase 1 — Foundation [COMPLETE]
 
 - [x] npm workspaces monorepo (`apps/web`, `apps/api`, `packages/shared`)
 - [x] Shared package: constants, types, Zod schemas, dual CJS/ESM build
@@ -17,35 +17,79 @@ Status key: `[x]` done and verified · `[~]` written but not verified · `[ ]` n
 - [x] React + Vite + TypeScript frontend scaffold
 - [x] Tailwind design tokens (PRD §16.6)
 - [x] Application shell: sidebar, topbar, responsive drawer, routing, 404
-- [x] Prisma schema (baseline `User` model) and client generation
-- [~] Initial migration SQL (written, never applied — no PostgreSQL available)
-- [~] Docker Compose PostgreSQL service (written, never executed)
+- [x] Prisma schema (full Phase 2 schema) and client generation
+- [x] Migrations applied to PostgreSQL (all 4)
+- [x] Docker Compose PostgreSQL service written (local PostgreSQL used)
 - [x] ESLint, typecheck and production build pass
-- [ ] Apply the initial migration against a real PostgreSQL instance
-- [ ] Confirm database connectivity from the API
+- [x] Readiness endpoint `GET /api/v1/readyz` (200 with database up)
+- [x] Database connectivity from the API and admin seed verified
 
-**Blocker:** no PostgreSQL server, Docker or psql in the current environment.
+## Phase 2 — Authentication [COMPLETE]
 
-## Phase 2 — Authentication [NOT STARTED]
+- [x] Full Prisma schema (all PRD §13 models, indexes, cascade rules)
+- [x] Registration and email verification (24 h, single use)
+- [x] Login with email or username and failed-login budget
+- [x] Access/refresh cookies, rotation and reuse detection
+- [x] Logout and logout-all
+- [x] Password recovery
+- [x] Profile management (read, update, password change, sessions)
+- [x] CSRF double-submit and Origin checks
+- [x] Rate limiting
+- [x] Role middleware and protected `/api/v1/admin/*` (currently `/admin/ping`)
+- [x] Idempotent admin seed
+- [x] Build, typecheck, lint, Prisma validate/generate
+- [x] Verify DB-backed auth flows against PostgreSQL (34 smoke checks)
+- [x] Account email change and verification (`PATCH /users/me/email`, `POST /users/me/email/verify`)
+- [x] Account deletion (`DELETE /users/me`)
+- [x] Auth integration/security test suite (15 Vitest + Supertest tests, PRD §19)
+- [ ] Avatar upload and removal — **explicitly moved to Phase 3** (needs `StorageService`)
+- [ ] Browser/Playwright verification of auth and settings UI
 
-Full Prisma schema (all PRD §13 models, indexes, cascade rules), registration and
-email verification, login, refresh rotation, logout, password recovery, profile
-management, role middleware and idempotent admin seed.
+## Phase 3 — Core File Storage [COMPLETE]
 
-## Phase 3 — Core File Storage [NOT STARTED]
+- [x] StorageService abstraction and local filesystem implementation
+- [x] Avatar upload and removal (`POST /users/me/avatar`, `DELETE /users/me/avatar`), 2 MB, JPEG/PNG/WebP, authenticated serving
+- [x] Validated uploads (size, type, signature, sanitized names, server keys) with `User` row-lock quota
+- [x] Listing with pagination, filtering, sorting
+- [x] Download with Range support and safe headers
+- [x] Preview, file details, storage usage calculations
+- [x] File deletion (Trash) with ownership checks
+- [x] File-storage integration and security tests (IDOR 404, path traversal, quota)
+- [x] Build, typecheck, lint, Prisma validate and full test suite (42 tests pass)
+- [x] Web file browser and avatar settings UI (tracked under Phase 4; done)
 
-StorageService abstraction and filesystem implementation, validated uploads with
-quota row lock, listing, download with Range support, preview, details, deletion.
+## UI motion and responsiveness (animate skill) [DONE, UI NOT VIEWED IN BROWSER]
 
-## Phase 4 — File Organization [NOT STARTED]
+- [x] Vendor `docs/skills/animate` (SKILL.md, RECIPES.md, LICENSE, README) from emilkowalski/skills
+- [x] Add motion tokens and Tailwind mappings
+- [x] Apply button press, popover and drawer motion per skill
+- [x] Reduced motion keeps opacity transitions, drops movement
+- [x] Responsive pass on auth, dashboard, files, settings, shell and error pages
+- [x] Make the skill and responsive rules mandatory in PRD §16.8, §16.9, §16.12 and design docs
+- [ ] Browser/Playwright check at 375px and desktop, including reduced-motion
 
-Folders (max depth 20), rename, move, favorites, recent, search, sorting, trash,
-restore, permanent deletion, folder cascade rules.
+- [x] Web file browser UI (upload, list, download, preview, delete to Trash) and avatar settings UI
+- [x] Folders (max depth 20), rename, move, favorites, recent, search, sorting, trash, restore, permanent deletion, folder cascade rules
 
-## Phase 5 — Plans and Subscriptions [NOT STARTED]
+## Phase 4 — File Organization (web UI) [COMPLETE]
 
-Plan seed (Free, Starter, Professional, Business), plan listing, subscription
-lifecycle, quota enforcement, upgrade and downgrade rules.
+- [x] File browser: list, search, sort, filter, folder navigation, breadcrumb, pagination
+- [x] File actions: upload, download, preview, rename, move, trash, restore, permanent delete
+- [x] Folders: create, rename, delete (cascade to Trash), folder contents list
+- [x] Favorites and recent files pages, trash page with restore/permanent delete and empty trash
+- [x] Dashboard with storage usage and recent files
+- [x] Avatar settings (upload, preview, remove) and profile storage fields
+- [x] Routes and sidebar entries for My Files, Recent, Favorites, Trash and Settings
+- [x] Docs updated (api.md, design-system.md)
+
+## Phase 5 — Plans and Subscriptions [IN PROGRESS]
+
+- [x] Plan seed (Free, Starter, Professional, Business)
+- [x] GET /plans (list active plans)
+- [x] GET /subscriptions/me (current subscription)
+- [x] Free subscription created on email verification
+- [ ] Plan details, upgrade, downgrade, cancellation
+- [ ] Integration and security tests
 
 ## Phase 6 — Mock Payments [NOT STARTED]
 
@@ -64,13 +108,19 @@ statistics, activity and audit logs.
 
 ## Phase 9 — Quality and Deployment [NOT STARTED]
 
-Vitest/Supertest/Playwright suites, security audit, performance work, background
-jobs, monitoring, backups, deployment configuration and release documentation.
+Playwright suites, security audit, performance work, background jobs (trash
+purge, deleted-account purge, subscription expiry, orphan reconciliation),
+monitoring, backups, deployment configuration and release documentation. Wire
+`npm test` into GitHub Actions.
 
 ## Backlog / technical debt
 
 - Prisma CLI dependency advisories: upgrade to Prisma 7.10+ or 8.x and re-check
   `npm audit` (runtime client is not affected).
-- Add a `/readyz` endpoint that checks database connectivity before deployment.
+- Decide on PRD §17.3 rate-limit baseline for `POST /auth/*` (currently 60
+  general + 10 sensitive instead of 10 for all).
 - Create a GitHub remote and move these phase items into issues; wire CI to run
   lint, typecheck, tests and builds.
+- Rename `docs/CLOUDVAULT_Product Requirements Document (PRD).txt` and
+  `docs/Design.md` to the filenames referenced by AGENTS.md, or update
+  AGENTS.md with approval.

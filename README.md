@@ -5,10 +5,12 @@ Users upload, organise, share and recover files, and can upgrade storage
 capacity through subscription plans priced in Kenyan Shillings (KES).
 
 Version 1.0 scope and rules are defined in `docs/CLOUDVAULT_Product Requirements Document (PRD).txt`.
-Visual requirements are in `docs/Design.md`. Working rules for contributors and
-agents are in `AGENTS.md`.
+Visual and motion requirements are in `docs/Design.md` (see also PRD §16.12 and
+`docs/skills/animate/`). Working rules for contributors and agents are in
+`AGENTS.md`.
 
-**Current state:** Phase 1 (Foundation) only. See `PROGRESS.md`.
+**Current state:** Phases 1–3 complete (foundation, authentication, core file
+storage API). Next: Phase 4. See `PROGRESS.md`.
 
 ## Technology stack
 
@@ -26,6 +28,7 @@ apps/api/          Express API, Prisma schema and migrations
 apps/web/          React client, design tokens and app shell
 packages/shared/   Shared constants, types and Zod schemas (built to CJS + ESM)
 docs/              PRD, design, architecture, API and database documents
+docs/skills/animate/  Vendored animate skill (UI motion and responsiveness rules)
 mockup/            Static HTML design references
 ```
 

@@ -1,641 +1,1127 @@
-<!DOCTYPE html>
+<!doctype html>
 
-<html class="h-full bg-cv-background" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>CloudVault - Account &amp; Profile Settings</title>
-<!-- Google Fonts: Manrope & Inter & JetBrains Mono -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
-<!-- Material Symbols Outlined -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          "colors": {
-            "outline": "#707975",
-            "error": "#ba1a1a",
-            "surface-bright": "#f6fbf5",
-            "on-tertiary": "#ffffff",
-            "surface": "#f6fbf5",
-            "cv-text-inverse": "#FFFFFF",
-            "on-secondary-fixed": "#002111",
-            "primary-fixed": "#b5eedd",
-            "on-primary": "#ffffff",
-            "cv-text-muted": "#737B76",
-            "on-primary-fixed-variant": "#155043",
-            "cv-primary": "#245C4F",
-            "cv-warning": "#A86A00",
-            "cv-background": "#F8F9FA",
-            "inverse-primary": "#99d2c1",
-            "inverse-surface": "#2c322e",
-            "secondary-fixed-dim": "#85d8a6",
-            "cv-danger-subtle": "#F8E7E7",
-            "on-secondary-container": "#177047",
-            "cv-primary-subtle": "#E6EFEC",
-            "cv-info-subtle": "#E6EEF7",
-            "outline-variant": "#bfc9c4",
-            "surface-container-high": "#e5e9e4",
-            "on-surface-variant": "#404945",
-            "surface-dim": "#d7dbd6",
-            "cv-primary-active": "#123630",
-            "cv-text-subtle": "#9AA29D",
-            "secondary-container": "#9df2be",
-            "cv-primary-hover": "#19483D",
-            "cv-text": "#202522",
-            "primary-fixed-dim": "#99d2c1",
-            "on-error": "#ffffff",
-            "on-background": "#181d1a",
-            "cv-success": "#247A50",
-            "tertiary-container": "#245587",
-            "cv-info": "#2A5A8C",
-            "cv-danger": "#C43D3D",
-            "surface-tint": "#31685a",
-            "on-tertiary-container": "#a1caff",
-            "tertiary": "#003e6d",
-            "cv-file-audio": "#7A4BA8",
-            "secondary-fixed": "#a0f4c1",
-            "primary": "#034438",
-            "cv-border": "#E6E9E7",
-            "cv-warning-subtle": "#FBF0DC",
-            "error-container": "#ffdad6",
-            "cv-success-subtle": "#E5F2EB",
-            "cv-primary-subtle-hover": "#D6E5E0",
-            "cv-surface": "#FFFFFF",
-            "surface-container": "#ebefea",
-            "on-secondary-fixed-variant": "#005231",
-            "on-error-container": "#93000a",
-            "cv-danger-hover": "#A83030",
-            "on-tertiary-fixed-variant": "#12497a",
-            "surface-variant": "#dfe4df",
-            "on-surface": "#181d1a",
-            "surface-container-lowest": "#ffffff",
-            "surface-container-low": "#f0f5f0",
-            "secondary": "#0f6c43",
-            "on-primary-container": "#9ad2c2",
-            "on-primary-fixed": "#00201a",
-            "tertiary-fixed": "#d2e4ff",
-            "on-tertiary-fixed": "#001c37",
-            "cv-border-focus": "#245C4F",
-            "primary-container": "#245c4f",
-            "cv-surface-muted": "#F3F5F4",
-            "surface-container-highest": "#dfe4df",
-            "cv-border-strong": "#D2D7D4",
-            "background": "#f6fbf5",
-            "tertiary-fixed-dim": "#a0c9ff",
-            "on-secondary": "#ffffff",
-            "cv-surface-hover": "#F0F2F1",
-            "inverse-on-surface": "#edf2ed"
+<html class="h-full bg-cv-background" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>CloudVault - Account &amp; Profile Settings</title>
+    <!-- Google Fonts: Manrope & Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Material Symbols Outlined -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              outline: "#707975",
+              error: "#ba1a1a",
+              "surface-bright": "#f6fbf5",
+              "on-tertiary": "#ffffff",
+              surface: "#f6fbf5",
+              "cv-text-inverse": "#FFFFFF",
+              "on-secondary-fixed": "#002111",
+              "primary-fixed": "#b5eedd",
+              "on-primary": "#ffffff",
+              "cv-text-muted": "#737B76",
+              "on-primary-fixed-variant": "#155043",
+              "cv-primary": "#245C4F",
+              "cv-warning": "#A86A00",
+              "cv-background": "#F8F9FA",
+              "inverse-primary": "#99d2c1",
+              "inverse-surface": "#2c322e",
+              "secondary-fixed-dim": "#85d8a6",
+              "cv-danger-subtle": "#F8E7E7",
+              "on-secondary-container": "#177047",
+              "cv-primary-subtle": "#E6EFEC",
+              "cv-info-subtle": "#E6EEF7",
+              "outline-variant": "#bfc9c4",
+              "surface-container-high": "#e5e9e4",
+              "on-surface-variant": "#404945",
+              "surface-dim": "#d7dbd6",
+              "cv-primary-active": "#123630",
+              "cv-text-subtle": "#9AA29D",
+              "secondary-container": "#9df2be",
+              "cv-primary-hover": "#19483D",
+              "cv-text": "#202522",
+              "primary-fixed-dim": "#99d2c1",
+              "on-error": "#ffffff",
+              "on-background": "#181d1a",
+              "cv-success": "#247A50",
+              "tertiary-container": "#245587",
+              "cv-info": "#2A5A8C",
+              "cv-danger": "#C43D3D",
+              "surface-tint": "#31685a",
+              "on-tertiary-container": "#a1caff",
+              tertiary: "#003e6d",
+              "cv-file-audio": "#7A4BA8",
+              "secondary-fixed": "#a0f4c1",
+              primary: "#034438",
+              "cv-border": "#E6E9E7",
+              "cv-warning-subtle": "#FBF0DC",
+              "error-container": "#ffdad6",
+              "cv-success-subtle": "#E5F2EB",
+              "cv-primary-subtle-hover": "#D6E5E0",
+              "cv-surface": "#FFFFFF",
+              "surface-container": "#ebefea",
+              "on-secondary-fixed-variant": "#005231",
+              "on-error-container": "#93000a",
+              "cv-danger-hover": "#A83030",
+              "on-tertiary-fixed-variant": "#12497a",
+              "surface-variant": "#dfe4df",
+              "on-surface": "#181d1a",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-low": "#f0f5f0",
+              secondary: "#0f6c43",
+              "on-primary-container": "#9ad2c2",
+              "on-primary-fixed": "#00201a",
+              "tertiary-fixed": "#d2e4ff",
+              "on-tertiary-fixed": "#001c37",
+              "cv-border-focus": "#245C4F",
+              "primary-container": "#245c4f",
+              "cv-surface-muted": "#F3F5F4",
+              "surface-container-highest": "#dfe4df",
+              "cv-border-strong": "#D2D7D4",
+              background: "#f6fbf5",
+              "tertiary-fixed-dim": "#a0c9ff",
+              "on-secondary": "#ffffff",
+              "cv-surface-hover": "#F0F2F1",
+              "inverse-on-surface": "#edf2ed",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "space-sm": "0.5rem",
+              gutter: "1.5rem",
+              margin: "1.5rem",
+              "space-xl": "2rem",
+              "space-lg": "1.5rem",
+              "space-md": "1rem",
+              "space-xs": "0.25rem",
+            },
+            fontFamily: {
+              "body-md": ["Inter", "sans-serif"],
+              "body-sm": ["Inter", "sans-serif"],
+              "headline-sm": ["Manrope", "sans-serif"],
+              "headline-md": ["Manrope", "sans-serif"],
+              "headline-lg": ["Manrope", "sans-serif"],
+              "title-md": ["Manrope", "sans-serif"],
+              "label-xs": ["Inter", "sans-serif"],
+              "label-md": ["Inter", "sans-serif"],
+              "body-lg": ["Inter", "sans-serif"],
+              "headline-xl": ["Manrope", "sans-serif"],
+              "code-md": ["JetBrains Mono", "monospace"],
+              "label-sm": ["Inter", "sans-serif"],
+            },
+            fontSize: {
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "headline-sm": [
+                "20px",
+                { lineHeight: "28px", fontWeight: "600" },
+              ],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "700" },
+              ],
+              "headline-lg": [
+                "30px",
+                { lineHeight: "36px", fontWeight: "700" },
+              ],
+              "title-md": ["18px", { lineHeight: "28px", fontWeight: "600" }],
+              "label-xs": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.04em",
+                  fontWeight: "500",
+                },
+              ],
+              "label-md": ["14px", { lineHeight: "20px", fontWeight: "500" }],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "headline-xl": [
+                "36px",
+                { lineHeight: "44px", fontWeight: "700" },
+              ],
+              "code-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+            },
           },
-          "borderRadius": {
-            "DEFAULT": "0.25rem",
-            "lg": "0.5rem",
-            "xl": "0.75rem",
-            "full": "9999px"
-          },
-          "spacing": {
-            "space-sm": "0.5rem",
-            "gutter": "1.5rem",
-            "margin": "1.5rem",
-            "space-xl": "2rem",
-            "space-lg": "1.5rem",
-            "space-md": "1rem",
-            "space-xs": "0.25rem"
-          },
-          "fontFamily": {
-            "body-md": ["Inter", "sans-serif"],
-            "body-sm": ["Inter", "sans-serif"],
-            "headline-sm": ["Manrope", "sans-serif"],
-            "headline-md": ["Manrope", "sans-serif"],
-            "headline-lg": ["Manrope", "sans-serif"],
-            "title-md": ["Manrope", "sans-serif"],
-            "label-xs": ["Inter", "sans-serif"],
-            "label-md": ["Inter", "sans-serif"],
-            "body-lg": ["Inter", "sans-serif"],
-            "headline-xl": ["Manrope", "sans-serif"],
-            "code-md": ["JetBrains Mono", "monospace"],
-            "label-sm": ["Inter", "sans-serif"]
-          },
-          "fontSize": {
-            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
-            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
-            "headline-lg": ["30px", { "lineHeight": "36px", "fontWeight": "700" }],
-            "title-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
-            "label-xs": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
-            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
-            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
-            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
-            "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
-          }
-        }
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 20;
+        font-size: 20px;
+        line-height: 1;
+        display: inline-block;
       }
-    }
-  </script>
-<style>
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
-      font-size: 20px;
-      line-height: 1;
-      display: inline-block;
-    }
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: #F8F9FA;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #D2D7D4;
-      border-radius: 3px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: #9AA29D;
-    }
-  </style>
-</head>
-<body class="h-full bg-cv-background text-cv-text antialiased selection:bg-cv-primary-subtle selection:text-cv-primary font-body-md text-body-md flex">
-<!-- ==================== SIDE NAVIGATION BAR (SHARED COMPONENT) ==================== -->
-<aside class="fixed top-0 left-0 h-screen w-60 z-30 bg-cv-surface border-r border-cv-border hidden lg:flex flex-col justify-between p-4 select-none">
-<!-- Top Brand & Header Section -->
-<div class="flex flex-col gap-6">
-<div class="flex items-center gap-3 px-2 py-1">
-<div class="w-8 h-8 rounded-lg bg-cv-primary flex items-center justify-center text-cv-text-inverse font-headline-sm text-headline-sm font-bold shadow-sm">
-<span class="material-symbols-outlined text-cv-text-inverse" style="font-variation-settings: 'FILL' 1;">cloud</span>
-</div>
-<div class="flex flex-col">
-<span class="font-headline-sm text-headline-sm font-bold text-cv-text tracking-tight leading-none">CloudVault</span>
-<span class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted mt-1 font-semibold">Enterprise Storage</span>
-</div>
-</div>
-<!-- Main Navigation Tabs -->
-<nav aria-label="Main Navigation" class="flex flex-col gap-1">
-<!-- Tab 1: All Files -->
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-normal font-label-md text-label-md" href="#">
-<span class="material-symbols-outlined text-cv-text-muted">folder</span>
-<span>All Files</span>
-</a>
-<!-- Tab 2: Recent -->
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-normal font-label-md text-label-md" href="#">
-<span class="material-symbols-outlined text-cv-text-muted">schedule</span>
-<span>Recent</span>
-</a>
-<!-- Tab 3: Shared -->
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-normal font-label-md text-label-md" href="#">
-<span class="material-symbols-outlined text-cv-text-muted">group</span>
-<span>Shared</span>
-</a>
-<!-- Tab 4: Starred -->
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-normal font-label-md text-label-md" href="#">
-<span class="material-symbols-outlined text-cv-text-muted">star</span>
-<span>Starred</span>
-</a>
-<!-- Tab 5: Trash -->
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-normal font-label-md text-label-md" href="#">
-<span class="material-symbols-outlined text-cv-text-muted">delete</span>
-<span>Trash</span>
-</a>
-<!-- Tab 6: Settings (ACTIVE) -->
-<a aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-cv-primary-subtle text-cv-primary font-medium font-label-md text-label-md" href="#">
-<span class="material-symbols-outlined text-cv-primary" style="font-variation-settings: 'FILL' 1;">settings</span>
-<span>Settings</span>
-</a>
-</nav>
-</div>
-<!-- Capacity Meter & Footer Section -->
-<div class="flex flex-col gap-4 pt-4 border-t border-cv-border">
-<!-- Storage Quota Gauge -->
-<div class="p-3 bg-cv-surface-muted rounded-lg border border-cv-border">
-<div class="flex items-center justify-between mb-1.5">
-<span class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold">Tenant Storage</span>
-<span class="font-label-xs text-label-xs text-cv-text font-medium">68%</span>
-</div>
-<div class="w-full bg-cv-border-strong rounded-full h-1.5 overflow-hidden">
-<div class="bg-cv-primary h-1.5 rounded-full" style="width: 68.4%"></div>
-</div>
-<p class="font-label-xs text-label-xs text-cv-text-muted mt-2">13.68 TB of 20 TB used</p>
-</div>
-<!-- Footer navigation tabs -->
-<nav aria-label="Secondary Navigation" class="flex flex-col gap-1">
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md" href="#">
-<span class="material-symbols-outlined text-cv-text-muted">description</span>
-<span>Documentation</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md" href="#">
-<span class="material-symbols-outlined text-cv-text-muted">cloud</span>
-<span>Storage Management</span>
-</a>
-</nav>
-<!-- Collapse CTA -->
-<button class="flex items-center justify-between px-3 py-2 text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text rounded-lg transition-colors duration-150 font-label-sm text-label-sm border border-cv-border" type="button">
-<span class="flex items-center gap-2">
-<span class="material-symbols-outlined text-cv-text-muted">chevron_left</span>
-<span>Collapse</span>
-</span>
-<span class="font-code-md text-label-xs text-cv-text-subtle">⌘[</span>
-</button>
-</div>
-</aside>
-<!-- ==================== MAIN WORKSPACE FRAME ==================== -->
-<div class="flex-1 flex flex-col min-w-0 lg:pl-60">
-<!-- ==================== TOP NAVIGATION BAR (SHARED COMPONENT) ==================== -->
-<header class="sticky top-0 z-20 h-14 w-full bg-cv-surface border-b border-cv-border">
-<div class="flex items-center justify-between h-14 px-6 w-full max-w-[1440px] mx-auto">
-<!-- Left: Search Box (on_left per JSON) & Mobile Drawer trigger -->
-<div class="flex items-center gap-4 flex-1 max-w-md">
-<button aria-label="Open Mobile Menu" class="lg:hidden p-1.5 rounded-lg text-cv-text hover:bg-cv-surface-hover" type="button">
-<span class="material-symbols-outlined">menu</span>
-</button>
-<div class="relative w-full">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-cv-text-muted text-lg pointer-events-none">search</span>
-<input class="w-full h-9 pl-9 pr-12 text-sm bg-cv-surface-muted border border-cv-border rounded-lg text-cv-text placeholder-cv-text-muted focus:bg-cv-surface focus:border-cv-border-focus focus:ring-2 focus:ring-cv-primary-subtle transition-all outline-none font-body-sm text-body-sm" placeholder="Search files, signing keys, and audit logs..." type="search"/>
-<div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center">
-<kbd class="px-1.5 py-0.5 font-code-md text-[10px] text-cv-text-muted bg-cv-surface border border-cv-border-strong rounded shadow-sm">⌘K</kbd>
-</div>
-</div>
-</div>
-<!-- Right: Actions, Notifications & Profile Dropdown -->
-<div class="flex items-center gap-3">
-<!-- Primary Upload Action -->
-<button class="hidden sm:inline-flex items-center gap-2 h-9 px-3.5 rounded-lg bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-cv-text-inverse font-label-md text-label-md font-medium transition-colors shadow-sm" type="button">
-<span class="material-symbols-outlined text-sm">upload</span>
-<span>Upload</span>
-</button>
-<div class="h-5 w-px bg-cv-border mx-1 hidden sm:block"></div>
-<!-- Notification Bell with Active Indicator Badge -->
-<button aria-label="View notifications" class="relative p-2 rounded-lg text-cv-text hover:bg-cv-surface-hover transition-colors" type="button">
-<span class="material-symbols-outlined">notifications</span>
-<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-cv-danger rounded-full ring-2 ring-cv-surface"></span>
-</button>
-<!-- User Profile Avatar & Identity Dropdown Trigger -->
-<button aria-label="User profile avatar dropdown trigger" class="flex items-center gap-2 pl-1.5 pr-2 py-1 rounded-lg hover:bg-cv-surface-hover transition-colors group" type="button">
-<div class="relative w-8 h-8 rounded-full bg-cv-primary-subtle border border-cv-border-strong flex items-center justify-center font-headline-sm text-xs font-bold text-cv-primary overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="Close-up professional portrait of Dr. Elena Rostova in a neutral studio environment. She is wearing a dark structured blazer with soft daylight illumination. The atmosphere is sharp, sophisticated, editorial, and aligned with high-security enterprise technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU-wr555zIoFcTNy0bFQz3cs7mTZTSk-yUi8uvAfBOLeSQdREsD-nmtkAv38XWS_MjMTR6C3bE0JWOf4edqEdpIN8h7rRBOSWymetf76FIkwP2EiOyBd1UtxxRtqmykl7WLsJ9b9S5kohwR071ELk6l-RCELfH0EY2R-ENpKr1CT2GHeOEXueV1jsmp0mxiYYHwSood3bSeEptSwbLUjn5EuKwCX21u-l-y3PpvYmR"/>
-</div>
-<div class="hidden md:flex flex-col text-left">
-<span class="font-label-md text-label-md font-medium text-cv-text leading-tight group-hover:text-cv-primary">Dr. Elena Rostova</span>
-<span class="font-label-xs text-label-xs text-cv-text-muted">Enterprise Admin</span>
-</div>
-<span class="material-symbols-outlined text-cv-text-muted group-hover:text-cv-text text-sm">expand_more</span>
-</button>
-</div>
-</div>
-</header>
-<!-- ==================== MAIN WORKSPACE CANVAS ==================== -->
-<main class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 custom-scroll overflow-y-auto">
-<!-- Top Breadcrumb & Page Title Anchor -->
-<div class="mb-6">
-<nav aria-label="Breadcrumb" class="flex items-center gap-2 text-cv-text-muted font-label-sm text-label-sm mb-2">
-<a class="hover:text-cv-text transition-colors" href="#">Settings</a>
-<span class="material-symbols-outlined text-xs">chevron_right</span>
-<span class="text-cv-primary font-medium">Account &amp; Profile</span>
-</nav>
-<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-<div>
-<h1 class="font-headline-lg text-headline-lg text-cv-text tracking-tight font-bold">Account &amp; Profile</h1>
-<p class="font-body-sm text-body-sm text-cv-text-muted mt-1 max-w-3xl">
-              Manage your corporate identity, workspace realm credentials, interface preferences, and cryptographic signing identifiers.
-            </p>
-</div>
-<div class="flex items-center gap-2">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-cv-success-subtle text-cv-success border border-cv-border">
-<span class="w-1.5 h-1.5 rounded-full bg-cv-success"></span>
-              SAML 2.0 Authenticated
-            </span>
-</div>
-</div>
-</div>
-<!-- Settings Horizontal Tab Bar -->
-<div class="border-b border-cv-border mb-8 overflow-x-auto custom-scroll">
-<nav aria-label="Settings Categories" class="flex gap-8 -mb-px">
-<a aria-current="page" class="whitespace-nowrap py-3 px-1 border-b-2 border-cv-primary font-label-md text-label-md font-semibold text-cv-primary flex items-center gap-2" href="#">
-<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">badge</span>
-            General &amp; Profile
+      .custom-scroll::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      .custom-scroll::-webkit-scrollbar-track {
+        background: #f8f9fa;
+      }
+      .custom-scroll::-webkit-scrollbar-thumb {
+        background: #d2d7d4;
+        border-radius: 3px;
+      }
+      .custom-scroll::-webkit-scrollbar-thumb:hover {
+        background: #9aa29d;
+      }
+    </style>
+  </head>
+  <body
+    class="h-full bg-cv-background text-cv-text antialiased selection:bg-cv-primary-subtle selection:text-cv-primary font-body-md text-body-md flex"
+  >
+    <!-- ==================== SIDE NAVIGATION BAR (SHARED COMPONENT) ==================== -->
+    <aside
+      class="fixed top-0 left-0 h-screen w-60 z-30 bg-cv-surface border-r border-cv-border hidden lg:flex flex-col justify-between p-4 select-none"
+    >
+      <!-- Top Brand & Header Section -->
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2 py-1">
+          <div
+            class="w-8 h-8 rounded-lg bg-cv-primary flex items-center justify-center text-cv-text-inverse font-headline-sm text-headline-sm font-bold shadow-sm"
+          >
+            <span
+              class="material-symbols-outlined text-cv-text-inverse"
+              style="font-variation-settings: &quot;FILL&quot; 1"
+              >cloud</span
+            >
+          </div>
+          <div class="flex flex-col">
+            <span
+              class="font-headline-sm text-headline-sm font-bold text-cv-text tracking-tight leading-none"
+              >CloudVault</span
+            >
+            <span
+              class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted mt-1 font-semibold"
+              >Enterprise Storage</span
+            >
+          </div>
+        </div>
+        <!-- Main Navigation Tabs -->
+        <nav aria-label="Main Navigation" class="flex flex-col gap-1">
+          <!-- Tab 1: All Files -->
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-normal font-label-md text-label-md"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-cv-text-muted"
+              >folder</span
+            >
+            <span>All Files</span>
           </a>
-<a class="whitespace-nowrap py-3 px-1 border-b-2 border-transparent font-label-md text-label-md font-normal text-cv-text-muted hover:text-cv-text hover:border-cv-border-strong transition-colors flex items-center gap-2" href="#">
-<span class="material-symbols-outlined text-lg">shield</span>
-            Security &amp; Authentication
+          <!-- Tab 2: Recent -->
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-normal font-label-md text-label-md"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-cv-text-muted"
+              >schedule</span
+            >
+            <span>Recent</span>
           </a>
-<a class="whitespace-nowrap py-3 px-1 border-b-2 border-transparent font-label-md text-label-md font-normal text-cv-text-muted hover:text-cv-text hover:border-cv-border-strong transition-colors flex items-center gap-2" href="#">
-<span class="material-symbols-outlined text-lg">credit_card</span>
-            Subscription &amp; Billing
+          <!-- Tab 3: Shared -->
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-normal font-label-md text-label-md"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-cv-text-muted"
+              >group</span
+            >
+            <span>Shared</span>
           </a>
-<a class="whitespace-nowrap py-3 px-1 border-b-2 border-transparent font-label-md text-label-md font-normal text-cv-text-muted hover:text-cv-text hover:border-cv-border-strong transition-colors flex items-center gap-2" href="#">
-<span class="material-symbols-outlined text-lg">notifications</span>
-            Notifications
+          <!-- Tab 4: Starred -->
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-normal font-label-md text-label-md"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-cv-text-muted"
+              >star</span
+            >
+            <span>Starred</span>
           </a>
-<a class="whitespace-nowrap py-3 px-1 border-b-2 border-transparent font-label-md text-label-md font-normal text-cv-text-muted hover:text-cv-text hover:border-cv-border-strong transition-colors flex items-center gap-2" href="#">
-<span class="material-symbols-outlined text-lg">history</span>
-            Audit Log
+          <!-- Tab 5: Trash -->
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-normal font-label-md text-label-md"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-cv-text-muted"
+              >delete</span
+            >
+            <span>Trash</span>
           </a>
-</nav>
-</div>
-<!-- MAIN CONFIGURATION CONTENT (Bento Structure) -->
-<div class="space-y-8">
-<!-- ==================== SECTION 1: PUBLIC & CORPORATE IDENTITY ==================== -->
-<section class="bg-cv-surface rounded-lg border border-cv-border p-6 shadow-sm">
-<div class="flex items-center justify-between pb-5 border-b border-cv-border mb-6">
-<div>
-<h2 class="font-headline-sm text-headline-sm font-semibold text-cv-text">Public &amp; Corporate Identity</h2>
-<p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">Verified profile details synced with your organization's directory provider.</p>
-</div>
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-cv-primary-subtle text-cv-primary font-label-xs text-label-xs font-semibold tracking-wider uppercase border border-cv-border">
-<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">verified_user</span>
-              Admin Security Clearance
-            </span>
-</div>
-<!-- Avatar & Identity Strip -->
-<div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 p-4 rounded-lg bg-cv-surface-muted border border-cv-border mb-6">
-<div class="relative group">
-<div class="w-20 h-20 rounded-lg overflow-hidden border-2 border-cv-border bg-cv-surface flex items-center justify-center shadow-sm">
-<img class="w-full h-full object-cover" data-alt="High quality editorial headshot photograph of Dr. Elena Rostova in a corporate research laboratory setting with muted teal tones and crisp daylight backlighting. Clean aesthetic matching corporate cryptography interface standards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBssODfGfV0NaSb2UoLlZzN7EbKuNkPUhy48PWoueQd4ZqM8mmjSOJyHb-tt4EY_Hj7I0Bv3UG03QAFFUVr2SYDj0TAVe6vFRc0hSpGR_YGBZW9EMhKsOtDd89otM-AMfnC5euCBuKQ946-GBgpOSDud6keB2B7Dhjo0D82uNggD0n0pG7rTYk0DXMz0mz9u4vXz9I1N_hzKkNP5icDP6a3kq3I0Jxvxb3gOFzkdHxl"/>
-</div>
-<div class="absolute -bottom-1.5 -right-1.5 bg-cv-success text-cv-text-inverse rounded-full p-0.5 ring-2 ring-cv-surface">
-<span class="material-symbols-outlined text-xs block">check</span>
-</div>
-</div>
-<div class="flex-1">
-<h3 class="font-title-md text-title-md font-bold text-cv-text">Dr. Elena Rostova</h3>
-<p class="font-body-sm text-body-sm text-cv-text-muted">Staff Cryptography Lead • Infrastructure Realm Member</p>
-<p class="font-label-xs text-label-xs text-cv-text-subtle mt-1">Image size recommendation: 400×400px. Maximum upload size 2.0 MB (PNG, JPG, WebP).</p>
-</div>
-<div class="flex items-center gap-3 w-full sm:w-auto">
-<button class="h-9 px-3.5 rounded-lg bg-cv-surface hover:bg-cv-surface-hover active:bg-cv-surface-muted text-cv-text font-label-md text-label-md font-medium border border-cv-border-strong transition-colors flex items-center gap-2" type="button">
-<span class="material-symbols-outlined text-sm">photo_camera</span>
-<span>Upload New Avatar</span>
-</button>
-<button class="h-9 px-3 rounded-lg text-cv-danger hover:bg-cv-danger-subtle active:bg-cv-danger-subtle font-label-md text-label-md font-medium transition-colors" type="button">
-<span>Remove</span>
-</button>
-</div>
-</div>
-<!-- Form Grid (Strict 8px rhythm, 6px radius inputs) -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<!-- Full Name -->
-<div>
-<label class="block font-label-md text-label-md font-medium text-cv-text mb-2" for="fullName">
-                Full Name
-              </label>
-<input class="w-full h-10 px-3 bg-cv-surface border border-cv-border rounded-lg text-cv-text font-body-sm text-body-sm focus:border-cv-border-focus focus:ring-2 focus:ring-cv-primary-subtle outline-none transition-colors" id="fullName" type="text" value="Dr. Elena Rostova"/>
-</div>
-<!-- Professional Title / Role -->
-<div>
-<label class="block font-label-md text-label-md font-medium text-cv-text mb-2" for="professionalTitle">
-                Professional Title / Role
-              </label>
-<input class="w-full h-10 px-3 bg-cv-surface border border-cv-border rounded-lg text-cv-text font-body-sm text-body-sm focus:border-cv-border-focus focus:ring-2 focus:ring-cv-primary-subtle outline-none transition-colors" id="professionalTitle" type="text" value="Principal Cryptographic Systems Architect"/>
-</div>
-<!-- Corporate Work Email -->
-<div>
-<label class="block font-label-md text-label-md font-medium text-cv-text mb-2" for="workEmail">
-                Corporate Work Email
-              </label>
-<div class="relative">
-<input class="w-full h-10 pl-3 pr-28 bg-cv-surface border border-cv-border rounded-lg text-cv-text font-body-sm text-body-sm focus:border-cv-border-focus focus:ring-2 focus:ring-cv-primary-subtle outline-none transition-colors" id="workEmail" type="email" value="elena.rostova@partner-org.com"/>
-<div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1 px-2 py-0.5 rounded bg-cv-success-subtle text-cv-success font-label-xs text-label-xs font-semibold">
-<span class="material-symbols-outlined text-xs">verified</span>
-<span>Verified</span>
-</div>
-</div>
-</div>
-<!-- Organization / Tenant Realm (Read-only) -->
-<div>
-<div class="flex items-center justify-between mb-2">
-<label class="block font-label-md text-label-md font-medium text-cv-text" for="tenantRealm">
-                  Organization / Tenant Realm
-                </label>
-<span class="text-xs text-cv-text-muted flex items-center gap-1" title="Managed via Corporate SAML / SCIM">
-<span class="material-symbols-outlined text-xs">lock</span>
-                  Managed via Corporate SAML / SCIM
-                </span>
-</div>
-<div class="relative">
-<input class="w-full h-10 pl-9 pr-3 bg-cv-surface-muted border border-cv-border rounded-lg text-cv-text-muted font-code-md text-sm select-all cursor-not-allowed" id="tenantRealm" readonly="" type="text" value="acme-corp.cloudvault.internal"/>
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-cv-text-subtle text-base">domain</span>
-</div>
-</div>
-<!-- Department / Group (Full span) -->
-<div class="md:col-span-2">
-<label class="block font-label-md text-label-md font-medium text-cv-text mb-2" for="department">
-                Department / Group
-              </label>
-<input class="w-full h-10 px-3 bg-cv-surface border border-cv-border rounded-lg text-cv-text font-body-sm text-body-sm focus:border-cv-border-focus focus:ring-2 focus:ring-cv-primary-subtle outline-none transition-colors" id="department" type="text" value="Distributed Systems &amp; Infrastructure"/>
-</div>
-</div>
-</section>
-<!-- ==================== SECTION 2: CRYPTOGRAPHIC IDENTITY & PUBLIC KEY FINGERPRINT ==================== -->
-<section class="bg-cv-surface rounded-lg border border-cv-border p-6 shadow-sm">
-<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-5 border-b border-cv-border mb-6 gap-3">
-<div>
-<div class="flex items-center gap-2">
-<h2 class="font-headline-sm text-headline-sm font-semibold text-cv-text">Cryptographic Identity &amp; Public Signing Key</h2>
-<span class="material-symbols-outlined text-cv-primary text-base">key</span>
-</div>
-<p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">Used for verifying zero-knowledge chunk signatures and hardware security attestation.</p>
-</div>
-<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-cv-success-subtle text-cv-success font-label-xs text-label-xs font-semibold border border-cv-border">
-<span class="material-symbols-outlined text-xs">memory</span>
-              Hardware HSM Attested
-            </div>
-</div>
-<!-- Key Details Bento Panel -->
-<div class="bg-cv-surface-muted rounded-lg border border-cv-border p-5 space-y-4">
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-<!-- Key ID -->
-<div>
-<span class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold block mb-1">Key Identifier (Hex)</span>
-<div class="flex items-center justify-between p-2.5 bg-cv-surface rounded border border-cv-border">
-<span class="font-code-md text-code-md text-cv-text font-medium select-all">0x8F4D9A12C4B7E091</span>
-<button class="text-cv-text-muted hover:text-cv-primary" title="Copy Key ID" type="button">
-<span class="material-symbols-outlined text-sm">content_copy</span>
-</button>
-</div>
-</div>
-<!-- Key Type & Curve -->
-<div>
-<span class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold block mb-1">Algorithm &amp; Elliptic Curve</span>
-<div class="p-2.5 bg-cv-surface rounded border border-cv-border text-cv-text font-body-sm text-body-sm">
-                  Ed25519 (EdDSA Curve25519)
-                </div>
-</div>
-<!-- Creation / Expiry -->
-<div>
-<span class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold block mb-1">Status &amp; Expiry Date</span>
-<div class="p-2.5 bg-cv-surface rounded border border-cv-border text-cv-text font-body-sm text-body-sm flex items-center justify-between">
-<span>Valid until 2026-11-14</span>
-<span class="text-cv-success font-medium text-xs">Active</span>
-</div>
-</div>
-</div>
-<!-- SHA-256 Fingerprint Block -->
-<div>
-<div class="flex items-center justify-between mb-1.5">
-<span class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold">SHA-256 Public Key Fingerprint</span>
-<button class="text-xs font-label-xs text-cv-primary hover:underline flex items-center gap-1" type="button">
-<span class="material-symbols-outlined text-xs">check_circle</span>
-                  Verify with HSM Node
-                </button>
-</div>
-<div class="p-3 bg-cv-surface rounded border border-cv-border flex items-center justify-between font-code-md text-sm text-cv-text select-all overflow-x-auto">
-<code class="tracking-wider">4A8B 91E2 7C3D 88F0 A123 BC56 EF78 9012 3456 789A</code>
-<button class="text-cv-text-muted hover:text-cv-primary ml-4" title="Copy Fingerprint" type="button">
-<span class="material-symbols-outlined text-sm">copy_all</span>
-</button>
-</div>
-</div>
-<!-- Cryptographic Key Actions -->
-<div class="pt-2 flex flex-wrap items-center gap-3">
-<button class="h-9 px-4 rounded-lg bg-cv-surface hover:bg-cv-surface-hover active:bg-cv-surface-muted text-cv-text font-label-md text-label-md font-medium border border-cv-border-strong transition-colors flex items-center gap-2" type="button">
-<span class="material-symbols-outlined text-sm">file_download</span>
-<span>Export Public Key (.asc)</span>
-</button>
-<button class="h-9 px-4 rounded-lg bg-cv-surface hover:bg-cv-surface-hover active:bg-cv-surface-muted text-cv-text font-label-md text-label-md font-medium border border-cv-border-strong transition-colors flex items-center gap-2" type="button">
-<span class="material-symbols-outlined text-sm">cached</span>
-<span>Rotate Keypair</span>
-</button>
-<a class="font-label-sm text-label-sm text-cv-primary hover:underline ml-auto flex items-center gap-1" href="#">
-<span class="material-symbols-outlined text-sm">open_in_new</span>
-<span>View FIPS 140-3 Cryptographic Module Specs</span>
-</a>
-</div>
-</div>
-</section>
-<!-- ==================== SECTION 3: INTERFACE & REGIONAL PREFERENCES ==================== -->
-<section class="bg-cv-surface rounded-lg border border-cv-border p-6 shadow-sm">
-<div class="pb-5 border-b border-cv-border mb-6">
-<h2 class="font-headline-sm text-headline-sm font-semibold text-cv-text">Interface &amp; Regional Preferences</h2>
-<p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">Customize file browser data presentation, timestamp notation, and system density.</p>
-</div>
-<div class="space-y-6">
-<!-- Row 1: Timezone & Date Format -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<div>
-<label class="block font-label-md text-label-md font-medium text-cv-text mb-2" for="prefTimezone">
-                  System Timezone
-                </label>
-<div class="relative">
-<select class="w-full h-10 pl-3 pr-10 bg-cv-surface border border-cv-border rounded-lg text-cv-text font-body-sm text-body-sm focus:border-cv-border-focus focus:ring-2 focus:ring-cv-primary-subtle outline-none transition-colors appearance-none" id="prefTimezone">
-<option selected="">UTC-07:00 (Pacific Time - US &amp; Canada)</option>
-<option>UTC+00:00 (Greenwich Mean Time - London)</option>
-<option>UTC+01:00 (Central European Time - Berlin, Zurich)</option>
-<option>UTC+08:00 (Singapore, Hong Kong)</option>
-</select>
-<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-cv-text-muted pointer-events-none text-base">expand_more</span>
-</div>
-</div>
-<div>
-<label class="block font-label-md text-label-md font-medium text-cv-text mb-2" for="prefDateFormat">
-                  Date &amp; Timestamp Format
-                </label>
-<div class="relative">
-<select class="w-full h-10 pl-3 pr-10 bg-cv-surface border border-cv-border rounded-lg text-cv-text font-body-sm text-body-sm focus:border-cv-border-focus focus:ring-2 focus:ring-cv-primary-subtle outline-none transition-colors appearance-none font-code-md text-xs" id="prefDateFormat">
-<option selected="">YYYY-MM-DD HH:mm:ss (ISO 8601)</option>
-<option>DD/MM/YYYY HH:mm:ss (European Standard)</option>
-<option>MM/DD/YYYY hh:mm:ss A (US 12-Hour)</option>
-</select>
-<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-cv-text-muted pointer-events-none text-base">expand_more</span>
-</div>
-</div>
-</div>
-<!-- Row 2: Default Hash Algorithm & Telemetry Toggle -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-<div>
-<label class="block font-label-md text-label-md font-medium text-cv-text mb-2" for="hashAlgorithm">
-                  Default Hash Algorithm Display
-                </label>
-<div class="relative">
-<select class="w-full h-10 pl-3 pr-10 bg-cv-surface border border-cv-border rounded-lg text-cv-text font-body-sm text-body-sm focus:border-cv-border-focus focus:ring-2 focus:ring-cv-primary-subtle outline-none transition-colors appearance-none" id="hashAlgorithm">
-<option selected="">SHA-256 (Standard FIPS 180-4)</option>
-<option>BLAKE3 (High-Throughput Parallel)</option>
-<option>SHA-512 (Extended Security)</option>
-</select>
-<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-cv-text-muted pointer-events-none text-base">expand_more</span>
-</div>
-</div>
-<!-- Default File View (Radio Selector) -->
-<div>
-<label class="block font-label-md text-label-md font-medium text-cv-text mb-2">
-                  Default Workspace Layout View
-                </label>
-<div class="grid grid-cols-2 gap-3">
-<label class="flex items-center gap-3 p-2.5 rounded-lg border-2 border-cv-primary bg-cv-primary-subtle/30 cursor-pointer">
-<input checked="" class="w-4 h-4 text-cv-primary focus:ring-cv-primary border-cv-border-strong" name="defaultView" type="radio" value="table"/>
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-cv-primary text-base">table_rows</span>
-<span class="font-label-md text-label-md text-cv-text font-medium">Table View</span>
-</div>
-</label>
-<label class="flex items-center gap-3 p-2.5 rounded-lg border border-cv-border hover:bg-cv-surface-hover cursor-pointer transition-colors">
-<input class="w-4 h-4 text-cv-primary focus:ring-cv-primary border-cv-border-strong" name="defaultView" type="radio" value="grid"/>
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-cv-text-muted text-base">grid_view</span>
-<span class="font-label-md text-label-md text-cv-text">Grid View</span>
-</div>
-</label>
-</div>
-</div>
-</div>
-<!-- Telemetry Density Toggle Switch -->
-<div class="p-4 bg-cv-surface-muted rounded-lg border border-cv-border flex items-center justify-between">
-<div>
-<span class="font-label-md text-label-md font-semibold text-cv-text block">Compact Utility Density</span>
-<span class="font-body-sm text-body-sm text-cv-text-muted">Renders tighter data rows and maximized table cells for large catalog manipulation.</span>
-</div>
-<label class="relative inline-flex items-center cursor-pointer">
-<input checked="" class="sr-only peer" type="checkbox"/>
-<div class="w-11 h-6 bg-cv-border-strong peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-cv-primary-subtle rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-cv-border-strong after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cv-primary"></div>
-</label>
-</div>
-</div>
-</section>
-<!-- ==================== DANGER ZONE SECTION ==================== -->
-<section class="bg-cv-surface rounded-lg border border-cv-danger/40 p-6 shadow-sm">
-<div class="flex items-start gap-4">
-<div class="p-2.5 rounded-lg bg-cv-danger-subtle text-cv-danger flex-shrink-0">
-<span class="material-symbols-outlined text-xl">warning</span>
-</div>
-<div class="flex-1">
-<h3 class="font-headline-sm text-headline-sm font-bold text-cv-danger">Deactivate Account &amp; Archive Identity</h3>
-<p class="font-body-sm text-body-sm text-cv-text-muted mt-1 max-w-2xl leading-relaxed">
-                Deactivating locks all client-side decryption keys associated with your user identity across all tenant nodes. Your uploaded vaults will remain immutable under the organization retention policy, but you will instantly forfeit zero-knowledge decryption capability.
-              </p>
-<div class="mt-4 flex flex-wrap items-center gap-4">
-<button class="h-10 px-4 rounded-lg bg-transparent text-cv-danger hover:bg-cv-danger-subtle active:bg-cv-danger-subtle border border-cv-danger font-label-md text-label-md font-semibold transition-colors flex items-center gap-2" type="button">
-<span class="material-symbols-outlined text-sm">no_accounts</span>
-<span>Deactivate Account</span>
-</button>
-<span class="font-label-xs text-label-xs text-cv-text-subtle">
-                  Requires confirmation with organization primary hardware token.
-                </span>
-</div>
-</div>
-</div>
-</section>
-<!-- ==================== FOOTER ACTION BAR ==================== -->
-<div class="sticky bottom-4 z-10 bg-cv-surface/95 backdrop-blur-sm rounded-lg border border-cv-border-strong p-4 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
-<div class="flex items-center gap-2 text-cv-text-muted font-body-sm text-body-sm">
-<span class="material-symbols-outlined text-cv-primary text-base">cloud_done</span>
-<span>You have unsaved changes in Interface &amp; Regional Preferences.</span>
-</div>
-<div class="flex items-center gap-3 w-full sm:w-auto justify-end">
-<button class="h-10 px-4 rounded-lg bg-cv-surface hover:bg-cv-surface-hover text-cv-text font-label-md text-label-md font-medium border border-cv-border-strong transition-colors" type="button">
-              Discard Unsaved Changes
+          <!-- Tab 6: Settings (ACTIVE) -->
+          <a
+            aria-current="page"
+            class="flex items-center gap-3 px-3 py-2 rounded-lg bg-cv-primary-subtle text-cv-primary font-medium font-label-md text-label-md"
+            href="#"
+          >
+            <span
+              class="material-symbols-outlined text-cv-primary"
+              style="font-variation-settings: &quot;FILL&quot; 1"
+              >settings</span
+            >
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+      <!-- Capacity Meter & Footer Section -->
+      <div class="flex flex-col gap-4 pt-4 border-t border-cv-border">
+        <!-- Storage Quota Gauge -->
+        <div class="p-3 bg-cv-surface-muted rounded-lg border border-cv-border">
+          <div class="flex items-center justify-between mb-1.5">
+            <span
+              class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold"
+              >Tenant Storage</span
+            >
+            <span class="font-label-xs text-label-xs text-cv-text font-medium"
+              >68%</span
+            >
+          </div>
+          <div
+            class="w-full bg-cv-border-strong rounded-full h-1.5 overflow-hidden"
+          >
+            <div
+              class="bg-cv-primary h-1.5 rounded-full"
+              style="width: 68.4%"
+            ></div>
+          </div>
+          <p class="font-label-xs text-label-xs text-cv-text-muted mt-2">
+            13.68 TB of 20 TB used
+          </p>
+        </div>
+        <!-- Footer navigation tabs -->
+        <nav aria-label="Secondary Navigation" class="flex flex-col gap-1">
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-cv-text-muted"
+              >description</span
+            >
+            <span>Documentation</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150 font-label-md text-label-md"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-cv-text-muted"
+              >cloud</span
+            >
+            <span>Storage Management</span>
+          </a>
+        </nav>
+        <!-- Collapse CTA -->
+        <button
+          class="flex items-center justify-between px-3 py-2 text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text rounded-lg transition-colors duration-150 font-label-sm text-label-sm border border-cv-border"
+          type="button"
+        >
+          <span class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-cv-text-muted"
+              >chevron_left</span
+            >
+            <span>Collapse</span>
+          </span>
+          <span class="font-code-md text-label-xs text-cv-text-subtle">⌘[</span>
+        </button>
+      </div>
+    </aside>
+    <!-- ==================== MAIN WORKSPACE FRAME ==================== -->
+    <div class="flex-1 flex flex-col min-w-0 lg:pl-60">
+      <!-- ==================== TOP NAVIGATION BAR (SHARED COMPONENT) ==================== -->
+      <header
+        class="sticky top-0 z-20 h-14 w-full bg-cv-surface border-b border-cv-border"
+      >
+        <div
+          class="flex items-center justify-between h-14 px-6 w-full max-w-[1440px] mx-auto"
+        >
+          <!-- Left: Search Box (on_left per JSON) & Mobile Drawer trigger -->
+          <div class="flex items-center gap-4 flex-1 max-w-md">
+            <button
+              aria-label="Open Mobile Menu"
+              class="lg:hidden p-1.5 rounded-lg text-cv-text hover:bg-cv-surface-hover"
+              type="button"
+            >
+              <span class="material-symbols-outlined">menu</span>
             </button>
-<button class="h-10 px-6 rounded-lg bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-cv-text-inverse font-label-md text-label-md font-semibold transition-colors shadow-sm flex items-center gap-2" type="button">
-<span class="material-symbols-outlined text-sm">save</span>
-<span>Save Changes</span>
-</button>
-</div>
-</div>
-</div>
-</main>
-</div>
-</body></html>
+            <div class="relative w-full">
+              <span
+                class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-cv-text-muted text-lg pointer-events-none"
+                >search</span
+              >
+              <input
+                class="w-full h-9 pl-9 pr-12 text-sm bg-cv-surface-muted border border-cv-border rounded-lg text-cv-text placeholder-cv-text-muted focus:bg-cv-surface focus:border-cv-border-focus focus:ring-2 focus:ring-cv-primary-subtle transition-all outline-none font-body-sm text-body-sm"
+                placeholder="Search files, signing keys, and audit logs..."
+                type="search"
+              />
+              <div
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center"
+              >
+                <kbd
+                  class="px-1.5 py-0.5 font-code-md text-[10px] text-cv-text-muted bg-cv-surface border border-cv-border-strong rounded shadow-sm"
+                  >⌘K</kbd
+                >
+              </div>
+            </div>
+          </div>
+          <!-- Right: Actions, Notifications & Profile Dropdown -->
+          <div class="flex items-center gap-3">
+            <!-- Primary Upload Action -->
+            <button
+              class="hidden sm:inline-flex items-center gap-2 h-9 px-3.5 rounded-lg bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-cv-text-inverse font-label-md text-label-md font-medium transition-colors shadow-sm"
+              type="button"
+            >
+              <span class="material-symbols-outlined text-sm">upload</span>
+              <span>Upload</span>
+            </button>
+            <div class="h-5 w-px bg-cv-border mx-1 hidden sm:block"></div>
+            <!-- Notification Bell with Active Indicator Badge -->
+            <button
+              aria-label="View notifications"
+              class="relative p-2 rounded-lg text-cv-text hover:bg-cv-surface-hover transition-colors"
+              type="button"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+              <span
+                class="absolute top-1.5 right-1.5 w-2 h-2 bg-cv-danger rounded-full ring-2 ring-cv-surface"
+              ></span>
+            </button>
+            <!-- User Profile Avatar & Identity Dropdown Trigger -->
+            <button
+              aria-label="User profile avatar dropdown trigger"
+              class="flex items-center gap-2 pl-1.5 pr-2 py-1 rounded-lg hover:bg-cv-surface-hover transition-colors group"
+              type="button"
+            >
+              <div
+                class="relative w-8 h-8 rounded-full bg-cv-primary-subtle border border-cv-border-strong flex items-center justify-center font-headline-sm text-xs font-bold text-cv-primary overflow-hidden"
+              >
+                <img
+                  class="w-full h-full object-cover"
+                  data-alt="Close-up professional portrait of Dr. Elena Rostova in a neutral studio environment. She is wearing a dark structured blazer with soft daylight illumination. The atmosphere is sharp, sophisticated, editorial, and aligned with high-security enterprise technology."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU-wr555zIoFcTNy0bFQz3cs7mTZTSk-yUi8uvAfBOLeSQdREsD-nmtkAv38XWS_MjMTR6C3bE0JWOf4edqEdpIN8h7rRBOSWymetf76FIkwP2EiOyBd1UtxxRtqmykl7WLsJ9b9S5kohwR071ELk6l-RCELfH0EY2R-ENpKr1CT2GHeOEXueV1jsmp0mxiYYHwSood3bSeEptSwbLUjn5EuKwCX21u-l-y3PpvYmR"
+                />
+              </div>
+              <div class="hidden md:flex flex-col text-left">
+                <span
+                  class="font-label-md text-label-md font-medium text-cv-text leading-tight group-hover:text-cv-primary"
+                  >Dr. Elena Rostova</span
+                >
+                <span class="font-label-xs text-label-xs text-cv-text-muted"
+                  >Enterprise Admin</span
+                >
+              </div>
+              <span
+                class="material-symbols-outlined text-cv-text-muted group-hover:text-cv-text text-sm"
+                >expand_more</span
+              >
+            </button>
+          </div>
+        </div>
+      </header>
+      <!-- ==================== MAIN WORKSPACE CANVAS ==================== -->
+      <main
+        class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 custom-scroll overflow-y-auto"
+      >
+        <!-- Top Breadcrumb & Page Title Anchor -->
+        <div class="mb-6">
+          <nav
+            aria-label="Breadcrumb"
+            class="flex items-center gap-2 text-cv-text-muted font-label-sm text-label-sm mb-2"
+          >
+            <a class="hover:text-cv-text transition-colors" href="#"
+              >Settings</a
+            >
+            <span class="material-symbols-outlined text-xs">chevron_right</span>
+            <span class="text-cv-primary font-medium"
+              >Account &amp; Profile</span
+            >
+          </nav>
+          <div
+            class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+          >
+            <div>
+              <h1
+                class="font-headline-lg text-headline-lg text-cv-text tracking-tight font-bold"
+              >
+                Account &amp; Profile
+              </h1>
+              <p
+                class="font-body-sm text-body-sm text-cv-text-muted mt-1 max-w-3xl"
+              >
+                Manage your corporate identity, workspace realm credentials,
+                interface preferences, and cryptographic signing identifiers.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-cv-success-subtle text-cv-success border border-cv-border"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-cv-success"></span>
+                SAML 2.0 Authenticated
+              </span>
+            </div>
+          </div>
+        </div>
+        <!-- Settings Horizontal Tab Bar -->
+        <div
+          class="border-b border-cv-border mb-8 overflow-x-auto custom-scroll"
+        >
+          <nav aria-label="Settings Categories" class="flex gap-8 -mb-px">
+            <a
+              aria-current="page"
+              class="whitespace-nowrap py-3 px-1 border-b-2 border-cv-primary font-label-md text-label-md font-semibold text-cv-primary flex items-center gap-2"
+              href="#"
+            >
+              <span
+                class="material-symbols-outlined text-lg"
+                style="font-variation-settings: &quot;FILL&quot; 1"
+                >badge</span
+              >
+              General &amp; Profile
+            </a>
+            <a
+              class="whitespace-nowrap py-3 px-1 border-b-2 border-transparent font-label-md text-label-md font-normal text-cv-text-muted hover:text-cv-text hover:border-cv-border-strong transition-colors flex items-center gap-2"
+              href="#"
+            >
+              <span class="material-symbols-outlined text-lg">shield</span>
+              Security &amp; Authentication
+            </a>
+            <a
+              class="whitespace-nowrap py-3 px-1 border-b-2 border-transparent font-label-md text-label-md font-normal text-cv-text-muted hover:text-cv-text hover:border-cv-border-strong transition-colors flex items-center gap-2"
+              href="#"
+            >
+              <span class="material-symbols-outlined text-lg">credit_card</span>
+              Subscription &amp; Billing
+            </a>
+            <a
+              class="whitespace-nowrap py-3 px-1 border-b-2 border-transparent font-label-md text-label-md font-normal text-cv-text-muted hover:text-cv-text hover:border-cv-border-strong transition-colors flex items-center gap-2"
+              href="#"
+            >
+              <span class="material-symbols-outlined text-lg"
+                >notifications</span
+              >
+              Notifications
+            </a>
+            <a
+              class="whitespace-nowrap py-3 px-1 border-b-2 border-transparent font-label-md text-label-md font-normal text-cv-text-muted hover:text-cv-text hover:border-cv-border-strong transition-colors flex items-center gap-2"
+              href="#"
+            >
+              <span class="material-symbols-outlined text-lg">history</span>
+              Audit Log
+            </a>
+          </nav>
+        </div>
+        <!-- MAIN CONFIGURATION CONTENT (Bento Structure) -->
+        <div class="space-y-8">
+          <!-- ==================== SECTION 1: PUBLIC & CORPORATE IDENTITY ==================== -->
+          <section
+            class="bg-cv-surface rounded-lg border border-cv-border p-6 shadow-sm"
+          >
+            <div
+              class="flex items-center justify-between pb-5 border-b border-cv-border mb-6"
+            >
+              <div>
+                <h2
+                  class="font-headline-sm text-headline-sm font-semibold text-cv-text"
+                >
+                  Public &amp; Corporate Identity
+                </h2>
+                <p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">
+                  Verified profile details synced with your organization's
+                  directory provider.
+                </p>
+              </div>
+              <span
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-cv-primary-subtle text-cv-primary font-label-xs text-label-xs font-semibold tracking-wider uppercase border border-cv-border"
+              >
+                <span
+                  class="material-symbols-outlined text-xs"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >verified_user</span
+                >
+                Admin Security Clearance
+              </span>
+            </div>
+            <!-- Avatar & Identity Strip -->
+            <div
+              class="flex flex-col sm:flex-row items-start sm:items-center gap-6 p-4 rounded-lg bg-cv-surface-muted border border-cv-border mb-6"
+            >
+              <div class="relative group">
+                <div
+                  class="w-20 h-20 rounded-lg overflow-hidden border-2 border-cv-border bg-cv-surface flex items-center justify-center shadow-sm"
+                >
+                  <img
+                    class="w-full h-full object-cover"
+                    data-alt="High quality editorial headshot photograph of Dr. Elena Rostova in a corporate research laboratory setting with muted teal tones and crisp daylight backlighting. Clean aesthetic matching corporate cryptography interface standards."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBssODfGfV0NaSb2UoLlZzN7EbKuNkPUhy48PWoueQd4ZqM8mmjSOJyHb-tt4EY_Hj7I0Bv3UG03QAFFUVr2SYDj0TAVe6vFRc0hSpGR_YGBZW9EMhKsOtDd89otM-AMfnC5euCBuKQ946-GBgpOSDud6keB2B7Dhjo0D82uNggD0n0pG7rTYk0DXMz0mz9u4vXz9I1N_hzKkNP5icDP6a3kq3I0Jxvxb3gOFzkdHxl"
+                  />
+                </div>
+                <div
+                  class="absolute -bottom-1.5 -right-1.5 bg-cv-success text-cv-text-inverse rounded-full p-0.5 ring-2 ring-cv-surface"
+                >
+                  <span class="material-symbols-outlined text-xs block"
+                    >check</span
+                  >
+                </div>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-title-md text-title-md font-bold text-cv-text">
+                  Dr. Elena Rostova
+                </h3>
+                <p class="font-body-sm text-body-sm text-cv-text-muted">
+                  Staff Cryptography Lead • Infrastructure Realm Member
+                </p>
+                <p class="font-label-xs text-label-xs text-cv-text-subtle mt-1">
+                  Image size recommendation: 400×400px. Maximum upload size 2.0
+                  MB (PNG, JPG, WebP).
+                </p>
+              </div>
+              <div class="flex items-center gap-3 w-full sm:w-auto">
+                <button
+                  class="h-9 px-3.5 rounded-lg bg-cv-surface hover:bg-cv-surface-hover active:bg-cv-surface-muted text-cv-text font-label-md text-label-md font-medium border border-cv-border-strong transition-colors flex items-center gap-2"
+                  type="button"
+                >
+                  <span class="material-symbols-outlined text-sm"
+                    >photo_camera</span
+                  >
+                  <span>Upload New Avatar</span>
+                </button>
+                <button
+                  class="h-9 px-3 rounded-lg text-cv-danger hover:bg-cv-danger-subtle active:bg-cv-danger-subtle font-label-md text-label-md font-medium transition-colors"
+                  type="button"
+                >
+                  <span>Remove</span>
+                </button>
+              </div>
+            </div>
+            <!-- Form Grid (Strict 8px rhythm, 6px radius inputs) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Full Name -->
+              <div>
+                <label
+                  class="block font-label-md text-label-md font-medium text-cv-text mb-2"
+                  for="fullName"
+                >
+                  Full Name
+                </label>
+                <input
+                  class="w-full h-10 px-3 bg-cv-surface border border-cv-border rounded-lg text-cv-text font-body-sm text-body-sm focus:border-cv-border-focus focus:ring-2 focus:ring-cv-primary-subtle outline-none transition-colors"
+                  id="fullName"
+                  type="text"
+                  value="Dr. Elena Rostova"
+                />
+              </div>
+              <!-- Professional Title / Role -->
+              <div>
+                <label
+                  class="block font-label-md text-label-md font-medium text-cv-text mb-2"
+                  for="professionalTitle"
+                >
+                  Professional Title / Role
+                </label>
+                <input
+                  class="w-full h-10 px-3 bg-cv-surface border border-cv-border rounded-lg text-cv-text font-body-sm text-body-sm focus:border-cv-border-focus focus:ring-2 focus:ring-cv-primary-subtle outline-none transition-colors"
+                  id="professionalTitle"
+                  type="text"
+                  value="Principal Cryptographic Systems Architect"
+                />
+              </div>
+              <!-- Corporate Work Email -->
+              <div>
+                <label
+                  class="block font-label-md text-label-md font-medium text-cv-text mb-2"
+                  for="workEmail"
+                >
+                  Corporate Work Email
+                </label>
+                <div class="relative">
+                  <input
+                    class="w-full h-10 pl-3 pr-28 bg-cv-surface border border-cv-border rounded-lg text-cv-text font-body-sm text-body-sm focus:border-cv-border-focus focus:ring-2 focus:ring-cv-primary-subtle outline-none transition-colors"
+                    id="workEmail"
+                    type="email"
+                    value="elena.rostova@partner-org.com"
+                  />
+                  <div
+                    class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1 px-2 py-0.5 rounded bg-cv-success-subtle text-cv-success font-label-xs text-label-xs font-semibold"
+                  >
+                    <span class="material-symbols-outlined text-xs"
+                      >verified</span
+                    >
+                    <span>Verified</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Organization / Tenant Realm (Read-only) -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label
+                    class="block font-label-md text-label-md font-medium text-cv-text"
+                    for="tenantRealm"
+                  >
+                    Organization / Tenant Realm
+                  </label>
+                  <span
+                    class="text-xs text-cv-text-muted flex items-center gap-1"
+                    title="Managed via Corporate SAML / SCIM"
+                  >
+                    <span class="material-symbols-outlined text-xs">lock</span>
+                    Managed via Corporate SAML / SCIM
+                  </span>
+                </div>
+                <div class="relative">
+                  <input
+                    class="w-full h-10 pl-9 pr-3 bg-cv-surface-muted border border-cv-border rounded-lg text-cv-text-muted font-code-md text-sm select-all cursor-not-allowed"
+                    id="tenantRealm"
+                    readonly=""
+                    type="text"
+                    value="acme-corp.cloudvault.internal"
+                  />
+                  <span
+                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-cv-text-subtle text-base"
+                    >domain</span
+                  >
+                </div>
+              </div>
+              <!-- Department / Group (Full span) -->
+              <div class="md:col-span-2">
+                <label
+                  class="block font-label-md text-label-md font-medium text-cv-text mb-2"
+                  for="department"
+                >
+                  Department / Group
+                </label>
+                <input
+                  class="w-full h-10 px-3 bg-cv-surface border border-cv-border rounded-lg text-cv-text font-body-sm text-body-sm focus:border-cv-border-focus focus:ring-2 focus:ring-cv-primary-subtle outline-none transition-colors"
+                  id="department"
+                  type="text"
+                  value="Distributed Systems &amp; Infrastructure"
+                />
+              </div>
+            </div>
+          </section>
+          <!-- ==================== SECTION 2: CRYPTOGRAPHIC IDENTITY & PUBLIC KEY FINGERPRINT ==================== -->
+          <section
+            class="bg-cv-surface rounded-lg border border-cv-border p-6 shadow-sm"
+          >
+            <div
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-5 border-b border-cv-border mb-6 gap-3"
+            >
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2
+                    class="font-headline-sm text-headline-sm font-semibold text-cv-text"
+                  >
+                    Cryptographic Identity &amp; Public Signing Key
+                  </h2>
+                  <span
+                    class="material-symbols-outlined text-cv-primary text-base"
+                    >key</span
+                  >
+                </div>
+                <p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">
+                  Used for verifying zero-knowledge chunk signatures and
+                  hardware security attestation.
+                </p>
+              </div>
+              <div
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-cv-success-subtle text-cv-success font-label-xs text-label-xs font-semibold border border-cv-border"
+              >
+                <span class="material-symbols-outlined text-xs">memory</span>
+                Hardware HSM Attested
+              </div>
+            </div>
+            <!-- Key Details Bento Panel -->
+            <div
+              class="bg-cv-surface-muted rounded-lg border border-cv-border p-5 space-y-4"
+            >
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Key ID -->
+                <div>
+                  <span
+                    class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold block mb-1"
+                    >Key Identifier (Hex)</span
+                  >
+                  <div
+                    class="flex items-center justify-between p-2.5 bg-cv-surface rounded border border-cv-border"
+                  >
+                    <span
+                      class="font-code-md text-code-md text-cv-text font-medium select-all"
+                      >0x8F4D9A12C4B7E091</span
+                    >
+                    <button
+                      class="text-cv-text-muted hover:text-cv-primary"
+                      title="Copy Key ID"
+                      type="button"
+                    >
+                      <span class="material-symbols-outlined text-sm"
+                        >content_copy</span
+                      >
+                    </button>
+                  </div>
+                </div>
+                <!-- Key Type & Curve -->
+                <div>
+                  <span
+                    class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold block mb-1"
+                    >Algorithm &amp; Elliptic Curve</span
+                  >
+                  <div
+                    class="p-2.5 bg-cv-surface rounded border border-cv-border text-cv-text font-body-sm text-body-sm"
+                  >
+                    Ed25519 (EdDSA Curve25519)
+                  </div>
+                </div>
+                <!-- Creation / Expiry -->
+                <div>
+                  <span
+                    class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold block mb-1"
+                    >Status &amp; Expiry Date</span
+                  >
+                  <div
+                    class="p-2.5 bg-cv-surface rounded border border-cv-border text-cv-text font-body-sm text-body-sm flex items-center justify-between"
+                  >
+                    <span>Valid until 2026-11-14</span>
+                    <span class="text-cv-success font-medium text-xs"
+                      >Active</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- SHA-256 Fingerprint Block -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span
+                    class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold"
+                    >SHA-256 Public Key Fingerprint</span
+                  >
+                  <button
+                    class="text-xs font-label-xs text-cv-primary hover:underline flex items-center gap-1"
+                    type="button"
+                  >
+                    <span class="material-symbols-outlined text-xs"
+                      >check_circle</span
+                    >
+                    Verify with HSM Node
+                  </button>
+                </div>
+                <div
+                  class="p-3 bg-cv-surface rounded border border-cv-border flex items-center justify-between font-code-md text-sm text-cv-text select-all overflow-x-auto"
+                >
+                  <code class="tracking-wider"
+                    >4A8B 91E2 7C3D 88F0 A123 BC56 EF78 9012 3456 789A</code
+                  >
+                  <button
+                    class="text-cv-text-muted hover:text-cv-primary ml-4"
+                    title="Copy Fingerprint"
+                    type="button"
+                  >
+                    <span class="material-symbols-outlined text-sm"
+                      >copy_all</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <!-- Cryptographic Key Actions -->
+              <div class="pt-2 flex flex-wrap items-center gap-3">
+                <button
+                  class="h-9 px-4 rounded-lg bg-cv-surface hover:bg-cv-surface-hover active:bg-cv-surface-muted text-cv-text font-label-md text-label-md font-medium border border-cv-border-strong transition-colors flex items-center gap-2"
+                  type="button"
+                >
+                  <span class="material-symbols-outlined text-sm"
+                    >file_download</span
+                  >
+                  <span>Export Public Key (.asc)</span>
+                </button>
+                <button
+                  class="h-9 px-4 rounded-lg bg-cv-surface hover:bg-cv-surface-hover active:bg-cv-surface-muted text-cv-text font-label-md text-label-md font-medium border border-cv-border-strong transition-colors flex items-center gap-2"
+                  type="button"
+                >
+                  <span class="material-symbols-outlined text-sm">cached</span>
+                  <span>Rotate Keypair</span>
+                </button>
+                <a
+                  class="font-label-sm text-label-sm text-cv-primary hover:underline ml-auto flex items-center gap-1"
+                  href="#"
+                >
+                  <span class="material-symbols-outlined text-sm"
+                    >open_in_new</span
+                  >
+                  <span>View FIPS 140-3 Cryptographic Module Specs</span>
+                </a>
+              </div>
+            </div>
+          </section>
+          <!-- ==================== SECTION 3: INTERFACE & REGIONAL PREFERENCES ==================== -->
+          <section
+            class="bg-cv-surface rounded-lg border border-cv-border p-6 shadow-sm"
+          >
+            <div class="pb-5 border-b border-cv-border mb-6">
+              <h2
+                class="font-headline-sm text-headline-sm font-semibold text-cv-text"
+              >
+                Interface &amp; Regional Preferences
+              </h2>
+              <p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">
+                Customize file browser data presentation, timestamp notation,
+                and system density.
+              </p>
+            </div>
+            <div class="space-y-6">
+              <!-- Row 1: Timezone & Date Format -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label
+                    class="block font-label-md text-label-md font-medium text-cv-text mb-2"
+                    for="prefTimezone"
+                  >
+                    System Timezone
+                  </label>
+                  <div class="relative">
+                    <select
+                      class="w-full h-10 pl-3 pr-10 bg-cv-surface border border-cv-border rounded-lg text-cv-text font-body-sm text-body-sm focus:border-cv-border-focus focus:ring-2 focus:ring-cv-primary-subtle outline-none transition-colors appearance-none"
+                      id="prefTimezone"
+                    >
+                      <option selected="">
+                        UTC-07:00 (Pacific Time - US &amp; Canada)
+                      </option>
+                      <option>UTC+00:00 (Greenwich Mean Time - London)</option>
+                      <option>
+                        UTC+01:00 (Central European Time - Berlin, Zurich)
+                      </option>
+                      <option>UTC+08:00 (Singapore, Hong Kong)</option>
+                    </select>
+                    <span
+                      class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-cv-text-muted pointer-events-none text-base"
+                      >expand_more</span
+                    >
+                  </div>
+                </div>
+                <div>
+                  <label
+                    class="block font-label-md text-label-md font-medium text-cv-text mb-2"
+                    for="prefDateFormat"
+                  >
+                    Date &amp; Timestamp Format
+                  </label>
+                  <div class="relative">
+                    <select
+                      class="w-full h-10 pl-3 pr-10 bg-cv-surface border border-cv-border rounded-lg text-cv-text font-body-sm text-body-sm focus:border-cv-border-focus focus:ring-2 focus:ring-cv-primary-subtle outline-none transition-colors appearance-none font-code-md text-xs"
+                      id="prefDateFormat"
+                    >
+                      <option selected="">
+                        YYYY-MM-DD HH:mm:ss (ISO 8601)
+                      </option>
+                      <option>DD/MM/YYYY HH:mm:ss (European Standard)</option>
+                      <option>MM/DD/YYYY hh:mm:ss A (US 12-Hour)</option>
+                    </select>
+                    <span
+                      class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-cv-text-muted pointer-events-none text-base"
+                      >expand_more</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Row 2: Default Hash Algorithm & Telemetry Toggle -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                <div>
+                  <label
+                    class="block font-label-md text-label-md font-medium text-cv-text mb-2"
+                    for="hashAlgorithm"
+                  >
+                    Default Hash Algorithm Display
+                  </label>
+                  <div class="relative">
+                    <select
+                      class="w-full h-10 pl-3 pr-10 bg-cv-surface border border-cv-border rounded-lg text-cv-text font-body-sm text-body-sm focus:border-cv-border-focus focus:ring-2 focus:ring-cv-primary-subtle outline-none transition-colors appearance-none"
+                      id="hashAlgorithm"
+                    >
+                      <option selected="">SHA-256 (Standard FIPS 180-4)</option>
+                      <option>BLAKE3 (High-Throughput Parallel)</option>
+                      <option>SHA-512 (Extended Security)</option>
+                    </select>
+                    <span
+                      class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-cv-text-muted pointer-events-none text-base"
+                      >expand_more</span
+                    >
+                  </div>
+                </div>
+                <!-- Default File View (Radio Selector) -->
+                <div>
+                  <label
+                    class="block font-label-md text-label-md font-medium text-cv-text mb-2"
+                  >
+                    Default Workspace Layout View
+                  </label>
+                  <div class="grid grid-cols-2 gap-3">
+                    <label
+                      class="flex items-center gap-3 p-2.5 rounded-lg border-2 border-cv-primary bg-cv-primary-subtle/30 cursor-pointer"
+                    >
+                      <input
+                        checked=""
+                        class="w-4 h-4 text-cv-primary focus:ring-cv-primary border-cv-border-strong"
+                        name="defaultView"
+                        type="radio"
+                        value="table"
+                      />
+                      <div class="flex items-center gap-2">
+                        <span
+                          class="material-symbols-outlined text-cv-primary text-base"
+                          >table_rows</span
+                        >
+                        <span
+                          class="font-label-md text-label-md text-cv-text font-medium"
+                          >Table View</span
+                        >
+                      </div>
+                    </label>
+                    <label
+                      class="flex items-center gap-3 p-2.5 rounded-lg border border-cv-border hover:bg-cv-surface-hover cursor-pointer transition-colors"
+                    >
+                      <input
+                        class="w-4 h-4 text-cv-primary focus:ring-cv-primary border-cv-border-strong"
+                        name="defaultView"
+                        type="radio"
+                        value="grid"
+                      />
+                      <div class="flex items-center gap-2">
+                        <span
+                          class="material-symbols-outlined text-cv-text-muted text-base"
+                          >grid_view</span
+                        >
+                        <span class="font-label-md text-label-md text-cv-text"
+                          >Grid View</span
+                        >
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <!-- Telemetry Density Toggle Switch -->
+              <div
+                class="p-4 bg-cv-surface-muted rounded-lg border border-cv-border flex items-center justify-between"
+              >
+                <div>
+                  <span
+                    class="font-label-md text-label-md font-semibold text-cv-text block"
+                    >Compact Utility Density</span
+                  >
+                  <span class="font-body-sm text-body-sm text-cv-text-muted"
+                    >Renders tighter data rows and maximized table cells for
+                    large catalog manipulation.</span
+                  >
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input checked="" class="sr-only peer" type="checkbox" />
+                  <div
+                    class="w-11 h-6 bg-cv-border-strong peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-cv-primary-subtle rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-cv-border-strong after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cv-primary"
+                  ></div>
+                </label>
+              </div>
+            </div>
+          </section>
+          <!-- ==================== DANGER ZONE SECTION ==================== -->
+          <section
+            class="bg-cv-surface rounded-lg border border-cv-danger/40 p-6 shadow-sm"
+          >
+            <div class="flex items-start gap-4">
+              <div
+                class="p-2.5 rounded-lg bg-cv-danger-subtle text-cv-danger flex-shrink-0"
+              >
+                <span class="material-symbols-outlined text-xl">warning</span>
+              </div>
+              <div class="flex-1">
+                <h3
+                  class="font-headline-sm text-headline-sm font-bold text-cv-danger"
+                >
+                  Deactivate Account &amp; Archive Identity
+                </h3>
+                <p
+                  class="font-body-sm text-body-sm text-cv-text-muted mt-1 max-w-2xl leading-relaxed"
+                >
+                  Deactivating locks all client-side decryption keys associated
+                  with your user identity across all tenant nodes. Your uploaded
+                  vaults will remain immutable under the organization retention
+                  policy, but you will instantly forfeit zero-knowledge
+                  decryption capability.
+                </p>
+                <div class="mt-4 flex flex-wrap items-center gap-4">
+                  <button
+                    class="h-10 px-4 rounded-lg bg-transparent text-cv-danger hover:bg-cv-danger-subtle active:bg-cv-danger-subtle border border-cv-danger font-label-md text-label-md font-semibold transition-colors flex items-center gap-2"
+                    type="button"
+                  >
+                    <span class="material-symbols-outlined text-sm"
+                      >no_accounts</span
+                    >
+                    <span>Deactivate Account</span>
+                  </button>
+                  <span class="font-label-xs text-label-xs text-cv-text-subtle">
+                    Requires confirmation with organization primary hardware
+                    token.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </section>
+          <!-- ==================== FOOTER ACTION BAR ==================== -->
+          <div
+            class="sticky bottom-4 z-10 bg-cv-surface/95 backdrop-blur-sm rounded-lg border border-cv-border-strong p-4 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4"
+          >
+            <div
+              class="flex items-center gap-2 text-cv-text-muted font-body-sm text-body-sm"
+            >
+              <span class="material-symbols-outlined text-cv-primary text-base"
+                >cloud_done</span
+              >
+              <span
+                >You have unsaved changes in Interface &amp; Regional
+                Preferences.</span
+              >
+            </div>
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+              <button
+                class="h-10 px-4 rounded-lg bg-cv-surface hover:bg-cv-surface-hover text-cv-text font-label-md text-label-md font-medium border border-cv-border-strong transition-colors"
+                type="button"
+              >
+                Discard Unsaved Changes
+              </button>
+              <button
+                class="h-10 px-6 rounded-lg bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-cv-text-inverse font-label-md text-label-md font-semibold transition-colors shadow-sm flex items-center gap-2"
+                type="button"
+              >
+                <span class="material-symbols-outlined text-sm">save</span>
+                <span>Save Changes</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

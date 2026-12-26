@@ -1,6 +1,13 @@
 /** All prices are stored and displayed in Kenyan Shillings (PRD §9). */
 export const CURRENCY = "KES" as const;
 
+/**
+ * PRD §9.1 Free plan default (500 MB). Used only as an interim fallback until
+ * the plan seed (Phase 5) exists in the Plan table; the database plan is
+ * authoritative whenever it is present.
+ */
+export const DEFAULT_FREE_STORAGE_LIMIT_BYTES = 500 * 1024 * 1024;
+
 export const PLAN_SLUG = {
   FREE: "free",
   STARTER: "starter",

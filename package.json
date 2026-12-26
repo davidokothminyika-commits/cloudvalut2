@@ -17,12 +17,15 @@
     "build": "npm run build:shared && npm run build:api && npm run build:web",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "test": "npm run build:shared && npm run test --workspace=@cloudvault/api",
     "typecheck": "npm run build:shared && npm run typecheck --workspace=@cloudvault/api && npm run typecheck --workspace=@cloudvault/web",
     "dev": "npm run build:shared && concurrently -n api,web -c blue,green \"npm run dev --workspace=@cloudvault/api\" \"npm run dev --workspace=@cloudvault/web\"",
     "dev:api": "npm run build:shared && npm run dev --workspace=@cloudvault/api",
     "dev:web": "npm run build:shared && npm run dev --workspace=@cloudvault/web",
     "prisma:generate": "npm run prisma:generate --workspace=@cloudvault/api",
-    "prisma:migrate": "npm run prisma:migrate --workspace=@cloudvault/api"
+    "prisma:migrate": "npm run prisma:migrate --workspace=@cloudvault/api",
+    "prisma:deploy": "npm run prisma:deploy --workspace=@cloudvault/api",
+    "prisma:seed": "npm run prisma:seed --workspace=@cloudvault/api"
   },
   "devDependencies": {
     "@eslint/js": "^9.19.0",

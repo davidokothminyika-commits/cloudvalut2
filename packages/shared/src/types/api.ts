@@ -8,21 +8,25 @@ export interface PaginationMeta {
   totalPages: number;
 }
 
-/** Successful response envelope. */
-export interface ApiSuccess<T> {
-  success: true;
-  data: T;
-  meta?: PaginationMeta;
+/** Trash listings also return the configured retention window (PRD §7.9). */
+export interface TrashPaginationMeta extends PaginationMeta {
+  retentionDays: number;
 }
 
-/** Error response envelope. `details` holds field-level validation issues. */
+/** Successful response envelope (PRD §14.14). */
+export interface ApiSuccess<T, M = PaginationMeta> {
+  success: true;
+  message: string;
+  data: T;
+  meta?: M;
+}
+
+/** Error response envelope (PRD §14.14). */
 export interface ApiError {
   success: false;
-  error: {
-    code: ErrorCode;
-    message: string;
-    details?: Record<string, string>;
-  };
+  message: string;
+  code: ErrorCode;
+  details?: Record<string, string | number>;
 }
 
-export type ApiResponse<T> = ApiSuccess<T> | ApiError;
+export type ApiResponse<T, M = PaginationMeta> = ApiSuccess<T, M> | ApiError;

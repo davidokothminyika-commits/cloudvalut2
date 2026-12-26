@@ -18,9 +18,10 @@ const variantClasses: Record<Variant, string> = {
   danger: "bg-danger text-white hover:opacity-90",
 };
 
+// Mobile keeps 44px touch targets; desktop uses the denser sizes.
 const sizeClasses: Record<Size, string> = {
-  sm: "h-8 px-3 text-sm",
-  md: "h-10 px-4 text-sm",
+  sm: "h-11 px-3 text-sm sm:h-8",
+  md: "h-11 px-4 text-sm sm:h-10",
 };
 
 export function Button({
@@ -35,7 +36,9 @@ export function Button({
     <button
       type={type}
       className={[
-        "inline-flex items-center justify-center gap-2 rounded-md font-medium transition",
+        "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium",
+        "transition-[transform,background-color,border-color,color,opacity] duration-150 ease-out",
+        "active:scale-[0.97] motion-reduce:active:scale-100",
         "disabled:cursor-not-allowed disabled:opacity-50",
         variantClasses[variant],
         sizeClasses[size],

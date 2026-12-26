@@ -1,6 +1,7 @@
-// CloudVault database schema.
-// Phase 1 establishes the datasource, the User model and its enums.
-// Remaining models are added in Phase 2 per PRD §13.
+// CloudVault database schema (PRD §13).
+// Monetary values use Decimal(12,2); sizes use BigInt; timestamps are UTC.
+// Partial unique indexes that Prisma cannot express live in the
+// partial_indexes migration and are documented in docs/database.md.
 
 generator client {
   provider = "prisma-client-js"
@@ -23,6 +24,67 @@ enum UserStatus {
   DELETED
 }
 
+enum FileStatus {
+  ACTIVE
+  TRASHED
+}
+
+enum FileCategory {
+  DOCUMENTS
+  IMAGES
+  VIDEOS
+  AUDIO
+  ARCHIVES
+  OTHERS
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PENDING
+  EXPIRED
+  CANCELLED
+  SUSPENDED
+}
+
+enum BillingInterval {
+  MONTHLY
+  YEARLY
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+  EXPIRED
+}
+
+enum PaymentProvider {
+  MOCK
+}
+
+enum PaymentMethod {
+  MOCK_CARD
+  MOCK_MPESA
+}
+
+enum ShareAction {
+  VIEW
+  DOWNLOAD
+}
+
+enum NotificationType {
+  REGISTRATION
+  FILE_UPLOADED
+  STORAGE_LIMIT_REACHED
+  SUBSCRIPTION_ACTIVATED
+  PAYMENT_FAILED
+  SUBSCRIPTION_EXPIRING
+  FILE_SHARED
+  FILE_RESTORED
+  SECURITY_ALERT
+}
+
 model User {
   id               String     @id @default(uuid()) @db.Uuid
   fullName         String     @db.VarChar(100)
@@ -32,12 +94,328 @@ model User {
   role             UserRole   @default(USER)
   status           UserStatus @default(PENDING_VERIFICATION)
   storageUsedBytes BigInt     @default(0)
+  /// Incremented on password, email or status change to invalidate access tokens.
+  authVersion      Int        @default(0)
   emailVerifiedAt  DateTime?
+  usernameChangedAt DateTime?
   createdAt        DateTime   @default(now())
   updatedAt        DateTime   @updatedAt
   deletedAt        DateTime?
 
+  profile              Profile?
+  refreshTokens        RefreshToken[]
+  emailTokens          EmailVerificationToken[]
+  emailChangeTokens    EmailChangeToken[]
+  passwordResetTokens  PasswordResetToken[]
+  files                File[]
+  folders              Folder[]
+  favorites            Favorite[]
+  subscriptions        Subscription[]
+  payments             Payment[]
+  shareLinks           ShareLink[]
+  activityLogs         ActivityLog[]
+  notifications        Notification[]
+  adminAuditLogs       AdminAuditLog[]      @relation("AdminActor")
+  idempotencyKeys      IdempotencyKey[]
+
   @@index([status])
   @@index([createdAt])
   @@map("users")
+}
+
+model Profile {
+  id               String   @id @default(uuid()) @db.Uuid
+  userId           String   @unique @db.Uuid
+  avatarStorageKey String?
+  bio              String?  @db.VarChar(500)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("profiles")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  tokenHash String    @unique
+  familyId  String    @db.Uuid
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+model EmailVerificationToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.Uuid
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("email_verification_tokens")
+}
+
+model PasswordResetToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.Uuid
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
+}
+
+/// Pending email change (PRD §5.4). The new address is applied only after the
+/// token sent to it is confirmed; it is stored here, not on User, until then.
+model EmailChangeToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.Uuid
+  newEmail   String    @db.VarChar(254)
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("email_change_tokens")
+}
+
+model Folder {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  parentId  String?   @db.Uuid
+  name      String    @db.VarChar(255)
+  depth     Int       @default(0)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent   Folder?  @relation("FolderChildren", fields: [parentId], references: [id], onDelete: SetNull)
+  children Folder[] @relation("FolderChildren")
+  files    File[]
+
+  @@index([userId, parentId])
+  @@index([userId, deletedAt])
+  @@map("folders")
+}
+
+model File {
+  id           String       @id @default(uuid()) @db.Uuid
+  userId       String       @db.Uuid
+  folderId     String?      @db.Uuid
+  originalName String       @db.VarChar(255)
+  storageName  String       @db.VarChar(255)
+  storageKey   String       @unique
+  mimeType     String       @db.VarChar(255)
+  extension    String       @db.VarChar(16)
+  category     FileCategory @default(OTHERS)
+  size         BigInt
+  checksum     String       @db.VarChar(64)
+  status       FileStatus   @default(ACTIVE)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  deletedAt    DateTime?
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folder     Folder?     @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  favorites  Favorite[]
+  shareLinks ShareLink[]
+
+  @@index([userId, status, createdAt])
+  @@index([userId, folderId, status])
+  @@index([deletedAt])
+  @@map("files")
+}
+
+model Favorite {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  fileId    String   @db.Uuid
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  file File @relation(fields: [fileId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, fileId])
+  @@map("favorites")
+}
+
+model Plan {
+  id               String   @id @default(uuid()) @db.Uuid
+  name             String   @db.VarChar(60)
+  slug             String   @unique @db.VarChar(40)
+  description      String   @db.VarChar(500)
+  storageLimitBytes BigInt
+  monthlyPrice     Decimal  @db.Decimal(12, 2)
+  yearlyPrice      Decimal  @db.Decimal(12, 2)
+  currency         String   @default("KES") @db.VarChar(3)
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  subscriptions Subscription[]
+
+  @@map("plans")
+}
+
+model Subscription {
+  id              String             @id @default(uuid()) @db.Uuid
+  userId          String             @db.Uuid
+  planId          String             @db.Uuid
+  status          SubscriptionStatus @default(PENDING)
+  billingInterval BillingInterval    @default(MONTHLY)
+  startDate       DateTime
+  endDate         DateTime
+  cancelledAt     DateTime?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan     Plan      @relation(fields: [planId], references: [id], onDelete: Restrict)
+  payments Payment[]
+
+  @@index([userId, status])
+  @@index([status, endDate])
+  @@map("subscriptions")
+}
+
+model Payment {
+  id                   String          @id @default(uuid()) @db.Uuid
+  userId               String          @db.Uuid
+  subscriptionId       String?         @db.Uuid
+  transactionReference String          @unique
+  amount               Decimal         @db.Decimal(12, 2)
+  currency             String          @default("KES") @db.VarChar(3)
+  provider             PaymentProvider @default(MOCK)
+  status               PaymentStatus   @default(PENDING)
+  paymentMethod        PaymentMethod
+  metadata             Json?
+  expiresAt            DateTime?
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([status])
+  @@map("payments")
+}
+
+model ShareLink {
+  id            String    @id @default(uuid()) @db.Uuid
+  fileId        String    @db.Uuid
+  userId        String    @db.Uuid
+  tokenHash     String    @unique
+  passwordHash  String?
+  expiresAt     DateTime?
+  downloadLimit Int?
+  downloadCount Int       @default(0)
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  file      File             @relation(fields: [fileId], references: [id], onDelete: Cascade)
+  accessLog ShareAccessLog[]
+
+  @@index([userId])
+  @@index([fileId])
+  @@map("share_links")
+}
+
+model ShareAccessLog {
+  id            String      @id @default(uuid()) @db.Uuid
+  shareLinkId   String      @db.Uuid
+  action        ShareAction
+  ipHash        String      @db.VarChar(64)
+  userAgentHash String      @db.VarChar(64)
+  createdAt     DateTime    @default(now())
+
+  shareLink ShareLink @relation(fields: [shareLinkId], references: [id], onDelete: Cascade)
+
+  @@index([shareLinkId, createdAt])
+  @@map("share_access_logs")
+}
+
+model ActivityLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @db.Uuid
+  action     String   @db.VarChar(60)
+  entityType String   @db.VarChar(40)
+  entityId   String?  @db.Uuid
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("activity_logs")
+}
+
+model AdminAuditLog {
+  id          String   @id @default(uuid()) @db.Uuid
+  adminUserId String   @db.Uuid
+  action      String   @db.VarChar(60)
+  entityType  String   @db.VarChar(40)
+  entityId    String?  @db.Uuid
+  before      Json?
+  after       Json?
+  createdAt   DateTime @default(now())
+
+  admin User @relation("AdminActor", fields: [adminUserId], references: [id], onDelete: Cascade)
+
+  @@index([adminUserId, createdAt])
+  @@map("admin_audit_logs")
+}
+
+model Notification {
+  id        String           @id @default(uuid()) @db.Uuid
+  userId    String           @db.Uuid
+  title     String           @db.VarChar(120)
+  message   String           @db.VarChar(500)
+  type      NotificationType
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt])
+  @@map("notifications")
+}
+
+model IdempotencyKey {
+  key          String   @id
+  userId       String   @db.Uuid
+  requestHash  String
+  responseBody Json?
+  statusCode   Int
+  createdAt    DateTime @default(now())
+  expiresAt    DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@map("idempotency_keys")
 }

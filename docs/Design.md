@@ -203,20 +203,44 @@ or lg. No colored shadows.
 
 3.7 MOTION
 
+Motion follows the vendored animate skill in `docs/skills/animate/` and
+PRD §16.12.
+
 :root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --cv-duration-fast: 120ms;
   --cv-duration-base: 180ms;
+  --cv-duration-press: 160ms;
+  --cv-duration-popover: 180ms;
+  --cv-duration-backdrop: 250ms;
   --cv-duration-slow: 280ms;
-  --cv-ease: cubic-bezier(0.2, 0, 0, 1);
+  --cv-duration-drawer: 500ms;
 }
 
 Rules:
-- Hover/focus transitions: 120ms.
-- Modal/drawer open: 180ms.
-- Large transitions (page-level): 280ms.
-- No bounce, no spring, no overshoot.
-- Respect prefers-reduced-motion: reduce — disable all non-essential
-  transitions.
+- Decide whether to animate first: motion must serve feedback, spatial
+  consistency, state indication, or prevent a jarring change. No motion on
+  keyboard-initiated or 100+/day actions. Data the user reads does not move
+  for style.
+- Use only `transform` and `opacity` (plus `clip-path` where the skill's
+  recipes justify it). Never `transition: all`, never `scale(0)` entrances,
+  never `ease-in` on UI, no keyframes on rapidly triggered elements.
+- Easing: `--ease-out` for entrances/exits, `--ease-in-out` for on-screen
+  movement, `--ease-drawer` for drawers. Do not invent curves.
+- Durations: button press 100-160ms; tooltips/small popovers 125-200ms;
+  dropdowns 150-250ms; modals/drawers 200-500ms; other UI under 300ms.
+- Button press: `scale(0.97)` on `:active` with a 160ms ease-out transition.
+- Popover menus scale from their trigger (origin at the trigger) with
+  opacity. The mobile sidebar uses the drawer curve with a 250ms backdrop
+  fade.
+- Gate `:hover` motion with `@media (hover: hover) and (pointer: fine)`.
+- Reduced motion: keep gentle opacity transitions and drop movement and
+  position changes. Do not remove all transitions.
+- Springs are reserved for interruptible gestures (drag to dismiss); bounce
+  0.1-0.3. No spring on standard page UI.
+- No bounce, no overshoot on standard page UI.
 
 ================================================================================
 4. BREAKPOINTS AND LAYOUT GRID
@@ -831,9 +855,9 @@ Target WCAG 2.2 AA.
 - Labels: Every input has a visible <label> associated by htmlFor.
   Placeholder is never the only label.
 - Images: Decorative images alt="". Meaningful images have descriptive alt.
-- Reduced motion: Wrap all transitions in
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important;
-  animation: none !important; } }.
+- Reduced motion: under `prefers-reduced-motion: reduce`, keep gentle opacity
+  transitions and drop movement/transform changes (PRD §16.12,
+  docs/skills/animate). Do not remove all transitions.
 - Toasts: Announced via aria-live="polite" region.
 - Icon-only buttons: Always have aria-label.
 
@@ -854,9 +878,16 @@ Modals            Centered, 480/640  Centered           Full-screen bottom sheet
 
 Mobile rules:
 - Primary actions (Upload) always reachable from the header.
-- No horizontal scroll anywhere. Tables become cards.
-- Tap targets ≥ 44×44px.
-- Sidebar opens as overlay; body scroll locked while open.
+- No horizontal scroll anywhere at 375px width. Tables become cards.
+- Tap targets ≥ 44×44px on touch screens; desktop may be denser.
+- Inputs use 16px text on mobile so iOS does not zoom on focus.
+- Long headings, emails, file names and status text wrap or truncate;
+  form action rows and list rows stack instead of squeezing.
+- Submit buttons may be full width on mobile.
+- Sidebar opens as overlay (max 85vw); hidden links are not tabbable while
+  closed; backdrop closes the drawer.
+- Apply these rules to every page: auth pages, dashboard, files, settings
+  and error states. Verify responsive behavior when any UI changes.
 
 ================================================================================
 11. ASSET AND ICON RULES
@@ -922,7 +953,7 @@ before starting the next.
 9. Billing: Plan comparison, checkout mock, billing history.
 10. Admin: Stats, users table, plans table.
 11. Accessibility and responsive pass: axe on required pages, mobile audit.
-12. Polish: hover states, focus rings, motion timings, copy audit.
+12. Polish: hover states, focus rings, motion timings (docs/skills/animate), copy audit.
 
 At each milestone, report: components built, files created, known gaps, and
 screenshots or descriptions of the rendered result.

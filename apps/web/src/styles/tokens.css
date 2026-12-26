@@ -29,4 +29,13 @@
   --cv-primary-subtle: #e9f1ee;
   --cv-primary-subtle-hover: #ddeae5;
   --cv-danger-subtle: #fceeee;
+
+  /* Motion tokens (docs/skills/animate, PRD §16.12) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --cv-duration-press: 160ms;
+  --cv-duration-popover: 180ms;
+  --cv-duration-backdrop: 250ms;
+  --cv-duration-drawer: 500ms;
 }

@@ -60,6 +60,15 @@ const config: Config = {
       },
       transitionDuration: {
         DEFAULT: "150ms",
+        press: "160ms",
+        popover: "180ms",
+        backdrop: "250ms",
+        drawer: "500ms",
+      },
+      transitionTimingFunction: {
+        out: "var(--ease-out)",
+        "in-out": "var(--ease-in-out)",
+        drawer: "var(--ease-drawer)",
       },
     },
   },
