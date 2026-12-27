@@ -7,7 +7,9 @@ import { fileRouter } from "./file.routes";
 import { folderRouter } from "./folder.routes";
 import { healthRouter } from "./health.routes";
 import { readinessRouter } from "./readiness.routes";
+import { env } from "../config/env";
 import { planRoutes } from "./plan.routes";
+import { paymentRoutes } from "./payment.routes";
 import { subscriptionRoutes } from "./subscription.routes";
 import { trashRouter } from "./trash.routes";
 
@@ -16,11 +18,14 @@ export const apiRouter = Router();
 apiRouter.use(healthRouter);
 apiRouter.use(readinessRouter);
 apiRouter.use(authRouter);
+apiRouter.use("/plans", planRoutes);
 apiRouter.use(userRouter);
 apiRouter.use(fileRouter);
 apiRouter.use(folderRouter);
 apiRouter.use(favoriteRouter);
-apiRouter.use("/plans", planRoutes);
 apiRouter.use("/subscriptions", subscriptionRoutes);
 apiRouter.use(trashRouter);
+if (env.MOCK_PAYMENTS_ENABLED) {
+  apiRouter.use(paymentRoutes);
+}
 apiRouter.use(adminRouter);

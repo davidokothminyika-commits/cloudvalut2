@@ -37,6 +37,40 @@ export const subscriptionService = {
     }
     return toDto(sub);
   },
+
+  /** Cancels a subscription ("do not renew"). Ownership failures return 404. */
+  async cancel(userId: string, subscriptionId: string): Promise<SubscriptionDto> {
+    const sub = await prisma.subscription.findFirst({
+      where: { id: subscriptionId, userId },
+      include: { plan: true },
+    });
+    if (sub === null) {
+      throw AppError.notFound("Subscription not found");
+    }
+    if (sub.status !== "ACTIVE") {
+      throw AppError.conflict("Only active subscriptions can be cancelled");
+    }
+    if (sub.cancelledAt !== null) {
+      throw AppError.conflict("This subscription is already cancelled");
+    }
+
+    const updated = await prisma.subscription.update({
+      where: { id: subscriptionId },
+      data: { cancelledAt: new Date() },
+      include: { plan: true },
+    });
+    return toDto(updated);
+  },
+
+  /** Returns the caller's subscription history, newest first. */
+  async history(userId: string): Promise<SubscriptionDto[]> {
+    const rows = await prisma.subscription.findMany({
+      where: { userId },
+      include: { plan: true },
+      orderBy: { createdAt: "desc" },
+    });
+    return rows.map(toDto);
+  },
 };
 
 type SubscriptionWithPlan = Prisma.SubscriptionGetPayload<{ include: { plan: true } }>;

@@ -133,6 +133,16 @@ export class AppError extends Error {
     return new AppError(429, ERROR_CODE.TOO_MANY_ATTEMPTS, message);
   }
 
+  static idempotencyConflict(
+    message = "This idempotency key was already used with a different request",
+  ): AppError {
+    return new AppError(409, ERROR_CODE.IDEMPOTENCY_CONFLICT, message);
+  }
+
+  static paymentExpired(message = "This payment session has expired"): AppError {
+    return new AppError(410, ERROR_CODE.PAYMENT_EXPIRED, message);
+  }
+
   static internal(message = "Something went wrong"): AppError {
     return new AppError(500, ERROR_CODE.INTERNAL_ERROR, message);
   }

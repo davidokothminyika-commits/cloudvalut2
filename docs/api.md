@@ -112,6 +112,38 @@ All trash routes require a valid access cookie and the user rate limit.
 | DELETE | `/trash/:id` | Permanently deletes a trashed file. Frees its bytes. |
 | DELETE | `/trash` | Purges every trashed file after the retention period. Idempotent. |
 
+### Plans
+
+Plan routes are public.
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/plans` | Lists active plans, ordered by storage limit ascending. |
+| GET | `/plans/:id` | Returns one plan by id. `404 NOT_FOUND` when unknown or inactive. |
+
+### Subscriptions
+
+All subscription routes require a valid access cookie and the user rate limit.
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/subscriptions/me` | Returns the caller's current subscription. |
+| GET | `/subscriptions/history` | Returns the caller's subscription history, newest first. |
+| POST | `/subscriptions/:id/cancel` | Cancels an active subscription ("do not renew"). Sets `cancelledAt`; the subscription stays `ACTIVE` until `endDate`. `404 NOT_FOUND` for another user's subscription, `409` when it is not active. |
+| POST | `/subscriptions/checkout` | Creates a pending mock payment (checkout session, 15-minute expiry). Body: `planId`, `billingInterval` (`MONTHLY`/`YEARLY`), `paymentMethod` (`MOCK_CARD`/`MOCK_MPESA`, default `MOCK_CARD`). Requires `Idempotency-Key`. `201` with `PaymentDto`. Mock routes are mounted only when `MOCK_PAYMENTS_ENABLED=true`. |
+
+### Payments
+
+All payment routes require a valid access cookie and the user rate limit. Mock routes are mounted only when `MOCK_PAYMENTS_ENABLED=true` (and the API refuses to start in production with that flag set).
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/payments/mock/complete` | Completes a pending payment and activates the subscription. Body: `transactionReference`. Requires `Idempotency-Key`. Returns `{ payment, subscription }`. `410 PAYMENT_EXPIRED` for expired sessions. |
+| POST | `/payments/mock/fail` | Marks a pending payment as `FAILED`. Body: `transactionReference`. |
+| POST | `/payments/mock/cancel` | Marks a pending payment as `CANCELLED`. Body: `transactionReference`. |
+| GET | `/payments` | Lists the caller's payments, paginated. |
+| GET | `/payments/:id` | Returns one payment. `404 NOT_FOUND` for another user's payment. |
+
 ### Administration
 
 | Method | Path | Auth | Notes |
@@ -173,8 +205,9 @@ running development API.
 
 ## Not yet implemented
 
-- Share, plan, payment, notification and admin management endpoints
-  (Phases 4–8).
+- Share, notification and admin management endpoints (Phases 7–8). Plan and
+  subscription read/cancel/checkout endpoints and mock payments are implemented
+  (Phase 6).
 
 The Phase 4 web file browser is implemented: routes `/files`,
 `/files/recent`, `/files/favorites` and `/files/trash`, the dashboard with

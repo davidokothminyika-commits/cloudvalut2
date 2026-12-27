@@ -1,8 +1,8 @@
 # CloudVault Progress
 
 Last updated: 2026-12-26
-Current phase: **Phase 5 — Plans and Subscriptions** (in progress: plan seed, plan listing, subscription read, free subscription on verification).
-Next phase: **Phase 5 — Plans and Subscriptions** (continuing).
+Current phase: **Phase 6 — Mock Payments** (in progress: checkout, mock complete/fail/cancel, payment history, idempotency, subscription activation).
+Next phase: **Phase 6 — Mock Payments** (continuing: downgrade scheduling refinement and web UI).
 
 ## Important history
 

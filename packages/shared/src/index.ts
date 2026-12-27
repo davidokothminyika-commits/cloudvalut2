@@ -5,5 +5,6 @@ export * from "./constants/user.js";
 export * from "./schemas/auth.js";
 export * from "./schemas/common.js";
 export * from "./schemas/files.js";
+export * from "./schemas/payments.js";
 export * from "./types/api.js";
 export * from "./types/files.js";

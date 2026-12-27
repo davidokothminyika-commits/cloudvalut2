@@ -86,15 +86,25 @@ Status key: `[x]` done and verified · `[~]` written but not verified · `[ ]` n
 
 - [x] Plan seed (Free, Starter, Professional, Business)
 - [x] GET /plans (list active plans)
+- [x] GET /plans/:id (plan details)
 - [x] GET /subscriptions/me (current subscription)
+- [x] GET /subscriptions/history
+- [x] POST /subscriptions/:id/cancel (cancellation: do not renew)
 - [x] Free subscription created on email verification
-- [ ] Plan details, upgrade, downgrade, cancellation
-- [ ] Integration and security tests
+- [ ] Upgrade and downgrade execution (depends on Phase 6 mock payments)
+- [x] Integration and security tests (plans, subscriptions, cancel ownership and idempotency)
 
-## Phase 6 — Mock Payments [NOT STARTED]
+## Phase 6 — Mock Payments [IN PROGRESS]
 
-Checkout, pending/settled transactions, payment history, subscription activation,
-idempotent confirmation, development-only simulation controls.
+- [x] Checkout (`POST /subscriptions/checkout`)
+- [x] Pending transactions and 15-minute expiry
+- [x] Successful transactions and subscription activation
+- [x] Failed and cancelled transactions
+- [x] Payment history (`GET /payments`, `GET /payments/:id`)
+- [x] Idempotent confirmation (`Idempotency-Key`)
+- [x] Development-only simulation controls (mounted only when `MOCK_PAYMENTS_ENABLED=true`)
+- [x] Integration tests (checkout, idempotency, fail/cancel, ownership)
+- [ ] Downgrade scheduling refinement (background jobs in Phase 9)
 
 ## Phase 7 — Sharing and Notifications [NOT STARTED]
 

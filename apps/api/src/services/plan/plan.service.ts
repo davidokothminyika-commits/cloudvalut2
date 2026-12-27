@@ -34,4 +34,22 @@ export const planService = {
   async getBySlug(slug: string) {
     return prisma.plan.findUnique({ where: { slug } });
   },
+
+  async getById(id: string): Promise<PlanDto | null> {
+    const plan = await prisma.plan.findUnique({ where: { id } });
+    if (plan === null) {
+      return null;
+    }
+    return {
+      id: plan.id,
+      name: plan.name,
+      slug: plan.slug,
+      description: plan.description,
+      storageLimitBytes: Number(plan.storageLimitBytes),
+      monthlyPrice: plan.monthlyPrice.toString(),
+      yearlyPrice: plan.yearlyPrice.toString(),
+      currency: plan.currency,
+      isActive: plan.isActive,
+    };
+  },
 };
