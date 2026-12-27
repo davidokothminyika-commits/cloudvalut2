@@ -59,3 +59,19 @@ export function clearRefreshCookie(res: Response): void {
 export function clearCsrfCookie(res: Response): void {
   res.clearCookie(CSRF_COOKIE, { path: "/", secure: env.cookieSecure });
 }
+
+export const SHARE_SESSION_COOKIE = "cv_share_session";
+
+export function setShareSessionCookie(res: Response, token: string): void {
+  res.cookie(SHARE_SESSION_COOKIE, token, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: env.cookieSecure,
+    path: "/",
+    maxAge: 15 * 60 * 1000,
+  });
+}
+
+export function clearShareSessionCookie(res: Response): void {
+  res.clearCookie(SHARE_SESSION_COOKIE, { path: "/", secure: env.cookieSecure });
+}

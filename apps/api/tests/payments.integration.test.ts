@@ -96,9 +96,12 @@ async function registerAndLogin(email: string, username: string): Promise<TestCl
   const matches = files
     .filter((file) => file.endsWith(`-${email.replace(/[^a-zA-Z0-9@._-]/g, "_")}.txt`))
     .sort();
-  const latest = matches.at(-1)!;
+  const latest = matches.at(-1);
+  if (latest === undefined) throw new Error("No verification email");
   const text = await readFile(path.join(MAIL_DIR, latest), "utf8");
-  const token = /token=([^\s]+)/.exec(text)?.[1]!;
+  const tokenMatch = /token=([^\s]+)/.exec(text);
+  if (tokenMatch === null || tokenMatch[1] === undefined) throw new Error("No verification token");
+  const token = tokenMatch[1];
   expect((await client.post("/auth/verify-email", { token })).status).toBe(200);
   expect((await client.post("/auth/login", { identifier: email, password })).status).toBe(200);
   return client;
@@ -130,7 +133,7 @@ describe("payments", () => {
   it("completes checkout and activates subscription", async () => {
     const client = await registerAndLogin("pay@example.com", "pay_user");
     const plans = await client.get("/plans");
-    const starter = plans.body.data.find((p: any) => p.slug === "starter");
+    const starter = plans.body.data.find((p: { id: string; slug: string }) => p.slug === "starter");
     const checkout = await client.post(
       "/subscriptions/checkout",
       { planId: starter.id, billingInterval: "MONTHLY", paymentMethod: "MOCK_CARD" },
@@ -160,7 +163,7 @@ describe("payments", () => {
   it("returns idempotent checkout result for same key", async () => {
     const client = await registerAndLogin("idem@example.com", "idem_user");
     const plans = await client.get("/plans");
-    const starter = plans.body.data.find((p: any) => p.slug === "starter");
+    const starter = plans.body.data.find((p: { id: string; slug: string }) => p.slug === "starter");
     const first = await client.post(
       "/subscriptions/checkout",
       { planId: starter.id, billingInterval: "MONTHLY" },
@@ -179,7 +182,7 @@ describe("payments", () => {
   it("rejects idempotency key reuse with different body", async () => {
     const client = await registerAndLogin("conflict@example.com", "conflict_user");
     const plans = await client.get("/plans");
-    const starter = plans.body.data.find((p: any) => p.slug === "starter");
+    const starter = plans.body.data.find((p: { id: string; slug: string }) => p.slug === "starter");
     await client.post(
       "/subscriptions/checkout",
       { planId: starter.id, billingInterval: "MONTHLY" },
@@ -196,7 +199,7 @@ describe("payments", () => {
   it("fails and cancels a pending payment", async () => {
     const client = await registerAndLogin("fail@example.com", "fail_user");
     const plans = await client.get("/plans");
-    const starter = plans.body.data.find((p: any) => p.slug === "starter");
+    const starter = plans.body.data.find((p: { id: string; slug: string }) => p.slug === "starter");
     const checkout = await client.post(
       "/subscriptions/checkout",
       { planId: starter.id, billingInterval: "MONTHLY" },
@@ -227,7 +230,7 @@ describe("payments", () => {
     const a = await registerAndLogin("pa@example.com", "pa_user");
     const b = await registerAndLogin("pb@example.com", "pb_user");
     const plans = await a.get("/plans");
-    const starter = plans.body.data.find((p: any) => p.slug === "starter");
+    const starter = plans.body.data.find((p: { id: string; slug: string }) => p.slug === "starter");
     const checkout = await a.post(
       "/subscriptions/checkout",
       { planId: starter.id, billingInterval: "MONTHLY" },

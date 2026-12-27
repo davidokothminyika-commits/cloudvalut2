@@ -85,6 +85,7 @@ const envSchema = z
 
     SMTP_HOST: optionalString,
     SMTP_PORT: optionalPort,
+    RESEND_API_KEY: optionalString,
     SMTP_USER: optionalString,
     SMTP_PASSWORD: optionalString,
     SMTP_FROM: optionalString,

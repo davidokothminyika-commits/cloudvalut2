@@ -105,11 +105,18 @@ Status key: `[x]` done and verified · `[~]` written but not verified · `[ ]` n
 - [x] Development-only simulation controls (mounted only when `MOCK_PAYMENTS_ENABLED=true`)
 - [x] Integration tests (checkout, idempotency, fail/cancel, ownership)
 - [ ] Downgrade scheduling refinement (background jobs in Phase 9)
+- [x] Web UI for plans, subscription management, mock checkout and payment history (`/billing`)
 
-## Phase 7 — Sharing and Notifications [NOT STARTED]
+## Phase 7 — Sharing and Notifications [IN PROGRESS]
 
-Share links with password, expiry, download limits, revocation and access logs;
-in-app notifications; activity history.
+- [x] Share links: create, list, revoke (backend)
+- [x] Public share view, password protection, 15-min session cookie
+- [x] Expiry, download limits, download counting, access logging
+- [x] In-app notification endpoints (list, unread count, mark read, mark all read, delete)
+- [x] Activity logging (already wired into file operations)
+- [x] Integration tests (shares + notifications)
+- [ ] Web UI for share creation/management and public share page
+- [ ] Web UI for notifications bell and panel
 
 ## Phase 8 — Administration [NOT STARTED]
 

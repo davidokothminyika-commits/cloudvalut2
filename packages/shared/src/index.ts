@@ -6,5 +6,8 @@ export * from "./schemas/auth.js";
 export * from "./schemas/common.js";
 export * from "./schemas/files.js";
 export * from "./schemas/payments.js";
+export * from "./schemas/shares.js";
 export * from "./types/api.js";
+export * from "./types/billing.js";
 export * from "./types/files.js";
+export * from "./types/shares.js";

@@ -6,9 +6,15 @@ import { AppError } from "../utils/app-error";
 const authStore = new MemoryStore();
 const sensitiveStore = new MemoryStore();
 const userStore = new MemoryStore();
+const sharePasswordStore = new MemoryStore();
 
 /** Exposed so tests can clear counters between isolated cases. */
-export const rateLimitStores = { authStore, sensitiveStore, userStore };
+export const rateLimitStores = {
+  authStore,
+  sensitiveStore,
+  userStore,
+  sharePasswordStore,
+};
 
 const tooManyAttemptsHandler: RequestHandler = (_req, _res, next) => {
   next(AppError.tooManyRequests());
@@ -31,6 +37,17 @@ export const sensitiveAuthRateLimiter = rateLimit({
   standardHeaders: "draft-7",
   legacyHeaders: false,
   store: sensitiveStore,
+  handler: tooManyAttemptsHandler,
+});
+
+/** PRD §8: password attempts are rate-limited to 5 per minute per share and per IP. */
+export const sharePasswordRateLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  store: sharePasswordStore,
+  keyGenerator: (req) => `${req.params.token ?? "unknown"}:${req.ip ?? "anonymous"}`,
   handler: tooManyAttemptsHandler,
 });
 

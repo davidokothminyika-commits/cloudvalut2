@@ -10,6 +10,8 @@ export default tseslint.config(
       "**/node_modules/**",
       "**/coverage/**",
       "**/*.d.ts",
+      "**/.agents/**",
+      "**/skills-lock.json",
     ],
   },
   js.configs.recommended,

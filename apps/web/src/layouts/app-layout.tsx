@@ -11,6 +11,8 @@ const pageTitles: Record<string, string> = {
   "/files/favorites": "Favorites",
   "/files/trash": "Trash",
   "/settings": "Account settings",
+  "/billing": "Billing and plans",
+  "/shares": "Shared links",
 };
 
 export function AppLayout() {

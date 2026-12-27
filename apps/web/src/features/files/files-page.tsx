@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom";
+import { useState } from "react";
 import { FolderOpen, HardDrive, Search, UploadCloud } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ import { ActiveFileList } from "./components/active-file-list";
 import { FolderList } from "./components/folder-list";
 import { Pagination } from "./components/pagination";
 import { FileActionsDialogs, useFileActions } from "./use-file-actions";
+import { ShareDialog } from "@/features/shares/share-dialog";
 
 type FileSort = "name" | "createdAt" | "size" | "mimeType";
 
@@ -31,6 +33,7 @@ export function FilesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const actions = useFileActions();
   const favorite = useSetFavorite();
+  const [shareFile, setShareFile] = useState<FileDto | null>(null);
 
   const folderParam = searchParams.get("folder");
   const categoryParam = searchParams.get("category");
@@ -211,8 +214,13 @@ export function FilesPage() {
             onMove={(file) => actions.openMoveFile(file)}
             onTrash={(file) => actions.openTrashFile(file)}
             onToggleFavorite={toggleFavorite}
+            onShare={(file) => setShareFile(file)}
           />
         </section>
+      ) : null}
+
+      {shareFile !== null ? (
+        <ShareDialog file={shareFile} onClose={() => setShareFile(null)} />
       ) : null}
 
       {!isPending && !isError && folders.length > 0 ? (

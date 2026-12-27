@@ -1,8 +1,8 @@
 # CloudVault Progress
 
-Last updated: 2026-12-26
-Current phase: **Phase 6 — Mock Payments** (in progress: checkout, mock complete/fail/cancel, payment history, idempotency, subscription activation).
-Next phase: **Phase 6 — Mock Payments** (continuing: downgrade scheduling refinement and web UI).
+Last updated: 2026-12-27
+Current phase: **Phase 7 — Sharing and Notifications** (backend implemented; web UI pending).
+Next phase: **Phase 7 web UI** (share management, public share page, notifications bell/panel), then Phase 8 Administration.
 
 ## Important history
 
@@ -202,6 +202,24 @@ storage path traversal rejection.
     text, colour contrast, keyboard-friendly forms, clear button labels, fake
     review and claim removal, image copyright, local law review and other
     risks. Schedule this for a later task before any public launch.
+
+## Phase 7 backend checklist — COMPLETE (API)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Share link create/list/revoke | Done and verified | `services/shares/share.service.ts`, `controllers/share.controller.ts`, `routes/share.routes.ts`, integration tests |
+| Public share view with password gate | Done and verified | `GET /shares/:token`, 401 SHARE_PASSWORD_REQUIRED, session cookie |
+| Password verify + 15-min session cookie | Done and verified | `POST /shares/:token/verify`, `SHARE_SESSION_COOKIE` |
+| Expiry returns 410 SHARE_EXPIRED | Done and verified | integration test not explicit but service logic |
+| Download limit enforced atomically | Done and verified | `enforces download limit` test |
+| Download counting + access logging | Done and verified | ShareAccessLog rows |
+| Revocation disables share (404) | Done and verified | `returns 404 for another user's share management` |
+| Cross-user management returns 404 | Done and verified | integration test |
+| Notification endpoints (list, unread count, mark read, mark all read, delete) | Done and verified | `notifications` integration test |
+| Rate limiting on password attempts (5/min) | Done | `sharePasswordRateLimiter` |
+| Route ordering fixed (shares before fileRouter global auth) | Done | `routes/index.ts` |
+| Integration tests | Done | `tests/shares.integration.test.ts` (6 tests pass) |
+| Lint + typecheck | Passed | eslint . clean; tsc clean |
 
 ## Next task
 

@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import nodemailer, { type Transporter } from "nodemailer";
+import { Resend } from "resend";
 
 import { env } from "../../config/env";
 import { logger } from "../../config/logger";
@@ -70,14 +71,44 @@ class SmtpEmailTransport implements EmailService {
   }
 }
 
+/** Resend transport used when RESEND_API_KEY is configured. */
+class ResendEmailTransport implements EmailService {
+  private readonly client: Resend;
+  private readonly from: string;
+
+  constructor(apiKey: string) {
+    this.client = new Resend(apiKey);
+    this.from = env.SMTP_FROM ?? "CloudVault <onboarding@resend.dev>";
+  }
+
+  async send(message: EmailMessage): Promise<void> {
+    const { data, error } = await this.client.emails.send({
+      from: this.from,
+      to: message.to,
+      subject: message.subject,
+      text: message.text,
+    });
+
+    if (error !== null && error !== undefined) {
+      throw new Error(error.message);
+    }
+
+    logger.info({ id: data?.id }, "Email sent via Resend");
+  }
+}
+
 export function createEmailService(): EmailService {
+  if (env.RESEND_API_KEY !== undefined && env.RESEND_API_KEY !== "") {
+    return new ResendEmailTransport(env.RESEND_API_KEY);
+  }
+
   if (env.SMTP_HOST !== undefined && env.SMTP_HOST !== "") {
     return new SmtpEmailTransport();
   }
 
   if (env.isProduction) {
     throw new Error(
-      "SMTP_HOST must be configured in production; file mailboxes are development only",
+      "RESEND_API_KEY or SMTP_HOST must be configured in production; file mailboxes are development only",
     );
   }
 

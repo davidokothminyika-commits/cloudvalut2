@@ -46,6 +46,8 @@ function verificationEmail(token: string): { subject: string; text: string } {
       "",
       "This link works once and expires in 24 hours.",
       "If you did not create this account, ignore this message.",
+      "",
+      `Sent: ${new Date().toISOString()} (UTC)`,
     ].join("\n"),
   };
 }
@@ -62,6 +64,8 @@ function resetEmail(token: string): { subject: string; text: string } {
       "",
       "This link works once and expires in 1 hour.",
       "If you did not request a reset, ignore this message. Your password is unchanged.",
+      "",
+      `Sent: ${new Date().toISOString()} (UTC)`,
     ].join("\n"),
   };
 }

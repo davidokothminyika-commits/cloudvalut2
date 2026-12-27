@@ -7,6 +7,9 @@ import { LoginPage } from "@/features/auth/login-page";
 import { RegisterPage } from "@/features/auth/register-page";
 import { ResetPasswordPage } from "@/features/auth/reset-password-page";
 import { VerifyEmailPage } from "@/features/auth/verify-email-page";
+import { BillingPage } from "@/features/billing/billing-page";
+import { PublicSharePage } from "@/features/shares/public-share-page";
+import { SharesPage } from "@/features/shares/shares-page";
 import { DashboardPage } from "@/features/dashboard/dashboard-page";
 import { FilesPage } from "@/features/files/files-page";
 import { FavoritesPage } from "@/features/files/favorites-page";
@@ -36,11 +39,14 @@ export const router = createBrowserRouter([
           { path: "files/favorites", element: <FavoritesPage /> },
           { path: "files/trash", element: <TrashPage /> },
           { path: "settings", element: <SettingsPage /> },
+          { path: "billing", element: <BillingPage /> },
+          { path: "shares", element: <SharesPage /> },
           { path: "*", element: <NotFoundPage /> },
         ],
       },
     ],
   },
+  { path: "/s/:token", element: <PublicSharePage /> },
   { path: "*", element: <Navigate to="/" replace /> },
 ]);
 

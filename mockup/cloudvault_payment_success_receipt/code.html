@@ -1,451 +1,774 @@
-<!DOCTYPE html>
+<!doctype html>
 
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>CloudVault - Payment Successful (Team Professional)</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Manrope:wght@100..900&display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          "colors": {
-            "cv-info-subtle": "#E6EEF7",
-            "cv-success": "#247A50",
-            "on-secondary-container": "#177047",
-            "inverse-on-surface": "#edf2ed",
-            "surface-dim": "#d7dbd6",
-            "cv-primary": "#245C4F",
-            "surface-bright": "#f6fbf5",
-            "cv-warning": "#A86A00",
-            "on-primary-container": "#9ad2c2",
-            "cv-danger-hover": "#A83030",
-            "cv-primary-hover": "#19483D",
-            "cv-surface-hover": "#F0F2F1",
-            "inverse-primary": "#99d2c1",
-            "tertiary": "#003e6d",
-            "cv-text-subtle": "#9AA29D",
-            "cv-primary-subtle": "#E6EFEC",
-            "surface-container-high": "#e5e9e4",
-            "primary-fixed": "#b5eedd",
-            "cv-border-focus": "#245C4F",
-            "error": "#ba1a1a",
-            "cv-text-inverse": "#FFFFFF",
-            "primary-container": "#245c4f",
-            "tertiary-container": "#245587",
-            "cv-text": "#202522",
-            "on-error-container": "#93000a",
-            "cv-success-subtle": "#E5F2EB",
-            "primary-fixed-dim": "#99d2c1",
-            "cv-warning-subtle": "#FBF0DC",
-            "surface-variant": "#dfe4df",
-            "cv-border-strong": "#D2D7D4",
-            "background": "#f6fbf5",
-            "surface": "#f6fbf5",
-            "on-surface": "#181d1a",
-            "cv-border": "#E6E9E7",
-            "secondary-fixed": "#a0f4c1",
-            "on-tertiary": "#ffffff",
-            "on-primary-fixed": "#00201a",
-            "tertiary-fixed": "#d2e4ff",
-            "cv-primary-subtle-hover": "#D6E5E0",
-            "outline": "#707975",
-            "on-tertiary-fixed": "#001c37",
-            "on-primary-fixed-variant": "#155043",
-            "cv-info": "#2A5A8C",
-            "cv-surface-muted": "#F3F5F4",
-            "cv-danger-subtle": "#F8E7E7",
-            "cv-danger": "#C43D3D",
-            "on-tertiary-container": "#a1caff",
-            "primary": "#034438",
-            "cv-text-muted": "#737B76",
-            "surface-tint": "#31685a",
-            "surface-container-lowest": "#ffffff",
-            "on-tertiary-fixed-variant": "#12497a",
-            "error-container": "#ffdad6",
-            "surface-container": "#ebefea",
-            "cv-file-audio": "#7A4BA8",
-            "on-secondary-fixed": "#002111",
-            "outline-variant": "#bfc9c4",
-            "cv-primary-active": "#123630",
-            "secondary-container": "#9df2be",
-            "cv-background": "#F8F9FA",
-            "on-surface-variant": "#404945",
-            "secondary-fixed-dim": "#85d8a6",
-            "on-secondary-fixed-variant": "#005231",
-            "on-primary": "#ffffff",
-            "inverse-surface": "#2c322e",
-            "cv-surface": "#FFFFFF",
-            "surface-container-low": "#f0f5f0",
-            "tertiary-fixed-dim": "#a0c9ff",
-            "surface-container-highest": "#dfe4df",
-            "on-error": "#ffffff",
-            "secondary": "#0f6c43",
-            "on-secondary": "#ffffff",
-            "on-background": "#181d1a"
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>CloudVault - Payment Successful (Team Professional)</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Manrope:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "cv-info-subtle": "#E6EEF7",
+              "cv-success": "#247A50",
+              "on-secondary-container": "#177047",
+              "inverse-on-surface": "#edf2ed",
+              "surface-dim": "#d7dbd6",
+              "cv-primary": "#245C4F",
+              "surface-bright": "#f6fbf5",
+              "cv-warning": "#A86A00",
+              "on-primary-container": "#9ad2c2",
+              "cv-danger-hover": "#A83030",
+              "cv-primary-hover": "#19483D",
+              "cv-surface-hover": "#F0F2F1",
+              "inverse-primary": "#99d2c1",
+              tertiary: "#003e6d",
+              "cv-text-subtle": "#9AA29D",
+              "cv-primary-subtle": "#E6EFEC",
+              "surface-container-high": "#e5e9e4",
+              "primary-fixed": "#b5eedd",
+              "cv-border-focus": "#245C4F",
+              error: "#ba1a1a",
+              "cv-text-inverse": "#FFFFFF",
+              "primary-container": "#245c4f",
+              "tertiary-container": "#245587",
+              "cv-text": "#202522",
+              "on-error-container": "#93000a",
+              "cv-success-subtle": "#E5F2EB",
+              "primary-fixed-dim": "#99d2c1",
+              "cv-warning-subtle": "#FBF0DC",
+              "surface-variant": "#dfe4df",
+              "cv-border-strong": "#D2D7D4",
+              background: "#f6fbf5",
+              surface: "#f6fbf5",
+              "on-surface": "#181d1a",
+              "cv-border": "#E6E9E7",
+              "secondary-fixed": "#a0f4c1",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed": "#00201a",
+              "tertiary-fixed": "#d2e4ff",
+              "cv-primary-subtle-hover": "#D6E5E0",
+              outline: "#707975",
+              "on-tertiary-fixed": "#001c37",
+              "on-primary-fixed-variant": "#155043",
+              "cv-info": "#2A5A8C",
+              "cv-surface-muted": "#F3F5F4",
+              "cv-danger-subtle": "#F8E7E7",
+              "cv-danger": "#C43D3D",
+              "on-tertiary-container": "#a1caff",
+              primary: "#034438",
+              "cv-text-muted": "#737B76",
+              "surface-tint": "#31685a",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#12497a",
+              "error-container": "#ffdad6",
+              "surface-container": "#ebefea",
+              "cv-file-audio": "#7A4BA8",
+              "on-secondary-fixed": "#002111",
+              "outline-variant": "#bfc9c4",
+              "cv-primary-active": "#123630",
+              "secondary-container": "#9df2be",
+              "cv-background": "#F8F9FA",
+              "on-surface-variant": "#404945",
+              "secondary-fixed-dim": "#85d8a6",
+              "on-secondary-fixed-variant": "#005231",
+              "on-primary": "#ffffff",
+              "inverse-surface": "#2c322e",
+              "cv-surface": "#FFFFFF",
+              "surface-container-low": "#f0f5f0",
+              "tertiary-fixed-dim": "#a0c9ff",
+              "surface-container-highest": "#dfe4df",
+              "on-error": "#ffffff",
+              secondary: "#0f6c43",
+              "on-secondary": "#ffffff",
+              "on-background": "#181d1a",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "space-sm": "0.5rem",
+              gutter: "1.5rem",
+              "space-md": "1rem",
+              "space-xl": "2rem",
+              "space-lg": "1.5rem",
+              margin: "1.5rem",
+              "space-xs": "0.25rem",
+            },
+            fontFamily: {
+              "body-md": ["Inter"],
+              "title-md": ["Manrope"],
+              "label-xs": ["Inter"],
+              "headline-xl": ["Manrope"],
+              "label-sm": ["Inter"],
+              "label-md": ["Inter"],
+              "headline-sm": ["Manrope"],
+              "headline-md": ["Manrope"],
+              "headline-lg": ["Manrope"],
+              "body-sm": ["Inter"],
+              "code-md": ["JetBrains Mono"],
+              "body-lg": ["Inter"],
+            },
+            fontSize: {
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "title-md": ["18px", { lineHeight: "28px", fontWeight: "600" }],
+              "label-xs": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.04em",
+                  fontWeight: "500",
+                },
+              ],
+              "headline-xl": [
+                "36px",
+                { lineHeight: "44px", fontWeight: "700" },
+              ],
+              "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+              "label-md": ["14px", { lineHeight: "20px", fontWeight: "500" }],
+              "headline-sm": [
+                "20px",
+                { lineHeight: "28px", fontWeight: "600" },
+              ],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "700" },
+              ],
+              "headline-lg": [
+                "30px",
+                { lineHeight: "36px", fontWeight: "700" },
+              ],
+              "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "code-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+            },
           },
-          "borderRadius": {
-            "DEFAULT": "0.25rem",
-            "lg": "0.5rem",
-            "xl": "0.75rem",
-            "full": "9999px"
-          },
-          "spacing": {
-            "space-sm": "0.5rem",
-            "gutter": "1.5rem",
-            "space-md": "1rem",
-            "space-xl": "2rem",
-            "space-lg": "1.5rem",
-            "margin": "1.5rem",
-            "space-xs": "0.25rem"
-          },
-          "fontFamily": {
-            "body-md": ["Inter"],
-            "title-md": ["Manrope"],
-            "label-xs": ["Inter"],
-            "headline-xl": ["Manrope"],
-            "label-sm": ["Inter"],
-            "label-md": ["Inter"],
-            "headline-sm": ["Manrope"],
-            "headline-md": ["Manrope"],
-            "headline-lg": ["Manrope"],
-            "body-sm": ["Inter"],
-            "code-md": ["JetBrains Mono"],
-            "body-lg": ["Inter"]
-          },
-          "fontSize": {
-            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-            "title-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
-            "label-xs": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
-            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }],
-            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
-            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
-            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
-            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
-            "headline-lg": ["30px", { "lineHeight": "36px", "fontWeight": "700" }],
-            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-            "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
-          }
-        }
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 20;
       }
-    }
-  </script>
-<style>
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
-    }
-    .material-symbols-outlined.fill-icon {
-      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
-    }
-  </style>
-</head>
-<body class="bg-cv-background text-cv-text antialiased selection:bg-cv-primary-subtle selection:text-cv-primary min-h-screen relative overflow-hidden">
-<!-- Desktop App Background Canvas (SideNav + TopBar + Workspace) -->
-<div class="flex h-screen w-full overflow-hidden select-none">
-<!-- SideNavBar (Shared Component) -->
-<aside class="fixed top-0 left-0 h-screen w-60 z-30 bg-cv-surface border-r border-cv-border flex flex-col justify-between p-4">
-<!-- Nav Header / Brand -->
-<div class="flex flex-col gap-6">
-<div class="flex items-center gap-3 px-1">
-<div class="w-8 h-8 rounded-lg bg-cv-primary flex items-center justify-center text-white font-headline-sm text-headline-sm font-bold shadow-sm">
-<span class="material-symbols-outlined text-[20px] text-white">cloud</span>
-</div>
-<div>
-<div class="font-headline-sm text-headline-sm font-bold text-cv-text tracking-tight leading-none">CloudVault</div>
-<div class="font-label-xs text-label-xs text-cv-text-muted mt-0.5 tracking-wider uppercase">Enterprise Storage</div>
-</div>
-</div>
-<!-- Navigation Tabs -->
-<nav class="flex flex-col gap-1">
-<!-- All Files (Active) -->
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-cv-primary-subtle text-cv-primary font-medium hover:bg-cv-surface-hover transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]">folder</span>
-<span class="font-label-md text-label-md">All Files</span>
-</a>
-<!-- Recent -->
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]">schedule</span>
-<span class="font-label-md text-label-md">Recent</span>
-</a>
-<!-- Shared -->
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]">group</span>
-<span class="font-label-md text-label-md">Shared</span>
-</a>
-<!-- Starred -->
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]">star</span>
-<span class="font-label-md text-label-md">Starred</span>
-</a>
-<!-- Trash -->
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]">delete</span>
-<span class="font-label-md text-label-md">Trash</span>
-</a>
-<!-- Settings -->
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]">settings</span>
-<span class="font-label-md text-label-md">Settings</span>
-</a>
-</nav>
-</div>
-<!-- Upgraded Storage Management Box & Footers -->
-<div class="flex flex-col gap-3">
-<!-- Upgraded Storage Pool Card -->
-<div class="p-3 bg-cv-surface-muted rounded-lg border border-cv-border">
-<div class="flex items-center justify-between mb-1.5">
-<span class="font-label-xs text-label-xs text-cv-text-muted tracking-wider uppercase">Storage Pool</span>
-<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-cv-success-subtle text-cv-success">1 TB Active</span>
-</div>
-<div class="font-body-sm text-body-sm font-medium text-cv-text mb-2">74.6 GB of 1.0 TB used</div>
-<!-- Capacity bar: 7.5% capacity -->
-<div class="w-full bg-cv-border-strong rounded-full h-1.5 overflow-hidden">
-<div class="bg-cv-primary h-1.5 rounded-full" style="width: 7.46%;"></div>
-</div>
-<div class="flex items-center justify-between text-[11px] text-cv-text-muted mt-1.5 font-label-xs">
-<span>7.5% utilized</span>
-<span>925.4 GB free</span>
-</div>
-</div>
-<!-- Footer Links -->
-<div class="flex flex-col gap-1 pt-1 border-t border-cv-border">
-<a class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[18px]">description</span>
-<span class="font-label-sm text-label-sm">Documentation</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[18px]">cloud</span>
-<span class="font-label-sm text-label-sm">Storage Management</span>
-</a>
-<button class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-cv-text-subtle hover:bg-cv-surface-hover hover:text-cv-text text-left transition-colors duration-150 w-full mt-1" type="button">
-<span class="material-symbols-outlined text-[18px]">first_page</span>
-<span class="font-label-sm text-label-sm">Collapse</span>
-</button>
-</div>
-</div>
-</aside>
-<!-- Main Workspace Container -->
-<div class="flex-1 ml-60 flex flex-col h-screen overflow-hidden">
-<!-- TopNavBar (Shared Component) -->
-<header class="sticky top-0 z-20 h-14 w-full bg-cv-surface border-b border-cv-border flex items-center justify-between px-6">
-<!-- Search bar on left -->
-<div class="flex items-center gap-3 w-80">
-<div class="relative w-full">
-<span class="material-symbols-outlined absolute left-3 top-2.5 text-cv-text-muted text-[18px]">search</span>
-<input class="w-full h-9 pl-9 pr-3 text-body-sm font-body-sm bg-cv-surface-muted rounded-md border border-cv-border text-cv-text placeholder-cv-text-muted focus:outline-none focus:border-cv-primary focus:ring-1 focus:ring-cv-primary transition-colors" placeholder="Search files, teams, audits..." type="text"/>
-</div>
-</div>
-<!-- Trailing actions -->
-<div class="flex items-center gap-3">
-<button aria-label="Notifications" class="p-2 rounded-md hover:bg-cv-surface-hover text-cv-text-muted transition-colors relative" type="button">
-<span class="material-symbols-outlined text-[20px]">notifications</span>
-<span class="w-2 h-2 rounded-full bg-cv-primary absolute top-2 right-2"></span>
-</button>
-<div class="h-4 w-[1px] bg-cv-border mx-1"></div>
-<button class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md bg-cv-primary text-white font-label-md text-label-md font-medium hover:bg-cv-primary-hover active:bg-cv-primary-active transition-colors" type="button">
-<span class="material-symbols-outlined text-[18px]">upload</span>
-<span>Upload</span>
-</button>
-<!-- User Profile -->
-<div class="flex items-center gap-2 pl-2">
-<div class="w-8 h-8 rounded-full bg-cv-primary-subtle border border-cv-border-strong flex items-center justify-center font-label-sm text-label-sm font-semibold text-cv-primary">
-              MK
+      .material-symbols-outlined.fill-icon {
+        font-variation-settings:
+          "FILL" 1,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 20;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-cv-background text-cv-text antialiased selection:bg-cv-primary-subtle selection:text-cv-primary min-h-screen relative overflow-hidden"
+  >
+    <!-- Desktop App Background Canvas (SideNav + TopBar + Workspace) -->
+    <div class="flex h-screen w-full overflow-hidden select-none">
+      <!-- SideNavBar (Shared Component) -->
+      <aside
+        class="fixed top-0 left-0 h-screen w-60 z-30 bg-cv-surface border-r border-cv-border flex flex-col justify-between p-4"
+      >
+        <!-- Nav Header / Brand -->
+        <div class="flex flex-col gap-6">
+          <div class="flex items-center gap-3 px-1">
+            <div
+              class="w-8 h-8 rounded-lg bg-cv-primary flex items-center justify-center text-white font-headline-sm text-headline-sm font-bold shadow-sm"
+            >
+              <span class="material-symbols-outlined text-[20px] text-white"
+                >cloud</span
+              >
             </div>
-</div>
-</div>
-</header>
-<!-- Sub-canvas / Files Data Table (Blurred / Dimmed context behind modal) -->
-<main class="flex-1 p-6 overflow-y-auto bg-cv-background">
-<div class="max-w-[1440px] mx-auto space-y-4">
-<div class="flex items-center justify-between pb-2 border-b border-cv-border">
-<div>
-<h1 class="font-headline-md text-headline-md font-bold text-cv-text">Enterprise Workspace Files</h1>
-<p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">Secure decentralized team vault</p>
-</div>
-<div class="flex items-center gap-2">
-<span class="inline-flex items-center px-2.5 py-1 rounded text-label-sm font-label-sm bg-cv-success-subtle text-cv-success font-medium">Team Professional Plan</span>
-</div>
-</div>
-<!-- Dummy table rows showing behind modal -->
-<div class="bg-cv-surface rounded-lg border border-cv-border overflow-hidden">
-<div class="grid grid-cols-12 bg-cv-surface-muted px-4 py-2.5 text-label-xs font-label-xs text-cv-text-muted uppercase tracking-wider border-b border-cv-border">
-<div class="col-span-5">Name</div>
-<div class="col-span-2">Owner</div>
-<div class="col-span-2">Last Modified</div>
-<div class="col-span-2">File Size</div>
-<div class="col-span-1 text-right">Actions</div>
-</div>
-<div class="divide-y divide-cv-border text-body-sm font-body-sm text-cv-text">
-<div class="grid grid-cols-12 px-4 py-3 items-center">
-<div class="col-span-5 flex items-center gap-2.5">
-<span class="material-symbols-outlined text-cv-primary text-[20px]">folder</span>
-<span class="font-medium">Q1-2025-Financial-Audits</span>
-</div>
-<div class="col-span-2 text-cv-text-muted">Martin Kariuki</div>
-<div class="col-span-2 text-cv-text-muted">Today at 10:14 AM</div>
-<div class="col-span-2 text-cv-text-muted">1.4 GB</div>
-<div class="col-span-1 text-right text-cv-text-muted"><span class="material-symbols-outlined text-[18px]">more_vert</span></div>
-</div>
-<div class="grid grid-cols-12 px-4 py-3 items-center">
-<div class="col-span-5 flex items-center gap-2.5">
-<span class="material-symbols-outlined text-cv-info text-[20px]">description</span>
-<span class="font-medium">Annual_Compliance_Framework.pdf</span>
-</div>
-<div class="col-span-2 text-cv-text-muted">Legal Ops</div>
-<div class="col-span-2 text-cv-text-muted">Yesterday</div>
-<div class="col-span-2 text-cv-text-muted">24.8 MB</div>
-<div class="col-span-1 text-right text-cv-text-muted"><span class="material-symbols-outlined text-[18px]">more_vert</span></div>
-</div>
-<div class="grid grid-cols-12 px-4 py-3 items-center">
-<div class="col-span-5 flex items-center gap-2.5">
-<span class="material-symbols-outlined text-cv-file-audio text-[20px]">folder_zip</span>
-<span class="font-medium">Global-Infrastructure-Backups-2025.tar</span>
-</div>
-<div class="col-span-2 text-cv-text-muted">DevOps Automated</div>
-<div class="col-span-2 text-cv-text-muted">Mar 28, 2025</div>
-<div class="col-span-2 text-cv-text-muted">48.2 GB</div>
-<div class="col-span-1 text-right text-cv-text-muted"><span class="material-symbols-outlined text-[18px]">more_vert</span></div>
-</div>
-</div>
-</div>
-</div>
-</main>
-</div>
-</div>
-<!-- Modal Backdrop Overlay (Explicitly required: rgba(32, 37, 34, 0.45)) -->
-<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#202522]/45 backdrop-blur-[1px]">
-<!-- Modal Container: Exactly 600px wide, rounded-lg (8px), clean border, subtle shadow -->
-<div aria-labelledby="modal-headline" aria-modal="true" class="bg-cv-surface w-full max-w-[600px] rounded-lg border border-cv-border shadow-[0_12px_32px_rgba(32,37,34,0.12)] overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200" role="dialog">
-<!-- Modal Inner Padding Container -->
-<div class="p-6 space-y-5">
-<!-- 1. Success Header -->
-<div class="flex items-start gap-4">
-<div class="w-12 h-12 rounded-full bg-cv-success-subtle border border-cv-success/20 flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined fill-icon text-cv-success text-[26px]">check_circle</span>
-</div>
-<div class="flex-1">
-<div class="flex items-center justify-between">
-<span class="font-label-xs text-label-xs uppercase tracking-wider font-semibold text-cv-success px-2 py-0.5 rounded bg-cv-success-subtle">
-                Payment Confirmed
-              </span>
-<span class="font-code-md text-code-md text-cv-text-muted">INV-88391</span>
-</div>
-<h2 class="font-headline-md text-headline-md font-bold text-cv-text tracking-tight mt-1" id="modal-headline">
-              Payment successful
-            </h2>
-<p class="font-body-sm text-body-sm text-cv-text-muted mt-1 leading-normal">
-              Your workspace has been upgraded to <strong class="text-cv-text font-semibold">Team Professional</strong>. 1 TB pooled storage is active immediately.
-            </p>
-</div>
-</div>
-<!-- 2. Receipt & Order Details Card -->
-<div class="bg-cv-surface-muted rounded-lg border border-cv-border divide-y divide-cv-border overflow-hidden">
-<!-- Card Header -->
-<div class="px-4 py-2.5 bg-cv-surface flex items-center justify-between">
-<span class="font-label-xs text-label-xs font-semibold text-cv-text-muted tracking-wider">RECEIPT #CV-2025-88391</span>
-<span class="font-label-xs text-label-xs text-cv-text-muted">March 30, 2025</span>
-</div>
-<!-- Plan Specifics -->
-<div class="p-4 bg-cv-surface/60">
-<div class="flex items-start justify-between">
-<div>
-<div class="font-title-md text-title-md font-semibold text-cv-text">Team Professional (Annual Billing)</div>
-<div class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">1 TB pooled storage • 5 GB max file size • 25 team member seats</div>
-</div>
-<div class="text-right">
-<div class="font-headline-sm text-headline-sm font-bold text-cv-primary">$420.80 <span class="font-label-xs text-label-xs font-normal text-cv-text-muted">USD</span></div>
-<span class="font-label-xs text-label-xs text-cv-success font-medium">Billed Annually</span>
-</div>
-</div>
-<!-- Feature Badges -->
-<div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-cv-border">
-<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-cv-surface text-cv-text font-label-xs text-label-xs border border-cv-border">
-<span class="material-symbols-outlined text-[14px] text-cv-primary">cloud</span>
-                1.0 TB Multi-Region Vault
-              </span>
-<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-cv-surface text-cv-text font-label-xs text-label-xs border border-cv-border">
-<span class="material-symbols-outlined text-[14px] text-cv-primary">group</span>
-                25 Seats Included
-              </span>
-<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-cv-surface text-cv-text font-label-xs text-label-xs border border-cv-border">
-<span class="material-symbols-outlined text-[14px] text-cv-primary">verified_user</span>
-                SOC-2 Type II Encryption
-              </span>
-</div>
-</div>
-<!-- Transaction Summary Grid -->
-<div class="p-4 grid grid-cols-2 gap-y-3 gap-x-4 bg-cv-surface-muted text-body-sm font-body-sm">
-<div>
-<div class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider">Payment Method</div>
-<div class="font-medium text-cv-text mt-0.5 flex items-center gap-1.5">
-<span class="inline-flex items-center justify-center px-1 py-0.5 rounded bg-cv-surface border border-cv-border-strong text-[11px] font-bold text-cv-text tracking-tighter">MC</span>
-                Corporate Mastercard ending in 8492
+            <div>
+              <div
+                class="font-headline-sm text-headline-sm font-bold text-cv-text tracking-tight leading-none"
+              >
+                CloudVault
               </div>
-</div>
-<div>
-<div class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider">Billing Contact / Admin</div>
-<div class="font-medium text-cv-text mt-0.5">Martin Kariuki (Enterprise Admin)</div>
-</div>
-<div>
-<div class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider">Transaction ID</div>
-<div class="font-code-md text-code-md text-cv-text font-mono text-[13px] mt-0.5 flex items-center gap-1">
-<span>tx_cv_98a72f04c</span>
-<button class="text-cv-text-muted hover:text-cv-primary transition-colors" title="Copy Transaction ID" type="button">
-<span class="material-symbols-outlined text-[14px]">content_copy</span>
-</button>
-</div>
-</div>
-<div>
-<div class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider">Next Scheduled Renewal</div>
-<div class="font-medium text-cv-text mt-0.5">March 30, 2026 ($432.00/yr)</div>
-</div>
-</div>
-</div>
-<!-- 3. Post-Upgrade Quick Status & Info Banner -->
-<div class="space-y-2.5">
-<!-- Storage Expansion Notice -->
-<div class="p-3 bg-cv-success-subtle/70 rounded-lg border border-cv-success/30 flex items-center justify-between">
-<div class="flex items-center gap-2.5">
-<span class="material-symbols-outlined text-cv-success text-[20px]">expand</span>
-<div class="text-body-sm font-body-sm text-cv-text">
-<span class="font-semibold text-cv-primary">Storage pool expanded:</span> 1 TB now available (74.6 GB used • 925.4 GB free)
+              <div
+                class="font-label-xs text-label-xs text-cv-text-muted mt-0.5 tracking-wider uppercase"
+              >
+                Enterprise Storage
               </div>
-</div>
-<span class="font-label-xs text-label-xs font-semibold text-cv-success uppercase tracking-wider">Active</span>
-</div>
-<!-- Email Dispatch Notification -->
-<div class="flex items-center gap-2 px-1 text-cv-text-muted text-label-xs font-label-xs">
-<span class="material-symbols-outlined text-[16px] text-cv-text-muted">mail</span>
-<span>A copy of this tax invoice has been emailed to <span class="font-medium text-cv-text underline decoration-cv-border-strong">billing@company.com</span></span>
-</div>
-</div>
-</div>
-<!-- 4. Modal Action Footer -->
-<div class="px-6 py-4 bg-cv-surface-muted border-t border-cv-border flex items-center justify-between">
-<div class="flex items-center gap-1.5 text-cv-text-muted font-label-xs text-label-xs">
-<span class="material-symbols-outlined text-[15px] text-cv-success">lock</span>
-<span>Encrypted payment processed via Stripe Payments Europe</span>
-</div>
-<div class="flex items-center gap-3">
-<!-- Secondary Action: Download PDF receipt -->
-<button class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md bg-cv-surface border border-cv-border-strong text-cv-text font-label-md text-label-md font-medium hover:bg-cv-surface-hover active:bg-cv-surface-muted transition-colors focus:outline-none focus:ring-2 focus:ring-cv-primary/30" type="button">
-<span class="material-symbols-outlined text-[18px]">download</span>
-<span>Download PDF receipt</span>
-</button>
-<!-- Primary Action: Return to files / Done -->
-<button class="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-md bg-cv-primary border border-cv-primary text-white font-label-md text-label-md font-medium hover:bg-cv-primary-hover active:bg-cv-primary-active transition-colors focus:outline-none focus:ring-2 focus:ring-cv-primary/40 shadow-sm" type="button">
-<span>Return to files</span>
-<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</button>
-</div>
-</div>
-</div>
-</div>
-</body></html>
+            </div>
+          </div>
+          <!-- Navigation Tabs -->
+          <nav class="flex flex-col gap-1">
+            <!-- All Files (Active) -->
+            <a
+              class="flex items-center gap-3 px-3 py-2 rounded-lg bg-cv-primary-subtle text-cv-primary font-medium hover:bg-cv-surface-hover transition-colors duration-150"
+              href="#"
+            >
+              <span class="material-symbols-outlined text-[20px]">folder</span>
+              <span class="font-label-md text-label-md">All Files</span>
+            </a>
+            <!-- Recent -->
+            <a
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150"
+              href="#"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >schedule</span
+              >
+              <span class="font-label-md text-label-md">Recent</span>
+            </a>
+            <!-- Shared -->
+            <a
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150"
+              href="#"
+            >
+              <span class="material-symbols-outlined text-[20px]">group</span>
+              <span class="font-label-md text-label-md">Shared</span>
+            </a>
+            <!-- Starred -->
+            <a
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150"
+              href="#"
+            >
+              <span class="material-symbols-outlined text-[20px]">star</span>
+              <span class="font-label-md text-label-md">Starred</span>
+            </a>
+            <!-- Trash -->
+            <a
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150"
+              href="#"
+            >
+              <span class="material-symbols-outlined text-[20px]">delete</span>
+              <span class="font-label-md text-label-md">Trash</span>
+            </a>
+            <!-- Settings -->
+            <a
+              class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted font-normal hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150"
+              href="#"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >settings</span
+              >
+              <span class="font-label-md text-label-md">Settings</span>
+            </a>
+          </nav>
+        </div>
+        <!-- Upgraded Storage Management Box & Footers -->
+        <div class="flex flex-col gap-3">
+          <!-- Upgraded Storage Pool Card -->
+          <div
+            class="p-3 bg-cv-surface-muted rounded-lg border border-cv-border"
+          >
+            <div class="flex items-center justify-between mb-1.5">
+              <span
+                class="font-label-xs text-label-xs text-cv-text-muted tracking-wider uppercase"
+                >Storage Pool</span
+              >
+              <span
+                class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-cv-success-subtle text-cv-success"
+                >1 TB Active</span
+              >
+            </div>
+            <div
+              class="font-body-sm text-body-sm font-medium text-cv-text mb-2"
+            >
+              74.6 GB of 1.0 TB used
+            </div>
+            <!-- Capacity bar: 7.5% capacity -->
+            <div
+              class="w-full bg-cv-border-strong rounded-full h-1.5 overflow-hidden"
+            >
+              <div
+                class="bg-cv-primary h-1.5 rounded-full"
+                style="width: 7.46%"
+              ></div>
+            </div>
+            <div
+              class="flex items-center justify-between text-[11px] text-cv-text-muted mt-1.5 font-label-xs"
+            >
+              <span>7.5% utilized</span>
+              <span>925.4 GB free</span>
+            </div>
+          </div>
+          <!-- Footer Links -->
+          <div class="flex flex-col gap-1 pt-1 border-t border-cv-border">
+            <a
+              class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150"
+              href="#"
+            >
+              <span class="material-symbols-outlined text-[18px]"
+                >description</span
+              >
+              <span class="font-label-sm text-label-sm">Documentation</span>
+            </a>
+            <a
+              class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text transition-colors duration-150"
+              href="#"
+            >
+              <span class="material-symbols-outlined text-[18px]">cloud</span>
+              <span class="font-label-sm text-label-sm"
+                >Storage Management</span
+              >
+            </a>
+            <button
+              class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-cv-text-subtle hover:bg-cv-surface-hover hover:text-cv-text text-left transition-colors duration-150 w-full mt-1"
+              type="button"
+            >
+              <span class="material-symbols-outlined text-[18px]"
+                >first_page</span
+              >
+              <span class="font-label-sm text-label-sm">Collapse</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <!-- Main Workspace Container -->
+      <div class="flex-1 ml-60 flex flex-col h-screen overflow-hidden">
+        <!-- TopNavBar (Shared Component) -->
+        <header
+          class="sticky top-0 z-20 h-14 w-full bg-cv-surface border-b border-cv-border flex items-center justify-between px-6"
+        >
+          <!-- Search bar on left -->
+          <div class="flex items-center gap-3 w-80">
+            <div class="relative w-full">
+              <span
+                class="material-symbols-outlined absolute left-3 top-2.5 text-cv-text-muted text-[18px]"
+                >search</span
+              >
+              <input
+                class="w-full h-9 pl-9 pr-3 text-body-sm font-body-sm bg-cv-surface-muted rounded-md border border-cv-border text-cv-text placeholder-cv-text-muted focus:outline-none focus:border-cv-primary focus:ring-1 focus:ring-cv-primary transition-colors"
+                placeholder="Search files, teams, audits..."
+                type="text"
+              />
+            </div>
+          </div>
+          <!-- Trailing actions -->
+          <div class="flex items-center gap-3">
+            <button
+              aria-label="Notifications"
+              class="p-2 rounded-md hover:bg-cv-surface-hover text-cv-text-muted transition-colors relative"
+              type="button"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >notifications</span
+              >
+              <span
+                class="w-2 h-2 rounded-full bg-cv-primary absolute top-2 right-2"
+              ></span>
+            </button>
+            <div class="h-4 w-[1px] bg-cv-border mx-1"></div>
+            <button
+              class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md bg-cv-primary text-white font-label-md text-label-md font-medium hover:bg-cv-primary-hover active:bg-cv-primary-active transition-colors"
+              type="button"
+            >
+              <span class="material-symbols-outlined text-[18px]">upload</span>
+              <span>Upload</span>
+            </button>
+            <!-- User Profile -->
+            <div class="flex items-center gap-2 pl-2">
+              <div
+                class="w-8 h-8 rounded-full bg-cv-primary-subtle border border-cv-border-strong flex items-center justify-center font-label-sm text-label-sm font-semibold text-cv-primary"
+              >
+                MK
+              </div>
+            </div>
+          </div>
+        </header>
+        <!-- Sub-canvas / Files Data Table (Blurred / Dimmed context behind modal) -->
+        <main class="flex-1 p-6 overflow-y-auto bg-cv-background">
+          <div class="max-w-[1440px] mx-auto space-y-4">
+            <div
+              class="flex items-center justify-between pb-2 border-b border-cv-border"
+            >
+              <div>
+                <h1
+                  class="font-headline-md text-headline-md font-bold text-cv-text"
+                >
+                  Enterprise Workspace Files
+                </h1>
+                <p class="font-body-sm text-body-sm text-cv-text-muted mt-0.5">
+                  Secure decentralized team vault
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span
+                  class="inline-flex items-center px-2.5 py-1 rounded text-label-sm font-label-sm bg-cv-success-subtle text-cv-success font-medium"
+                  >Team Professional Plan</span
+                >
+              </div>
+            </div>
+            <!-- Dummy table rows showing behind modal -->
+            <div
+              class="bg-cv-surface rounded-lg border border-cv-border overflow-hidden"
+            >
+              <div
+                class="grid grid-cols-12 bg-cv-surface-muted px-4 py-2.5 text-label-xs font-label-xs text-cv-text-muted uppercase tracking-wider border-b border-cv-border"
+              >
+                <div class="col-span-5">Name</div>
+                <div class="col-span-2">Owner</div>
+                <div class="col-span-2">Last Modified</div>
+                <div class="col-span-2">File Size</div>
+                <div class="col-span-1 text-right">Actions</div>
+              </div>
+              <div
+                class="divide-y divide-cv-border text-body-sm font-body-sm text-cv-text"
+              >
+                <div class="grid grid-cols-12 px-4 py-3 items-center">
+                  <div class="col-span-5 flex items-center gap-2.5">
+                    <span
+                      class="material-symbols-outlined text-cv-primary text-[20px]"
+                      >folder</span
+                    >
+                    <span class="font-medium">Q1-2025-Financial-Audits</span>
+                  </div>
+                  <div class="col-span-2 text-cv-text-muted">
+                    Martin Kariuki
+                  </div>
+                  <div class="col-span-2 text-cv-text-muted">
+                    Today at 10:14 AM
+                  </div>
+                  <div class="col-span-2 text-cv-text-muted">1.4 GB</div>
+                  <div class="col-span-1 text-right text-cv-text-muted">
+                    <span class="material-symbols-outlined text-[18px]"
+                      >more_vert</span
+                    >
+                  </div>
+                </div>
+                <div class="grid grid-cols-12 px-4 py-3 items-center">
+                  <div class="col-span-5 flex items-center gap-2.5">
+                    <span
+                      class="material-symbols-outlined text-cv-info text-[20px]"
+                      >description</span
+                    >
+                    <span class="font-medium"
+                      >Annual_Compliance_Framework.pdf</span
+                    >
+                  </div>
+                  <div class="col-span-2 text-cv-text-muted">Legal Ops</div>
+                  <div class="col-span-2 text-cv-text-muted">Yesterday</div>
+                  <div class="col-span-2 text-cv-text-muted">24.8 MB</div>
+                  <div class="col-span-1 text-right text-cv-text-muted">
+                    <span class="material-symbols-outlined text-[18px]"
+                      >more_vert</span
+                    >
+                  </div>
+                </div>
+                <div class="grid grid-cols-12 px-4 py-3 items-center">
+                  <div class="col-span-5 flex items-center gap-2.5">
+                    <span
+                      class="material-symbols-outlined text-cv-file-audio text-[20px]"
+                      >folder_zip</span
+                    >
+                    <span class="font-medium"
+                      >Global-Infrastructure-Backups-2025.tar</span
+                    >
+                  </div>
+                  <div class="col-span-2 text-cv-text-muted">
+                    DevOps Automated
+                  </div>
+                  <div class="col-span-2 text-cv-text-muted">Mar 28, 2025</div>
+                  <div class="col-span-2 text-cv-text-muted">48.2 GB</div>
+                  <div class="col-span-1 text-right text-cv-text-muted">
+                    <span class="material-symbols-outlined text-[18px]"
+                      >more_vert</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- Modal Backdrop Overlay (Explicitly required: rgba(32, 37, 34, 0.45)) -->
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#202522]/45 backdrop-blur-[1px]"
+    >
+      <!-- Modal Container: Exactly 600px wide, rounded-lg (8px), clean border, subtle shadow -->
+      <div
+        aria-labelledby="modal-headline"
+        aria-modal="true"
+        class="bg-cv-surface w-full max-w-[600px] rounded-lg border border-cv-border shadow-[0_12px_32px_rgba(32,37,34,0.12)] overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200"
+        role="dialog"
+      >
+        <!-- Modal Inner Padding Container -->
+        <div class="p-6 space-y-5">
+          <!-- 1. Success Header -->
+          <div class="flex items-start gap-4">
+            <div
+              class="w-12 h-12 rounded-full bg-cv-success-subtle border border-cv-success/20 flex items-center justify-center shrink-0"
+            >
+              <span
+                class="material-symbols-outlined fill-icon text-cv-success text-[26px]"
+                >check_circle</span
+              >
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span
+                  class="font-label-xs text-label-xs uppercase tracking-wider font-semibold text-cv-success px-2 py-0.5 rounded bg-cv-success-subtle"
+                >
+                  Payment Confirmed
+                </span>
+                <span class="font-code-md text-code-md text-cv-text-muted"
+                  >INV-88391</span
+                >
+              </div>
+              <h2
+                class="font-headline-md text-headline-md font-bold text-cv-text tracking-tight mt-1"
+                id="modal-headline"
+              >
+                Payment successful
+              </h2>
+              <p
+                class="font-body-sm text-body-sm text-cv-text-muted mt-1 leading-normal"
+              >
+                Your workspace has been upgraded to
+                <strong class="text-cv-text font-semibold"
+                  >Team Professional</strong
+                >. 1 TB pooled storage is active immediately.
+              </p>
+            </div>
+          </div>
+          <!-- 2. Receipt & Order Details Card -->
+          <div
+            class="bg-cv-surface-muted rounded-lg border border-cv-border divide-y divide-cv-border overflow-hidden"
+          >
+            <!-- Card Header -->
+            <div
+              class="px-4 py-2.5 bg-cv-surface flex items-center justify-between"
+            >
+              <span
+                class="font-label-xs text-label-xs font-semibold text-cv-text-muted tracking-wider"
+                >RECEIPT #CV-2025-88391</span
+              >
+              <span class="font-label-xs text-label-xs text-cv-text-muted"
+                >March 30, 2025</span
+              >
+            </div>
+            <!-- Plan Specifics -->
+            <div class="p-4 bg-cv-surface/60">
+              <div class="flex items-start justify-between">
+                <div>
+                  <div
+                    class="font-title-md text-title-md font-semibold text-cv-text"
+                  >
+                    Team Professional (Annual Billing)
+                  </div>
+                  <div
+                    class="font-body-sm text-body-sm text-cv-text-muted mt-0.5"
+                  >
+                    1 TB pooled storage • 5 GB max file size • 25 team member
+                    seats
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div
+                    class="font-headline-sm text-headline-sm font-bold text-cv-primary"
+                  >
+                    $420.80
+                    <span
+                      class="font-label-xs text-label-xs font-normal text-cv-text-muted"
+                      >USD</span
+                    >
+                  </div>
+                  <span
+                    class="font-label-xs text-label-xs text-cv-success font-medium"
+                    >Billed Annually</span
+                  >
+                </div>
+              </div>
+              <!-- Feature Badges -->
+              <div
+                class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-cv-border"
+              >
+                <span
+                  class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-cv-surface text-cv-text font-label-xs text-label-xs border border-cv-border"
+                >
+                  <span
+                    class="material-symbols-outlined text-[14px] text-cv-primary"
+                    >cloud</span
+                  >
+                  1.0 TB Multi-Region Vault
+                </span>
+                <span
+                  class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-cv-surface text-cv-text font-label-xs text-label-xs border border-cv-border"
+                >
+                  <span
+                    class="material-symbols-outlined text-[14px] text-cv-primary"
+                    >group</span
+                  >
+                  25 Seats Included
+                </span>
+                <span
+                  class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-cv-surface text-cv-text font-label-xs text-label-xs border border-cv-border"
+                >
+                  <span
+                    class="material-symbols-outlined text-[14px] text-cv-primary"
+                    >verified_user</span
+                  >
+                  SOC-2 Type II Encryption
+                </span>
+              </div>
+            </div>
+            <!-- Transaction Summary Grid -->
+            <div
+              class="p-4 grid grid-cols-2 gap-y-3 gap-x-4 bg-cv-surface-muted text-body-sm font-body-sm"
+            >
+              <div>
+                <div
+                  class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider"
+                >
+                  Payment Method
+                </div>
+                <div
+                  class="font-medium text-cv-text mt-0.5 flex items-center gap-1.5"
+                >
+                  <span
+                    class="inline-flex items-center justify-center px-1 py-0.5 rounded bg-cv-surface border border-cv-border-strong text-[11px] font-bold text-cv-text tracking-tighter"
+                    >MC</span
+                  >
+                  Corporate Mastercard ending in 8492
+                </div>
+              </div>
+              <div>
+                <div
+                  class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider"
+                >
+                  Billing Contact / Admin
+                </div>
+                <div class="font-medium text-cv-text mt-0.5">
+                  Martin Kariuki (Enterprise Admin)
+                </div>
+              </div>
+              <div>
+                <div
+                  class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider"
+                >
+                  Transaction ID
+                </div>
+                <div
+                  class="font-code-md text-code-md text-cv-text font-mono text-[13px] mt-0.5 flex items-center gap-1"
+                >
+                  <span>tx_cv_98a72f04c</span>
+                  <button
+                    class="text-cv-text-muted hover:text-cv-primary transition-colors"
+                    title="Copy Transaction ID"
+                    type="button"
+                  >
+                    <span class="material-symbols-outlined text-[14px]"
+                      >content_copy</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div>
+                <div
+                  class="font-label-xs text-label-xs text-cv-text-muted uppercase tracking-wider"
+                >
+                  Next Scheduled Renewal
+                </div>
+                <div class="font-medium text-cv-text mt-0.5">
+                  March 30, 2026 ($432.00/yr)
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 3. Post-Upgrade Quick Status & Info Banner -->
+          <div class="space-y-2.5">
+            <!-- Storage Expansion Notice -->
+            <div
+              class="p-3 bg-cv-success-subtle/70 rounded-lg border border-cv-success/30 flex items-center justify-between"
+            >
+              <div class="flex items-center gap-2.5">
+                <span
+                  class="material-symbols-outlined text-cv-success text-[20px]"
+                  >expand</span
+                >
+                <div class="text-body-sm font-body-sm text-cv-text">
+                  <span class="font-semibold text-cv-primary"
+                    >Storage pool expanded:</span
+                  >
+                  1 TB now available (74.6 GB used • 925.4 GB free)
+                </div>
+              </div>
+              <span
+                class="font-label-xs text-label-xs font-semibold text-cv-success uppercase tracking-wider"
+                >Active</span
+              >
+            </div>
+            <!-- Email Dispatch Notification -->
+            <div
+              class="flex items-center gap-2 px-1 text-cv-text-muted text-label-xs font-label-xs"
+            >
+              <span
+                class="material-symbols-outlined text-[16px] text-cv-text-muted"
+                >mail</span
+              >
+              <span
+                >A copy of this tax invoice has been emailed to
+                <span
+                  class="font-medium text-cv-text underline decoration-cv-border-strong"
+                  >billing@company.com</span
+                ></span
+              >
+            </div>
+          </div>
+        </div>
+        <!-- 4. Modal Action Footer -->
+        <div
+          class="px-6 py-4 bg-cv-surface-muted border-t border-cv-border flex items-center justify-between"
+        >
+          <div
+            class="flex items-center gap-1.5 text-cv-text-muted font-label-xs text-label-xs"
+          >
+            <span class="material-symbols-outlined text-[15px] text-cv-success"
+              >lock</span
+            >
+            <span>Encrypted payment processed via Stripe Payments Europe</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <!-- Secondary Action: Download PDF receipt -->
+            <button
+              class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-md bg-cv-surface border border-cv-border-strong text-cv-text font-label-md text-label-md font-medium hover:bg-cv-surface-hover active:bg-cv-surface-muted transition-colors focus:outline-none focus:ring-2 focus:ring-cv-primary/30"
+              type="button"
+            >
+              <span class="material-symbols-outlined text-[18px]"
+                >download</span
+              >
+              <span>Download PDF receipt</span>
+            </button>
+            <!-- Primary Action: Return to files / Done -->
+            <button
+              class="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-md bg-cv-primary border border-cv-primary text-white font-label-md text-label-md font-medium hover:bg-cv-primary-hover active:bg-cv-primary-active transition-colors focus:outline-none focus:ring-2 focus:ring-cv-primary/40 shadow-sm"
+              type="button"
+            >
+              <span>Return to files</span>
+              <span class="material-symbols-outlined text-[18px]"
+                >arrow_forward</span
+              >
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

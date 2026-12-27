@@ -1,4 +1,4 @@
-import { Clock, HardDrive, LayoutDashboard, Settings, Star, Trash2, X } from "lucide-react";
+import { Clock, CreditCard, HardDrive, LayoutDashboard, Settings, Share2, Star, Trash2, X } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 interface SidebarProps {
@@ -13,6 +13,8 @@ const navigation = [
   { to: "/files/favorites", label: "Favorites", icon: Star, end: false },
   { to: "/files/trash", label: "Trash", icon: Trash2, end: false },
   { to: "/settings", label: "Settings", icon: Settings, end: false },
+  { to: "/billing", label: "Billing", icon: CreditCard, end: false },
+  { to: "/shares", label: "Shared", icon: Share2, end: false },
 ];
 
 export function Sidebar({ open, onClose }: SidebarProps) {

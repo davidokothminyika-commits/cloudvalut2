@@ -1,868 +1,1793 @@
-<!DOCTYPE html>
+<!doctype html>
 
-<html class="h-full bg-cv-background" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>CloudVault — Images &amp; Media Gallery</title>
-<!-- Typography & Icons -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "cv-text-subtle": "#9AA29D",
-            "tertiary-fixed-dim": "#a0c9ff",
-            "outline-variant": "#bfc9c4",
-            "primary": "#034438",
-            "cv-danger-hover": "#A83030",
-            "on-primary-fixed-variant": "#155043",
-            "cv-primary-hover": "#19483D",
-            "cv-file-audio": "#7A4BA8",
-            "cv-danger": "#C43D3D",
-            "cv-text-inverse": "#FFFFFF",
-            "surface-container-lowest": "#ffffff",
-            "cv-warning-subtle": "#FBF0DC",
-            "secondary-fixed-dim": "#85d8a6",
-            "cv-border-strong": "#D2D7D4",
-            "cv-border-focus": "#245C4F",
-            "surface-variant": "#dfe4df",
-            "cv-primary-subtle-hover": "#D6E5E0",
-            "surface-container": "#ebefea",
-            "tertiary-container": "#245587",
-            "cv-surface-muted": "#F3F5F4",
-            "cv-surface-hover": "#F0F2F1",
-            "tertiary-fixed": "#d2e4ff",
-            "surface": "#f6fbf5",
-            "cv-info-subtle": "#E6EEF7",
-            "on-error-container": "#93000a",
-            "cv-primary": "#245C4F",
-            "on-background": "#181d1a",
-            "surface-dim": "#d7dbd6",
-            "on-primary": "#ffffff",
-            "secondary": "#0f6c43",
-            "error-container": "#ffdad6",
-            "surface-container-low": "#f0f5f0",
-            "outline": "#707975",
-            "surface-bright": "#f6fbf5",
-            "cv-border": "#E6E9E7",
-            "secondary-fixed": "#a0f4c1",
-            "on-tertiary-container": "#a1caff",
-            "surface-container-highest": "#dfe4df",
-            "on-tertiary-fixed": "#001c37",
-            "on-surface": "#181d1a",
-            "inverse-primary": "#99d2c1",
-            "inverse-surface": "#2c322e",
-            "tertiary": "#003e6d",
-            "surface-tint": "#31685a",
-            "primary-container": "#245c4f",
-            "on-secondary": "#ffffff",
-            "cv-info": "#2A5A8C",
-            "cv-warning": "#A86A00",
-            "on-secondary-fixed-variant": "#005231",
-            "inverse-on-surface": "#edf2ed",
-            "cv-primary-subtle": "#E6EFEC",
-            "background": "#f6fbf5",
-            "error": "#ba1a1a",
-            "on-secondary-fixed": "#002111",
-            "surface-container-high": "#e5e9e4",
-            "cv-text-muted": "#737B76",
-            "on-surface-variant": "#404945",
-            "on-secondary-container": "#177047",
-            "on-tertiary": "#ffffff",
-            "cv-background": "#F8F9FA",
-            "on-primary-fixed": "#00201a",
-            "on-primary-container": "#9ad2c2",
-            "cv-surface": "#FFFFFF",
-            "cv-success": "#247A50",
-            "primary-fixed-dim": "#99d2c1",
-            "on-error": "#ffffff",
-            "cv-primary-active": "#123630",
-            "secondary-container": "#9df2be",
-            "cv-danger-subtle": "#F8E7E7",
-            "cv-success-subtle": "#E5F2EB",
-            "cv-text": "#202522",
-            "on-tertiary-fixed-variant": "#12497a",
-            "primary-fixed": "#b5eedd"
+<html class="h-full bg-cv-background" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>CloudVault — Images &amp; Media Gallery</title>
+    <!-- Typography & Icons -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "cv-text-subtle": "#9AA29D",
+              "tertiary-fixed-dim": "#a0c9ff",
+              "outline-variant": "#bfc9c4",
+              primary: "#034438",
+              "cv-danger-hover": "#A83030",
+              "on-primary-fixed-variant": "#155043",
+              "cv-primary-hover": "#19483D",
+              "cv-file-audio": "#7A4BA8",
+              "cv-danger": "#C43D3D",
+              "cv-text-inverse": "#FFFFFF",
+              "surface-container-lowest": "#ffffff",
+              "cv-warning-subtle": "#FBF0DC",
+              "secondary-fixed-dim": "#85d8a6",
+              "cv-border-strong": "#D2D7D4",
+              "cv-border-focus": "#245C4F",
+              "surface-variant": "#dfe4df",
+              "cv-primary-subtle-hover": "#D6E5E0",
+              "surface-container": "#ebefea",
+              "tertiary-container": "#245587",
+              "cv-surface-muted": "#F3F5F4",
+              "cv-surface-hover": "#F0F2F1",
+              "tertiary-fixed": "#d2e4ff",
+              surface: "#f6fbf5",
+              "cv-info-subtle": "#E6EEF7",
+              "on-error-container": "#93000a",
+              "cv-primary": "#245C4F",
+              "on-background": "#181d1a",
+              "surface-dim": "#d7dbd6",
+              "on-primary": "#ffffff",
+              secondary: "#0f6c43",
+              "error-container": "#ffdad6",
+              "surface-container-low": "#f0f5f0",
+              outline: "#707975",
+              "surface-bright": "#f6fbf5",
+              "cv-border": "#E6E9E7",
+              "secondary-fixed": "#a0f4c1",
+              "on-tertiary-container": "#a1caff",
+              "surface-container-highest": "#dfe4df",
+              "on-tertiary-fixed": "#001c37",
+              "on-surface": "#181d1a",
+              "inverse-primary": "#99d2c1",
+              "inverse-surface": "#2c322e",
+              tertiary: "#003e6d",
+              "surface-tint": "#31685a",
+              "primary-container": "#245c4f",
+              "on-secondary": "#ffffff",
+              "cv-info": "#2A5A8C",
+              "cv-warning": "#A86A00",
+              "on-secondary-fixed-variant": "#005231",
+              "inverse-on-surface": "#edf2ed",
+              "cv-primary-subtle": "#E6EFEC",
+              background: "#f6fbf5",
+              error: "#ba1a1a",
+              "on-secondary-fixed": "#002111",
+              "surface-container-high": "#e5e9e4",
+              "cv-text-muted": "#737B76",
+              "on-surface-variant": "#404945",
+              "on-secondary-container": "#177047",
+              "on-tertiary": "#ffffff",
+              "cv-background": "#F8F9FA",
+              "on-primary-fixed": "#00201a",
+              "on-primary-container": "#9ad2c2",
+              "cv-surface": "#FFFFFF",
+              "cv-success": "#247A50",
+              "primary-fixed-dim": "#99d2c1",
+              "on-error": "#ffffff",
+              "cv-primary-active": "#123630",
+              "secondary-container": "#9df2be",
+              "cv-danger-subtle": "#F8E7E7",
+              "cv-success-subtle": "#E5F2EB",
+              "cv-text": "#202522",
+              "on-tertiary-fixed-variant": "#12497a",
+              "primary-fixed": "#b5eedd",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "space-xl": "2rem",
+              "space-xs": "0.25rem",
+              gutter: "1.5rem",
+              "space-sm": "0.5rem",
+              "space-lg": "1.5rem",
+              "space-md": "1rem",
+              margin: "1.5rem",
+            },
+            fontFamily: {
+              "body-sm": ["Inter"],
+              "label-xs": ["Inter"],
+              "headline-xl": ["Manrope"],
+              "body-md": ["Inter"],
+              "code-md": ["JetBrains Mono"],
+              "title-md": ["Manrope"],
+              "headline-lg": ["Manrope"],
+              "label-sm": ["Inter"],
+              "headline-md": ["Manrope"],
+              "label-md": ["Inter"],
+              "body-lg": ["Inter"],
+              "headline-sm": ["Manrope"],
+            },
+            fontSize: {
+              "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "label-xs": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.04em",
+                  fontWeight: "500",
+                },
+              ],
+              "headline-xl": [
+                "36px",
+                { lineHeight: "44px", fontWeight: "700" },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "code-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "title-md": ["18px", { lineHeight: "28px", fontWeight: "600" }],
+              "headline-lg": [
+                "30px",
+                { lineHeight: "36px", fontWeight: "700" },
+              ],
+              "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "700" },
+              ],
+              "label-md": ["14px", { lineHeight: "20px", fontWeight: "500" }],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "headline-sm": [
+                "20px",
+                { lineHeight: "28px", fontWeight: "600" },
+              ],
+            },
           },
-          borderRadius: {
-            "DEFAULT": "0.25rem",
-            "lg": "0.5rem",
-            "xl": "0.75rem",
-            "full": "9999px"
-          },
-          spacing: {
-            "space-xl": "2rem",
-            "space-xs": "0.25rem",
-            "gutter": "1.5rem",
-            "space-sm": "0.5rem",
-            "space-lg": "1.5rem",
-            "space-md": "1rem",
-            "margin": "1.5rem"
-          },
-          fontFamily: {
-            "body-sm": ["Inter"],
-            "label-xs": ["Inter"],
-            "headline-xl": ["Manrope"],
-            "body-md": ["Inter"],
-            "code-md": ["JetBrains Mono"],
-            "title-md": ["Manrope"],
-            "headline-lg": ["Manrope"],
-            "label-sm": ["Inter"],
-            "headline-md": ["Manrope"],
-            "label-md": ["Inter"],
-            "body-lg": ["Inter"],
-            "headline-sm": ["Manrope"]
-          },
-          fontSize: {
-            "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
-            "label-xs": ["11px", { lineHeight: "16px", letterSpacing: "0.04em", fontWeight: "500" }],
-            "headline-xl": ["36px", { lineHeight: "44px", fontWeight: "700" }],
-            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
-            "code-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
-            "title-md": ["18px", { lineHeight: "28px", fontWeight: "600" }],
-            "headline-lg": ["30px", { lineHeight: "36px", fontWeight: "700" }],
-            "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }],
-            "headline-md": ["24px", { lineHeight: "32px", fontWeight: "700" }],
-            "label-md": ["14px", { lineHeight: "20px", fontWeight: "500" }],
-            "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
-            "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }]
-          }
-        }
-      }
-    }
-  </script>
-</head>
-<body class="h-full bg-cv-background text-cv-text antialiased selection:bg-cv-primary-subtle selection:text-cv-primary">
-<!-- ========================================================================= -->
-<!-- SIDEBAR NAVIGATION (Shared Component: SideNavBar)                        -->
-<!-- ========================================================================= -->
-<aside class="fixed top-0 left-0 h-screen w-60 z-30 bg-cv-surface border-r border-cv-border flex flex-col justify-between p-4 select-none">
-<div class="flex flex-col gap-6">
-<!-- Header / Logo -->
-<div class="flex items-center gap-3 px-2 py-1">
-<div class="w-8 h-8 rounded-lg bg-cv-primary flex items-center justify-center text-cv-text-inverse font-headline-sm text-headline-sm font-bold shadow-sm">
-<span class="material-symbols-outlined text-[20px]" data-icon="cloud">cloud</span>
-</div>
-<div class="flex flex-col">
-<span class="font-headline-sm text-headline-sm font-bold text-cv-text tracking-tight leading-tight">CloudVault</span>
-<span class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted">Enterprise Storage</span>
-</div>
-</div>
-<!-- Main Navigation Tabs -->
-<nav class="flex flex-col gap-1">
-<!-- All Files (Active parent destination) -->
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-cv-primary-subtle text-cv-primary font-label-md text-label-md font-medium transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]" data-icon="folder" data-weight="fill" style="font-variation-settings: 'FILL' 1;">folder</span>
-<span>All Files</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-normal transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]" data-icon="schedule">schedule</span>
-<span>Recent</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-normal transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]" data-icon="group">group</span>
-<span>Shared</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-normal transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]" data-icon="star">star</span>
-<span>Starred</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-normal transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span>
-<span>Trash</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-normal transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
-<span>Settings</span>
-</a>
-</nav>
-</div>
-<!-- Sidebar Footer Actions & Capacity Summary -->
-<div class="flex flex-col gap-3 pt-4 border-t border-cv-border">
-<!-- Media Enclave Integrity Indicator -->
-<div class="p-3 bg-cv-surface-muted rounded-lg border border-cv-border text-left">
-<div class="flex items-center justify-between mb-1.5">
-<span class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold">Tenant Enclave</span>
-<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-cv-success-subtle text-cv-success">HSM Verified</span>
-</div>
-<div class="w-full bg-cv-border rounded-full h-1.5 overflow-hidden">
-<div class="bg-cv-primary h-1.5 rounded-full" style="width: 6.8%"></div>
-</div>
-<div class="flex justify-between items-center mt-1.5 font-label-xs text-label-xs text-cv-text-muted">
-<span>6.8 GB Used</span>
-<span>100 TB Pool</span>
-</div>
-</div>
-<!-- Footer navigation tabs -->
-<nav class="flex flex-col gap-0.5">
-<a class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-normal transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[18px]" data-icon="description">description</span>
-<span>Documentation</span>
-</a>
-<a class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-normal transition-colors duration-150" href="#">
-<span class="material-symbols-outlined text-[18px]" data-icon="cloud">cloud</span>
-<span>Storage Management</span>
-</a>
-</nav>
-<!-- Collapse CTA -->
-<button class="flex items-center justify-between w-full px-3 py-1.5 text-cv-text-muted hover:bg-cv-surface-hover rounded-lg font-label-sm text-label-sm transition-colors duration-150" type="button">
-<span class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]" data-icon="first_page">first_page</span>
-<span>Collapse</span>
-</span>
-<span class="font-code-md text-[11px] text-cv-text-subtle">⌥[</span>
-</button>
-</div>
-</aside>
-<!-- ========================================================================= -->
-<!-- MAIN SHELL WRAPPER                                                        -->
-<!-- ========================================================================= -->
-<div class="pl-60 min-h-screen flex flex-col">
-<!-- ======================================================================= -->
-<!-- TOP NAVIGATION BAR (Shared Component: TopNavBar)                         -->
-<!-- ======================================================================= -->
-<header class="sticky top-0 z-20 h-14 w-full bg-cv-surface border-b border-cv-border">
-<div class="flex items-center justify-between h-14 px-6 w-full max-w-[1440px] mx-auto">
-<!-- Left: Search with Monospace Shortcut -->
-<div class="flex items-center gap-3 w-96">
-<div class="relative w-full">
-<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-cv-text-muted">
-<span class="material-symbols-outlined text-[18px]" data-icon="search">search</span>
-</span>
-<input class="w-full h-9 pl-9 pr-14 bg-cv-surface-muted border border-cv-border rounded-md font-body-sm text-body-sm text-cv-text placeholder:text-cv-text-muted focus:outline-none focus:border-cv-border-focus focus:ring-1 focus:ring-cv-border-focus transition-colors duration-150" placeholder="Search images, media tags, SHA hashes... (⌘K)" type="text"/>
-<span class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none">
-<kbd class="px-1.5 py-0.5 text-[11px] font-code-md font-medium text-cv-text-muted bg-cv-surface border border-cv-border rounded">⌘K</kbd>
-</span>
-</div>
-</div>
-<!-- Right: Actions & User Info -->
-<div class="flex items-center gap-3">
-<!-- Notification Icon with Badge -->
-<button aria-label="Notifications" class="relative p-2 text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover rounded-md transition-colors duration-150" type="button">
-<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
-<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-cv-primary rounded-full"></span>
-</button>
-<div class="h-4 w-px bg-cv-border mx-1"></div>
-<!-- Primary Upload Action -->
-<button class="inline-flex items-center gap-2 h-9 px-3.5 bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-cv-text-inverse font-label-md text-label-md font-medium rounded-md border border-cv-primary shadow-xs transition-colors duration-150" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="upload">upload</span>
-<span>Upload</span>
-</button>
-<!-- User Profile Avatar with Details -->
-<div class="flex items-center gap-2.5 pl-2 py-1 ml-1 cursor-pointer hover:bg-cv-surface-hover rounded-md transition-colors duration-150">
-<div class="w-8 h-8 rounded-full bg-cv-primary-subtle text-cv-primary flex items-center justify-center font-label-md text-label-md font-semibold border border-cv-border-strong">
-              ER
-            </div>
-<div class="flex flex-col text-left pr-1 hidden sm:flex">
-<span class="font-label-sm text-label-sm font-semibold text-cv-text leading-tight">Dr. Elena Rostova</span>
-<span class="font-label-xs text-label-xs text-cv-text-muted">Enterprise Admin</span>
-</div>
-<span class="material-symbols-outlined text-[16px] text-cv-text-muted" data-icon="expand_more">expand_more</span>
-</div>
-</div>
-</div>
-</header>
-<!-- ======================================================================= -->
-<!-- WORKSPACE CANVAS CONTENT                                                -->
-<!-- ======================================================================= -->
-<main class="flex-1 w-full max-w-[1440px] mx-auto px-6 py-6 space-y-6">
-<!-- 1. Breadcrumb & Page Header -->
-<section class="space-y-2">
-<nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label-sm text-label-sm text-cv-text-muted">
-<a class="hover:text-cv-text transition-colors" href="#">Workspace</a>
-<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
-<a class="hover:text-cv-text transition-colors" href="#">Media</a>
-<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
-<span class="text-cv-text font-medium">Images &amp; Gallery</span>
-</nav>
-<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-1">
-<div class="space-y-1">
-<div class="flex items-center gap-3">
-<h1 class="font-headline-md text-headline-md font-bold text-cv-text tracking-tight">Images &amp; Visual Media</h1>
-<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-label-xs text-label-xs font-medium bg-cv-primary-subtle text-cv-primary border border-cv-primary-subtle-hover">
-<span class="w-1.5 h-1.5 rounded-full bg-cv-primary"></span>
-                89 Media Assets (6.8 GB)
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="h-full bg-cv-background text-cv-text antialiased selection:bg-cv-primary-subtle selection:text-cv-primary"
+  >
+    <!-- ========================================================================= -->
+    <!-- SIDEBAR NAVIGATION (Shared Component: SideNavBar)                        -->
+    <!-- ========================================================================= -->
+    <aside
+      class="fixed top-0 left-0 h-screen w-60 z-30 bg-cv-surface border-r border-cv-border flex flex-col justify-between p-4 select-none"
+    >
+      <div class="flex flex-col gap-6">
+        <!-- Header / Logo -->
+        <div class="flex items-center gap-3 px-2 py-1">
+          <div
+            class="w-8 h-8 rounded-lg bg-cv-primary flex items-center justify-center text-cv-text-inverse font-headline-sm text-headline-sm font-bold shadow-sm"
+          >
+            <span
+              class="material-symbols-outlined text-[20px]"
+              data-icon="cloud"
+              >cloud</span
+            >
+          </div>
+          <div class="flex flex-col">
+            <span
+              class="font-headline-sm text-headline-sm font-bold text-cv-text tracking-tight leading-tight"
+              >CloudVault</span
+            >
+            <span
+              class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted"
+              >Enterprise Storage</span
+            >
+          </div>
+        </div>
+        <!-- Main Navigation Tabs -->
+        <nav class="flex flex-col gap-1">
+          <!-- All Files (Active parent destination) -->
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg bg-cv-primary-subtle text-cv-primary font-label-md text-label-md font-medium transition-colors duration-150"
+            href="#"
+          >
+            <span
+              class="material-symbols-outlined text-[20px]"
+              data-icon="folder"
+              data-weight="fill"
+              style="font-variation-settings: &quot;FILL&quot; 1"
+              >folder</span
+            >
+            <span>All Files</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-normal transition-colors duration-150"
+            href="#"
+          >
+            <span
+              class="material-symbols-outlined text-[20px]"
+              data-icon="schedule"
+              >schedule</span
+            >
+            <span>Recent</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-normal transition-colors duration-150"
+            href="#"
+          >
+            <span
+              class="material-symbols-outlined text-[20px]"
+              data-icon="group"
+              >group</span
+            >
+            <span>Shared</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-normal transition-colors duration-150"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-[20px]" data-icon="star"
+              >star</span
+            >
+            <span>Starred</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-normal transition-colors duration-150"
+            href="#"
+          >
+            <span
+              class="material-symbols-outlined text-[20px]"
+              data-icon="delete"
+              >delete</span
+            >
+            <span>Trash</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-normal transition-colors duration-150"
+            href="#"
+          >
+            <span
+              class="material-symbols-outlined text-[20px]"
+              data-icon="settings"
+              >settings</span
+            >
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+      <!-- Sidebar Footer Actions & Capacity Summary -->
+      <div class="flex flex-col gap-3 pt-4 border-t border-cv-border">
+        <!-- Media Enclave Integrity Indicator -->
+        <div
+          class="p-3 bg-cv-surface-muted rounded-lg border border-cv-border text-left"
+        >
+          <div class="flex items-center justify-between mb-1.5">
+            <span
+              class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold"
+              >Tenant Enclave</span
+            >
+            <span
+              class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-cv-success-subtle text-cv-success"
+              >HSM Verified</span
+            >
+          </div>
+          <div class="w-full bg-cv-border rounded-full h-1.5 overflow-hidden">
+            <div
+              class="bg-cv-primary h-1.5 rounded-full"
+              style="width: 6.8%"
+            ></div>
+          </div>
+          <div
+            class="flex justify-between items-center mt-1.5 font-label-xs text-label-xs text-cv-text-muted"
+          >
+            <span>6.8 GB Used</span>
+            <span>100 TB Pool</span>
+          </div>
+        </div>
+        <!-- Footer navigation tabs -->
+        <nav class="flex flex-col gap-0.5">
+          <a
+            class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-normal transition-colors duration-150"
+            href="#"
+          >
+            <span
+              class="material-symbols-outlined text-[18px]"
+              data-icon="description"
+              >description</span
+            >
+            <span>Documentation</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-normal transition-colors duration-150"
+            href="#"
+          >
+            <span
+              class="material-symbols-outlined text-[18px]"
+              data-icon="cloud"
+              >cloud</span
+            >
+            <span>Storage Management</span>
+          </a>
+        </nav>
+        <!-- Collapse CTA -->
+        <button
+          class="flex items-center justify-between w-full px-3 py-1.5 text-cv-text-muted hover:bg-cv-surface-hover rounded-lg font-label-sm text-label-sm transition-colors duration-150"
+          type="button"
+        >
+          <span class="flex items-center gap-2">
+            <span
+              class="material-symbols-outlined text-[18px]"
+              data-icon="first_page"
+              >first_page</span
+            >
+            <span>Collapse</span>
+          </span>
+          <span class="font-code-md text-[11px] text-cv-text-subtle">⌥[</span>
+        </button>
+      </div>
+    </aside>
+    <!-- ========================================================================= -->
+    <!-- MAIN SHELL WRAPPER                                                        -->
+    <!-- ========================================================================= -->
+    <div class="pl-60 min-h-screen flex flex-col">
+      <!-- ======================================================================= -->
+      <!-- TOP NAVIGATION BAR (Shared Component: TopNavBar)                         -->
+      <!-- ======================================================================= -->
+      <header
+        class="sticky top-0 z-20 h-14 w-full bg-cv-surface border-b border-cv-border"
+      >
+        <div
+          class="flex items-center justify-between h-14 px-6 w-full max-w-[1440px] mx-auto"
+        >
+          <!-- Left: Search with Monospace Shortcut -->
+          <div class="flex items-center gap-3 w-96">
+            <div class="relative w-full">
+              <span
+                class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-cv-text-muted"
+              >
+                <span
+                  class="material-symbols-outlined text-[18px]"
+                  data-icon="search"
+                  >search</span
+                >
               </span>
-</div>
-<p class="font-body-sm text-body-sm text-cv-text-muted max-w-3xl">
-              Cryptographically verified visual assets, raw schematics, UI components, and container diagrams with instant tamper-evident hash inspection.
-            </p>
-</div>
-<!-- Action Buttons -->
-<div class="flex items-center gap-2 self-start lg:self-center shrink-0">
-<button class="inline-flex items-center gap-2 h-9 px-3.5 bg-cv-surface hover:bg-cv-surface-hover text-cv-text font-label-md text-label-md font-medium rounded-md border border-cv-border-strong shadow-xs transition-colors duration-150" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="archive">archive</span>
-<span>Batch Export (.zip)</span>
-</button>
-<button class="inline-flex items-center gap-2 h-9 px-3.5 bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-cv-text-inverse font-label-md text-label-md font-medium rounded-md border border-cv-primary shadow-xs transition-colors duration-150" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="add_photo_alternate">add_photo_alternate</span>
-<span>+ Upload Visual Asset</span>
-</button>
-</div>
-</div>
-</section>
-<!-- 2. Media Category Switcher & View Controls -->
-<section class="space-y-3">
-<!-- Category Pill Tabs -->
-<div class="flex items-center gap-1.5 overflow-x-auto border-b border-cv-border pb-3 scrollbar-none">
-<a class="px-3.5 py-1.5 rounded-md text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-medium transition-colors whitespace-nowrap" href="#">
-            Documents (142)
-          </a>
-<a class="px-3.5 py-1.5 rounded-md bg-cv-primary text-cv-text-inverse font-label-md text-label-md font-medium shadow-xs transition-colors whitespace-nowrap" href="#">
-            Images (89)
-          </a>
-<a class="px-3.5 py-1.5 rounded-md text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-medium transition-colors whitespace-nowrap" href="#">
-            Videos &amp; Screencasts (18)
-          </a>
-<a class="px-3.5 py-1.5 rounded-md text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-medium transition-colors whitespace-nowrap" href="#">
-            Audio &amp; Datasets (34)
-          </a>
-<a class="px-3.5 py-1.5 rounded-md text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-medium transition-colors whitespace-nowrap" href="#">
-            Raw Schematics &amp; Diagrams (12)
-          </a>
-</div>
-<!-- Filter & View Toolbar -->
-<div class="flex flex-wrap items-center justify-between gap-3 bg-cv-surface p-2.5 rounded-lg border border-cv-border">
-<div class="flex flex-wrap items-center gap-2">
-<!-- Format Filter -->
-<div class="relative">
-<select class="h-8 pl-3 pr-8 bg-cv-surface-muted hover:bg-cv-surface-hover text-cv-text border border-cv-border rounded font-label-sm text-label-sm font-medium appearance-none cursor-pointer focus:outline-none focus:border-cv-border-focus transition-colors">
-<option>All Formats (PNG, SVG, WebP, JPG)</option>
-<option>Vector (SVG)</option>
-<option>Raster (PNG, WebP)</option>
-<option>Photos (JPG)</option>
-</select>
-<span class="material-symbols-outlined text-[16px] text-cv-text-muted absolute right-2 top-2 pointer-events-none" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
-</div>
-<!-- Sort Dropdown -->
-<div class="relative">
-<select class="h-8 pl-3 pr-8 bg-cv-surface-muted hover:bg-cv-surface-hover text-cv-text border border-cv-border rounded font-label-sm text-label-sm font-medium appearance-none cursor-pointer focus:outline-none focus:border-cv-border-focus transition-colors">
-<option>Date Modified (Newest)</option>
-<option>Asset Name (A-Z)</option>
-<option>File Size (Largest)</option>
-<option>Verification Timestamp</option>
-</select>
-<span class="material-symbols-outlined text-[16px] text-cv-text-muted absolute right-2 top-2 pointer-events-none" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
-</div>
-<!-- Resolution Filter -->
-<div class="relative">
-<select class="h-8 pl-3 pr-8 bg-cv-surface-muted hover:bg-cv-surface-hover text-cv-text border border-cv-border rounded font-label-sm text-label-sm font-medium appearance-none cursor-pointer focus:outline-none focus:border-cv-border-focus transition-colors">
-<option>All Resolutions</option>
-<option>4K Ultra HD (3840×2160+)</option>
-<option>Retina / 2x (2560×1440)</option>
-<option>Full HD (1920×1080)</option>
-<option>Lossless Infinite Scale (Vector)</option>
-</select>
-<span class="material-symbols-outlined text-[16px] text-cv-text-muted absolute right-2 top-2 pointer-events-none" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
-</div>
-</div>
-<!-- View toggles & Multi-select -->
-<div class="flex items-center gap-2">
-<button class="h-8 px-2.5 inline-flex items-center gap-1.5 bg-cv-surface hover:bg-cv-surface-hover border border-cv-border-strong rounded font-label-sm text-label-sm font-medium text-cv-text transition-colors" type="button">
-<span class="material-symbols-outlined text-[16px]" data-icon="checklist">checklist</span>
-<span>Select Multiple</span>
-</button>
-<div class="h-4 w-px bg-cv-border"></div>
-<div class="flex items-center bg-cv-surface-muted p-0.5 border border-cv-border rounded">
-<button aria-label="Grid View" class="p-1 rounded bg-cv-surface text-cv-primary shadow-xs" title="Grid View" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="grid_view">grid_view</span>
-</button>
-<button aria-label="Compact Table List View" class="p-1 rounded text-cv-text-muted hover:text-cv-text" title="Compact Table List View" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="format_list_bulleted">format_list_bulleted</span>
-</button>
-</div>
-</div>
-</div>
-</section>
-<!-- 3. Summary Metric Cards (Top Row) -->
-<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-<!-- Card 1 -->
-<div class="bg-cv-surface p-4 rounded-lg border border-cv-border flex items-start justify-between shadow-xs">
-<div class="space-y-1">
-<span class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold">Lossless Schematics</span>
-<div class="flex items-baseline gap-2">
-<span class="font-headline-sm text-headline-sm font-bold text-cv-text font-code-md">38 Assets</span>
-<span class="font-label-sm text-label-sm text-cv-text-muted">420 MB</span>
-</div>
-<div class="flex items-center gap-1.5 pt-1 text-cv-success font-label-xs text-label-xs font-medium">
-<span class="material-symbols-outlined text-[14px]" data-icon="verified">verified</span>
-<span>100% Vector Math Lossless</span>
-</div>
-</div>
-<div class="w-10 h-10 rounded-md bg-cv-primary-subtle text-cv-primary flex items-center justify-center">
-<span class="material-symbols-outlined text-[20px]" data-icon="polyline">polyline</span>
-</div>
-</div>
-<!-- Card 2 -->
-<div class="bg-cv-surface p-4 rounded-lg border border-cv-border flex items-start justify-between shadow-xs">
-<div class="space-y-1">
-<span class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold">High-Res UI Mockups</span>
-<div class="flex items-baseline gap-2">
-<span class="font-headline-sm text-headline-sm font-bold text-cv-text font-code-md">32 Assets</span>
-<span class="font-label-sm text-label-sm text-cv-text-muted">4.6 GB</span>
-</div>
-<div class="flex items-center gap-1.5 pt-1 text-cv-text-muted font-label-xs text-label-xs">
-<span class="material-symbols-outlined text-[14px] text-cv-info" data-icon="monitor">monitor</span>
-<span>Retina 2x/3x Master Exports</span>
-</div>
-</div>
-<div class="w-10 h-10 rounded-md bg-cv-info-subtle text-cv-info flex items-center justify-center">
-<span class="material-symbols-outlined text-[20px]" data-icon="image">image</span>
-</div>
-</div>
-<!-- Card 3 -->
-<div class="bg-cv-surface p-4 rounded-lg border border-cv-border flex items-start justify-between shadow-xs">
-<div class="space-y-1">
-<span class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold">Brand Identity &amp; Icons</span>
-<div class="flex items-baseline gap-2">
-<span class="font-headline-sm text-headline-sm font-bold text-cv-text font-code-md">19 Assets</span>
-<span class="font-label-sm text-label-sm text-cv-text-muted">1.8 GB</span>
-</div>
-<div class="flex items-center gap-1.5 pt-1 text-cv-text-muted font-label-xs text-label-xs">
-<span class="material-symbols-outlined text-[14px] text-cv-primary" data-icon="palette">palette</span>
-<span>SVG Vector &amp; Alpha Master PNG</span>
-</div>
-</div>
-<div class="w-10 h-10 rounded-md bg-cv-surface-muted text-cv-text-muted flex items-center justify-center border border-cv-border">
-<span class="material-symbols-outlined text-[20px]" data-icon="draw">draw</span>
-</div>
-</div>
-</section>
-<!-- 4. High-Fidelity Media Gallery Grid (4 columns desktop) -->
-<section class="space-y-4">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-2">
-<h2 class="font-title-md text-title-md font-semibold text-cv-text">Verified Media Index</h2>
-<span class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-cv-surface-muted border border-cv-border text-cv-text-muted">8 items on canvas</span>
-</div>
-<div class="text-cv-text-muted font-label-sm text-label-sm">
-            Sorted by <span class="font-medium text-cv-text">Newest Added</span>
-</div>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-<!-- ITEM 1 -->
-<article class="group bg-cv-surface border border-cv-border hover:border-cv-border-strong rounded-lg overflow-hidden transition-all duration-150 flex flex-col shadow-xs">
-<!-- Thumbnail Box -->
-<div class="relative aspect-[16/10] bg-cv-surface-muted overflow-hidden border-b border-cv-border">
-<img class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200" data-alt="A pristine technical diagram and architectural cloud infrastructure schematic rendered in high-definition minimal editorial design. The layout features dark slate and emerald green wireframe server nodes connected with clean thin technical vectors, flow lines, and database icons. High-key clinical laboratory light mode illumination creates razor-sharp legibility over an off-white background with subtle millimeter graph lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk8tgiCvZrs56oixPT_pJkD3sgMnSlz9d5QqWTSZGlBl7839aVlXdELNZjduL0qOExDKCtxPKAKn0k-7xtHIYaalFSsZijaWqJtRSH5KtB8d_zLHFKnDWBiSz_nbNzfT7VHONji9RVXxQxQmtz2N-4S3tD1qlkVIUxx0us6EzB59-bF6RD-cRnoPX3q9bGaA70cRdYkm7pgSOKJ4cHVC7EhhKRbbxfiXzGL_k0AQAz"/>
-<!-- Checkbox -->
-<label class="absolute top-2.5 left-2.5 cursor-pointer">
-<input class="w-4 h-4 rounded-[2px] border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 bg-white/90 backdrop-blur-xs" type="checkbox"/>
-</label>
-<!-- Format & Resolution Badges -->
-<div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-<span class="px-1.5 py-0.5 rounded text-[10px] font-code-md font-medium bg-cv-surface text-cv-text border border-cv-border shadow-xs">PNG</span>
-<span class="px-1.5 py-0.5 rounded text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border shadow-xs">3840×2160</span>
-</div>
-<!-- Quick Action Overlay on hover -->
-<div class="absolute inset-0 bg-cv-text/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2">
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Preview asset" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
-</button>
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Share link" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
-</button>
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Download" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
-</button>
-</div>
-</div>
-<!-- Card Details -->
-<div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
-<div>
-<div class="flex items-start justify-between gap-1">
-<h3 class="font-label-md text-label-md font-semibold text-cv-text truncate" title="cloudvault_architecture_diagram_v4.png">
-                    cloudvault_architecture_diagram_v4.png
-                  </h3>
-<button class="text-cv-text-muted hover:text-cv-text p-0.5 rounded hover:bg-cv-surface-hover" title="Menu" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
-</button>
-</div>
-<!-- Hash and Verification Pill -->
-<div class="flex items-center gap-1.5 mt-1">
-<span class="material-symbols-outlined text-[15px] text-cv-success shrink-0" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
-<span class="font-code-md text-[11px] text-cv-text-muted truncate select-all">SHA-256: 0xaa20...71fe</span>
-</div>
-</div>
-<div class="flex items-center justify-between pt-2 border-t border-cv-border font-label-xs text-label-xs text-cv-text-muted">
-<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-cv-surface-muted text-cv-text-muted font-medium">Architecture</span>
-<div class="flex items-center gap-2">
-<span>6.4 MB</span>
-<span>•</span>
-<span>14m ago</span>
-</div>
-</div>
-</div>
-</article>
-<!-- ITEM 2 -->
-<article class="group bg-cv-surface border border-cv-border hover:border-cv-border-strong rounded-lg overflow-hidden transition-all duration-150 flex flex-col shadow-xs">
-<div class="relative aspect-[16/10] bg-[#FAFCFB] overflow-hidden border-b border-cv-border">
-<img class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200" data-alt="A clean technical diagram of cryptographic key management and enclave hardware security topology. Styled in precise flat editorial vectors with emerald green node connectors, geometric lock glyphs, and high-contrast network hubs. The composition is sharply illuminated with soft ambient studio lighting, maintaining an immaculate institutional enterprise aesthetic on a light gray canvas." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG_QHigFlb-Sb-RVokeptk4OEFUOhabrS8m20kwDxp9uE3FlhyCXEGT4Csmm7NOlgmSDzzkklBzfJo9KMl0JELejq0EUUz3v2B5Mo4QWVVEg1whjE4EpKZHrz9_OE99JZy_pD4AxE25CfLdX_UANYrxgqwKt5DNp1qfkmt3ZeUtIl-Yba5yLIqlYAHMWvpXk1sWw5WMd7kuE2PJZY8gMsquMDRxfs67CIMBGuAfbX4"/>
-<label class="absolute top-2.5 left-2.5 cursor-pointer">
-<input class="w-4 h-4 rounded-[2px] border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 bg-white/90" type="checkbox"/>
-</label>
-<div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-<span class="px-1.5 py-0.5 rounded text-[10px] font-code-md font-medium bg-cv-primary-subtle text-cv-primary border border-cv-primary-subtle-hover shadow-xs">SVG</span>
-<span class="px-1.5 py-0.5 rounded text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border shadow-xs">Vector</span>
-</div>
-<div class="absolute inset-0 bg-cv-text/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2">
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Preview asset" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
-</button>
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Share link" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
-</button>
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Download" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
-</button>
-</div>
-</div>
-<div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
-<div>
-<div class="flex items-start justify-between gap-1">
-<h3 class="font-label-md text-label-md font-semibold text-cv-text truncate" title="enterprise_kms_enclave_topology.svg">
-                    enterprise_kms_enclave_topology.svg
-                  </h3>
-<button class="text-cv-text-muted hover:text-cv-text p-0.5 rounded hover:bg-cv-surface-hover" title="Menu" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
-</button>
-</div>
-<div class="flex items-center gap-1.5 mt-1">
-<span class="material-symbols-outlined text-[15px] text-cv-success shrink-0" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
-<span class="font-code-md text-[11px] text-cv-text-muted truncate select-all">SHA-256: 0x8f19...22bc</span>
-</div>
-</div>
-<div class="flex items-center justify-between pt-2 border-t border-cv-border font-label-xs text-label-xs text-cv-text-muted">
-<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-cv-surface-muted text-cv-text-muted font-medium">Security</span>
-<div class="flex items-center gap-2">
-<span>480 KB</span>
-<span>•</span>
-<span>2h ago</span>
-</div>
-</div>
-</div>
-</article>
-<!-- ITEM 3 -->
-<article class="group bg-cv-surface border border-cv-border hover:border-cv-border-strong rounded-lg overflow-hidden transition-all duration-150 flex flex-col shadow-xs">
-<div class="relative aspect-[16/10] bg-cv-surface-muted overflow-hidden border-b border-cv-border">
-<img class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200" data-alt="An editorial brand book and identity guideline hero mockup placed neatly on a modern architectural workspace table. Crisp printed collateral featuring deep forest pine green and pure monochrome typography, with silver foil stamped enterprise insignias. The setting is bathed in gentle morning daylight filtered through a modern Scandinavian office window." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7SHJALgVOtCflB_abmLIgiXb5pb4hNtr4ovnbDK34nlqD-op6X83zna0AjDe2733ezGVIKKUt63lC5I65UfNs0QpKIoXfswcg_TRxzbFqMERYcieRY3Nc_0box9ZGFEo31bQN9WndkvzCRjkGG5DlQ6KKTT6G0WEnvuPfY284PrNPCsq4ELcXTrc6rUheRcVtmXExSfJ0WZiYvAPC3gLJo_RXjG9LNrmRuOA2HbEd"/>
-<label class="absolute top-2.5 left-2.5 cursor-pointer">
-<input class="w-4 h-4 rounded-[2px] border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 bg-white/90" type="checkbox"/>
-</label>
-<div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-<span class="px-1.5 py-0.5 rounded text-[10px] font-code-md font-medium bg-cv-surface text-cv-text border border-cv-border shadow-xs">WebP</span>
-<span class="px-1.5 py-0.5 rounded text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border shadow-xs">2560×1440</span>
-</div>
-<div class="absolute inset-0 bg-cv-text/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2">
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Preview asset" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
-</button>
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Share link" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
-</button>
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Download" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
-</button>
-</div>
-</div>
-<div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
-<div>
-<div class="flex items-start justify-between gap-1">
-<h3 class="font-label-md text-label-md font-semibold text-cv-text truncate" title="brand_identity_guidelines_hero.png">
-                    brand_identity_guidelines_hero.png
-                  </h3>
-<button class="text-cv-text-muted hover:text-cv-text p-0.5 rounded hover:bg-cv-surface-hover" title="Menu" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
-</button>
-</div>
-<div class="flex items-center gap-1.5 mt-1">
-<span class="material-symbols-outlined text-[15px] text-cv-success shrink-0" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
-<span class="font-code-md text-[11px] text-cv-text-muted truncate select-all">SHA-256: 0x33e1...58a0</span>
-</div>
-</div>
-<div class="flex items-center justify-between pt-2 border-t border-cv-border font-label-xs text-label-xs text-cv-text-muted">
-<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-cv-surface-muted text-cv-text-muted font-medium">Branding</span>
-<div class="flex items-center gap-2">
-<span>4.2 MB</span>
-<span>•</span>
-<span>5h ago</span>
-</div>
-</div>
-</div>
-</article>
-<!-- ITEM 4 -->
-<article class="group bg-cv-surface border border-cv-border hover:border-cv-border-strong rounded-lg overflow-hidden transition-all duration-150 flex flex-col shadow-xs">
-<div class="relative aspect-[16/10] bg-cv-surface-muted overflow-hidden border-b border-cv-border">
-<img class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200" data-alt="A refined digital user interface screenshot showing enterprise network analytics dashboards with micro-charts, telemetry histograms, and data cards. Rendered in a strict light theme with crisp borders, subtle green telemetry accents, and clean data typography. The lighting is neutral, sharp, and uniformly distributed to emphasize interface precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB2jhNzajhPSSgNqtxM5KtpJ44HWJo4nq_f-Qik1CPfd9SImOpeDmsn1cjcxj1pVlLyUOjR7cbwQtE7F2_DEJ8vrsR4AhAxQHagjN46DVAdqJlZB1rLS4VTI8USZ-6FEMOdwO3WvnlVq9Dl338KZF621ydMEywLRHi6ix0cwQrqVMw3ymlbovYE7M67LMdm4w0QdbVwXj0ynIu0KDHCkMbKYMX4TJlSJ1T4bhPJRFs"/>
-<label class="absolute top-2.5 left-2.5 cursor-pointer">
-<input class="w-4 h-4 rounded-[2px] border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 bg-white/90" type="checkbox"/>
-</label>
-<div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-<span class="px-1.5 py-0.5 rounded text-[10px] font-code-md font-medium bg-cv-surface text-cv-text border border-cv-border shadow-xs">PNG</span>
-<span class="px-1.5 py-0.5 rounded text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border shadow-xs">1920×1080</span>
-</div>
-<div class="absolute inset-0 bg-cv-text/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2">
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Preview asset" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
-</button>
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Share link" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
-</button>
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Download" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
-</button>
-</div>
-</div>
-<div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
-<div>
-<div class="flex items-start justify-between gap-1">
-<h3 class="font-label-md text-label-md font-semibold text-cv-text truncate" title="admin_telemetry_dashboard_preview.png">
-                    admin_telemetry_dashboard_preview.png
-                  </h3>
-<button class="text-cv-text-muted hover:text-cv-text p-0.5 rounded hover:bg-cv-surface-hover" title="Menu" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
-</button>
-</div>
-<div class="flex items-center gap-1.5 mt-1">
-<span class="material-symbols-outlined text-[15px] text-cv-success shrink-0" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
-<span class="font-code-md text-[11px] text-cv-text-muted truncate select-all">SHA-256: 0x487f...901a</span>
-</div>
-</div>
-<div class="flex items-center justify-between pt-2 border-t border-cv-border font-label-xs text-label-xs text-cv-text-muted">
-<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-cv-surface-muted text-cv-text-muted font-medium">UI Spec</span>
-<div class="flex items-center gap-2">
-<span>3.1 MB</span>
-<span>•</span>
-<span>1d ago</span>
-</div>
-</div>
-</div>
-</article>
-<!-- ITEM 5 -->
-<article class="group bg-cv-surface border border-cv-border hover:border-cv-border-strong rounded-lg overflow-hidden transition-all duration-150 flex flex-col shadow-xs">
-<div class="relative aspect-[16/10] bg-cv-surface-muted overflow-hidden border-b border-cv-border">
-<img class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200" data-alt="An intricate technical flow network diagram illustrating BBRv3 multipath data routing algorithms across global fiber nodes. Sharp vector graphics with subtle data packet pulses rendered in forest emerald and dark slate on an ivory background. Clean light mode architectural aesthetics with crisp geometric labels and data transmission metrics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrYsAZ5eyzoRZAV5M2pedJ0em50fv5LbVpM8GNrBVDYQYfy4ge3xJhPgy_IFBY4qJ7yPPxLNxyomSuSsrYBo2AobYNw4H-0hMvTXgyvVIYh_b7qhdZgLAkW5_8ZcQ0ACJfxLOddQOP3ZhFMQQlkllYGDGZKW8C4tY6V5ukGqTeaMhXZXDc8WCdwAP7nyTSG42cm6o5Q6Foxu5Lj1hUnN55QtkPovIevBCTgixmz6D2"/>
-<label class="absolute top-2.5 left-2.5 cursor-pointer">
-<input class="w-4 h-4 rounded-[2px] border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 bg-white/90" type="checkbox"/>
-</label>
-<div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-<span class="px-1.5 py-0.5 rounded text-[10px] font-code-md font-medium bg-cv-surface text-cv-text border border-cv-border shadow-xs">PNG</span>
-<span class="px-1.5 py-0.5 rounded text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border shadow-xs">2048×1152</span>
-</div>
-<div class="absolute inset-0 bg-cv-text/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2">
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Preview asset" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
-</button>
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Share link" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
-</button>
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Download" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
-</button>
-</div>
-</div>
-<div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
-<div>
-<div class="flex items-start justify-between gap-1">
-<h3 class="font-label-md text-label-md font-semibold text-cv-text truncate" title="bbrv3_multipath_network_routing.png">
-                    bbrv3_multipath_network_routing.png
-                  </h3>
-<button class="text-cv-text-muted hover:text-cv-text p-0.5 rounded hover:bg-cv-surface-hover" title="Menu" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
-</button>
-</div>
-<div class="flex items-center gap-1.5 mt-1">
-<span class="material-symbols-outlined text-[15px] text-cv-success shrink-0" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
-<span class="font-code-md text-[11px] text-cv-text-muted truncate select-all">SHA-256: 0x1990...b541</span>
-</div>
-</div>
-<div class="flex items-center justify-between pt-2 border-t border-cv-border font-label-xs text-label-xs text-cv-text-muted">
-<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-cv-surface-muted text-cv-text-muted font-medium">Infra</span>
-<div class="flex items-center gap-2">
-<span>1.8 MB</span>
-<span>•</span>
-<span>2d ago</span>
-</div>
-</div>
-</div>
-</article>
-<!-- ITEM 6 -->
-<article class="group bg-cv-surface border border-cv-border hover:border-cv-border-strong rounded-lg overflow-hidden transition-all duration-150 flex flex-col shadow-xs">
-<div class="relative aspect-[16/10] bg-[#F7F9F8] overflow-hidden border-b border-cv-border flex items-center justify-center">
-<img class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200" data-alt="A minimalist monochrome logo suite graphic and brand symbol vector bundle. Displays variations of an enterprise geometric cloud cube insignia arranged symmetrically on an off-white grid background with precise pixel registration marks, typographic proportional scales, and crisp 1px guides." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzcZR5Rjxck6uDamFbScJdOgD5U7L5rw-Cmw10rr0OYjVRwyJfGYWI9rr0sXxKoZyAiPYjaXmLvWCFclaKQe1XHOSis3L17UN_Jz_rOg911LzHqSvjwIlPKTfWCm0G9oVBGW2iJ_HCNmVUZ5TOwWpgwDqBMYCK3Q8AQkKF3gLbGOBz1Kf4ddk1wWE87SC4-9E4nyCbcP82MOpot4m4qweQV-WP7E85qURS20-C88OU"/>
-<label class="absolute top-2.5 left-2.5 cursor-pointer">
-<input class="w-4 h-4 rounded-[2px] border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 bg-white/90" type="checkbox"/>
-</label>
-<div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-<span class="px-1.5 py-0.5 rounded text-[10px] font-code-md font-medium bg-cv-primary-subtle text-cv-primary border border-cv-primary-subtle-hover shadow-xs">SVG</span>
-<span class="px-1.5 py-0.5 rounded text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border shadow-xs">Vector</span>
-</div>
-<div class="absolute inset-0 bg-cv-text/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2">
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Preview asset" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
-</button>
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Share link" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
-</button>
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Download" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
-</button>
-</div>
-</div>
-<div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
-<div>
-<div class="flex items-start justify-between gap-1">
-<h3 class="font-label-md text-label-md font-semibold text-cv-text truncate" title="cloudvault_logo_suite_monochrome.svg">
-                    cloudvault_logo_suite_monochrome.svg
-                  </h3>
-<button class="text-cv-text-muted hover:text-cv-text p-0.5 rounded hover:bg-cv-surface-hover" title="Menu" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
-</button>
-</div>
-<div class="flex items-center gap-1.5 mt-1">
-<span class="material-symbols-outlined text-[15px] text-cv-success shrink-0" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
-<span class="font-code-md text-[11px] text-cv-text-muted truncate select-all">SHA-256: 0x0a2f...e991</span>
-</div>
-</div>
-<div class="flex items-center justify-between pt-2 border-t border-cv-border font-label-xs text-label-xs text-cv-text-muted">
-<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-cv-surface-muted text-cv-text-muted font-medium">Assets</span>
-<div class="flex items-center gap-2">
-<span>180 KB</span>
-<span>•</span>
-<span>3d ago</span>
-</div>
-</div>
-</div>
-</article>
-<!-- ITEM 7 -->
-<article class="group bg-cv-surface border border-cv-border hover:border-cv-border-strong rounded-lg overflow-hidden transition-all duration-150 flex flex-col shadow-xs">
-<div class="relative aspect-[16/10] bg-cv-surface-muted overflow-hidden border-b border-cv-border">
-<img class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200" data-alt="A professional high-resolution architectural photography shot inside an enterprise tier-4 data center server corridor. Rows of brushed aluminum server rack enclosures with neat cable harnesses and discreet emerald LED indicator lights glow softly under cool overhead industrial lighting. Symmetrical perspective with clean reflective floor surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMlQy3y4kuB9itN9SRGk3ZiI8JFjQHqONjeVmsUO2Y9QCCHku31Z1-qibc6HiSGeU0CIEEXaCvc9TLjwxFMp1vAmUHIvWHUrh0NZXRfcGVSv1yCt5vIgbRtbzsDuMlj4lRTJcI5nA1gdmhzRgRuO9gvau7tYfzuolUqT4q_wJpSsk9cZtpmiM7-WFntsGVVOmGj8ujhn6WP8IV7dLyoG5R_tfx94SsaxyWho_bAeIi"/>
-<label class="absolute top-2.5 left-2.5 cursor-pointer">
-<input class="w-4 h-4 rounded-[2px] border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 bg-white/90" type="checkbox"/>
-</label>
-<div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-<span class="px-1.5 py-0.5 rounded text-[10px] font-code-md font-medium bg-cv-surface text-cv-text border border-cv-border shadow-xs">JPG</span>
-<span class="px-1.5 py-0.5 rounded text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border shadow-xs">4096×2732</span>
-</div>
-<div class="absolute inset-0 bg-cv-text/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2">
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Preview asset" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
-</button>
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Share link" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
-</button>
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Download" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
-</button>
-</div>
-</div>
-<div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
-<div>
-<div class="flex items-start justify-between gap-1">
-<h3 class="font-label-md text-label-md font-semibold text-cv-text truncate" title="datacenter_node_cluster_rack_photo.jpg">
-                    datacenter_node_cluster_rack_photo.jpg
-                  </h3>
-<button class="text-cv-text-muted hover:text-cv-text p-0.5 rounded hover:bg-cv-surface-hover" title="Menu" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
-</button>
-</div>
-<div class="flex items-center gap-1.5 mt-1">
-<span class="material-symbols-outlined text-[15px] text-cv-success shrink-0" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
-<span class="font-code-md text-[11px] text-cv-text-muted truncate select-all">SHA-256: 0x7a21...f144</span>
-</div>
-</div>
-<div class="flex items-center justify-between pt-2 border-t border-cv-border font-label-xs text-label-xs text-cv-text-muted">
-<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-cv-surface-muted text-cv-text-muted font-medium">Hardware</span>
-<div class="flex items-center gap-2">
-<span>8.4 MB</span>
-<span>•</span>
-<span>4d ago</span>
-</div>
-</div>
-</div>
-</article>
-<!-- ITEM 8 -->
-<article class="group bg-cv-surface border border-cv-border hover:border-cv-border-strong rounded-lg overflow-hidden transition-all duration-150 flex flex-col shadow-xs">
-<div class="relative aspect-[16/10] bg-[#F9FBFA] overflow-hidden border-b border-cv-border">
-<img class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200" data-alt="A clean mathematical data visualization graph of a Merkle audit leaf tree for cryptographic tamper verification. Crisp hierarchical nodes connected by branching green lines, containing truncated cryptographic hex string labels. The image is bathed in soft daylight on an off-white surface, representing rigorous data integrity and editorial restraint." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhvuCpYWhm-nF-L7MoX--GU9RBtS6ItL94zhTG19vnhxsT3Oa11MUg1EQUhmaUIaN07ut4zTlaTmsi0ohmCxS_Ej2ZSImAqdpWKSae2C10OqaJf_1tS_nhflRS0M5-9g2VVjKSYsIZE9x9kzeE8Iu5PKgBZMGNP0x-KmukS8UHah60QBcZToLfdpNEheR9SyPVayEjuol6ce_sYqNVCwLfw0-T8bSNQBT6E24ygml_"/>
-<label class="absolute top-2.5 left-2.5 cursor-pointer">
-<input class="w-4 h-4 rounded-[2px] border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 bg-white/90" type="checkbox"/>
-</label>
-<div class="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-<span class="px-1.5 py-0.5 rounded text-[10px] font-code-md font-medium bg-cv-surface text-cv-text border border-cv-border shadow-xs">PNG</span>
-<span class="px-1.5 py-0.5 rounded text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border shadow-xs">1920×1080</span>
-</div>
-<div class="absolute inset-0 bg-cv-text/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2">
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Preview asset" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
-</button>
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Share link" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="share">share</span>
-</button>
-<button class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs" title="Download" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
-</button>
-</div>
-</div>
-<div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
-<div>
-<div class="flex items-start justify-between gap-1">
-<h3 class="font-label-md text-label-md font-semibold text-cv-text truncate" title="cryptographic_audit_leaf_tree.png">
-                    cryptographic_audit_leaf_tree.png
-                  </h3>
-<button class="text-cv-text-muted hover:text-cv-text p-0.5 rounded hover:bg-cv-surface-hover" title="Menu" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="more_vert">more_vert</span>
-</button>
-</div>
-<div class="flex items-center gap-1.5 mt-1">
-<span class="material-symbols-outlined text-[15px] text-cv-success shrink-0" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
-<span class="font-code-md text-[11px] text-cv-text-muted truncate select-all">SHA-256: 0x91da...cc81</span>
-</div>
-</div>
-<div class="flex items-center justify-between pt-2 border-t border-cv-border font-label-xs text-label-xs text-cv-text-muted">
-<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-cv-surface-muted text-cv-text-muted font-medium">Audit</span>
-<div class="flex items-center gap-2">
-<span>2.6 MB</span>
-<span>•</span>
-<span>5d ago</span>
-</div>
-</div>
-</div>
-</article>
-</div>
-</section>
-<!-- 5. Bottom Info Bar & Pagination Controls -->
-<section class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 pb-8 border-t border-cv-border font-label-sm text-label-sm text-cv-text-muted">
-<!-- Storage capacity status line -->
-<div class="flex items-center gap-2 text-cv-text-muted">
-<span class="material-symbols-outlined text-[18px] text-cv-primary" data-icon="verified_user">verified_user</span>
-<span>
-            Visual Media Storage: <strong class="text-cv-text font-medium">6.8 GB / 100 TB</strong> (6.8% of tenant media pool) • All 89 assets verified against Keystore HSM Root
-          </span>
-</div>
-<!-- Pagination Controls -->
-<div class="flex items-center gap-4 shrink-0">
-<span class="font-code-md text-[12px] text-cv-text">
-            Showing <span class="font-medium">8</span> of <span class="font-medium">89</span> assets • Page 1 of 12
-          </span>
-<div class="flex items-center gap-1">
-<button class="h-8 px-3 rounded bg-cv-surface border border-cv-border text-cv-text-muted opacity-50 cursor-not-allowed font-medium text-xs" disabled="" type="button">
-              Previous
+              <input
+                class="w-full h-9 pl-9 pr-14 bg-cv-surface-muted border border-cv-border rounded-md font-body-sm text-body-sm text-cv-text placeholder:text-cv-text-muted focus:outline-none focus:border-cv-border-focus focus:ring-1 focus:ring-cv-border-focus transition-colors duration-150"
+                placeholder="Search images, media tags, SHA hashes... (⌘K)"
+                type="text"
+              />
+              <span
+                class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none"
+              >
+                <kbd
+                  class="px-1.5 py-0.5 text-[11px] font-code-md font-medium text-cv-text-muted bg-cv-surface border border-cv-border rounded"
+                  >⌘K</kbd
+                >
+              </span>
+            </div>
+          </div>
+          <!-- Right: Actions & User Info -->
+          <div class="flex items-center gap-3">
+            <!-- Notification Icon with Badge -->
+            <button
+              aria-label="Notifications"
+              class="relative p-2 text-cv-text-muted hover:text-cv-text hover:bg-cv-surface-hover rounded-md transition-colors duration-150"
+              type="button"
+            >
+              <span
+                class="material-symbols-outlined text-[20px]"
+                data-icon="notifications"
+                >notifications</span
+              >
+              <span
+                class="absolute top-1.5 right-1.5 w-2 h-2 bg-cv-primary rounded-full"
+              ></span>
             </button>
-<button class="h-8 px-3 rounded bg-cv-surface hover:bg-cv-surface-hover border border-cv-border-strong text-cv-text font-medium text-xs transition-colors" type="button">
-              Next
+            <div class="h-4 w-px bg-cv-border mx-1"></div>
+            <!-- Primary Upload Action -->
+            <button
+              class="inline-flex items-center gap-2 h-9 px-3.5 bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-cv-text-inverse font-label-md text-label-md font-medium rounded-md border border-cv-primary shadow-xs transition-colors duration-150"
+              type="button"
+            >
+              <span
+                class="material-symbols-outlined text-[18px]"
+                data-icon="upload"
+                >upload</span
+              >
+              <span>Upload</span>
             </button>
-</div>
-</div>
-</section>
-</main>
-</div>
-</body></html>
+            <!-- User Profile Avatar with Details -->
+            <div
+              class="flex items-center gap-2.5 pl-2 py-1 ml-1 cursor-pointer hover:bg-cv-surface-hover rounded-md transition-colors duration-150"
+            >
+              <div
+                class="w-8 h-8 rounded-full bg-cv-primary-subtle text-cv-primary flex items-center justify-center font-label-md text-label-md font-semibold border border-cv-border-strong"
+              >
+                ER
+              </div>
+              <div class="flex flex-col text-left pr-1 hidden sm:flex">
+                <span
+                  class="font-label-sm text-label-sm font-semibold text-cv-text leading-tight"
+                  >Dr. Elena Rostova</span
+                >
+                <span class="font-label-xs text-label-xs text-cv-text-muted"
+                  >Enterprise Admin</span
+                >
+              </div>
+              <span
+                class="material-symbols-outlined text-[16px] text-cv-text-muted"
+                data-icon="expand_more"
+                >expand_more</span
+              >
+            </div>
+          </div>
+        </div>
+      </header>
+      <!-- ======================================================================= -->
+      <!-- WORKSPACE CANVAS CONTENT                                                -->
+      <!-- ======================================================================= -->
+      <main class="flex-1 w-full max-w-[1440px] mx-auto px-6 py-6 space-y-6">
+        <!-- 1. Breadcrumb & Page Header -->
+        <section class="space-y-2">
+          <nav
+            aria-label="Breadcrumb"
+            class="flex items-center gap-1.5 font-label-sm text-label-sm text-cv-text-muted"
+          >
+            <a class="hover:text-cv-text transition-colors" href="#"
+              >Workspace</a
+            >
+            <span
+              class="material-symbols-outlined text-[14px]"
+              data-icon="chevron_right"
+              >chevron_right</span
+            >
+            <a class="hover:text-cv-text transition-colors" href="#">Media</a>
+            <span
+              class="material-symbols-outlined text-[14px]"
+              data-icon="chevron_right"
+              >chevron_right</span
+            >
+            <span class="text-cv-text font-medium">Images &amp; Gallery</span>
+          </nav>
+          <div
+            class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-1"
+          >
+            <div class="space-y-1">
+              <div class="flex items-center gap-3">
+                <h1
+                  class="font-headline-md text-headline-md font-bold text-cv-text tracking-tight"
+                >
+                  Images &amp; Visual Media
+                </h1>
+                <span
+                  class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-label-xs text-label-xs font-medium bg-cv-primary-subtle text-cv-primary border border-cv-primary-subtle-hover"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-cv-primary"></span>
+                  89 Media Assets (6.8 GB)
+                </span>
+              </div>
+              <p class="font-body-sm text-body-sm text-cv-text-muted max-w-3xl">
+                Cryptographically verified visual assets, raw schematics, UI
+                components, and container diagrams with instant tamper-evident
+                hash inspection.
+              </p>
+            </div>
+            <!-- Action Buttons -->
+            <div
+              class="flex items-center gap-2 self-start lg:self-center shrink-0"
+            >
+              <button
+                class="inline-flex items-center gap-2 h-9 px-3.5 bg-cv-surface hover:bg-cv-surface-hover text-cv-text font-label-md text-label-md font-medium rounded-md border border-cv-border-strong shadow-xs transition-colors duration-150"
+                type="button"
+              >
+                <span
+                  class="material-symbols-outlined text-[18px]"
+                  data-icon="archive"
+                  >archive</span
+                >
+                <span>Batch Export (.zip)</span>
+              </button>
+              <button
+                class="inline-flex items-center gap-2 h-9 px-3.5 bg-cv-primary hover:bg-cv-primary-hover active:bg-cv-primary-active text-cv-text-inverse font-label-md text-label-md font-medium rounded-md border border-cv-primary shadow-xs transition-colors duration-150"
+                type="button"
+              >
+                <span
+                  class="material-symbols-outlined text-[18px]"
+                  data-icon="add_photo_alternate"
+                  >add_photo_alternate</span
+                >
+                <span>+ Upload Visual Asset</span>
+              </button>
+            </div>
+          </div>
+        </section>
+        <!-- 2. Media Category Switcher & View Controls -->
+        <section class="space-y-3">
+          <!-- Category Pill Tabs -->
+          <div
+            class="flex items-center gap-1.5 overflow-x-auto border-b border-cv-border pb-3 scrollbar-none"
+          >
+            <a
+              class="px-3.5 py-1.5 rounded-md text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-medium transition-colors whitespace-nowrap"
+              href="#"
+            >
+              Documents (142)
+            </a>
+            <a
+              class="px-3.5 py-1.5 rounded-md bg-cv-primary text-cv-text-inverse font-label-md text-label-md font-medium shadow-xs transition-colors whitespace-nowrap"
+              href="#"
+            >
+              Images (89)
+            </a>
+            <a
+              class="px-3.5 py-1.5 rounded-md text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-medium transition-colors whitespace-nowrap"
+              href="#"
+            >
+              Videos &amp; Screencasts (18)
+            </a>
+            <a
+              class="px-3.5 py-1.5 rounded-md text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-medium transition-colors whitespace-nowrap"
+              href="#"
+            >
+              Audio &amp; Datasets (34)
+            </a>
+            <a
+              class="px-3.5 py-1.5 rounded-md text-cv-text-muted hover:bg-cv-surface-hover hover:text-cv-text font-label-md text-label-md font-medium transition-colors whitespace-nowrap"
+              href="#"
+            >
+              Raw Schematics &amp; Diagrams (12)
+            </a>
+          </div>
+          <!-- Filter & View Toolbar -->
+          <div
+            class="flex flex-wrap items-center justify-between gap-3 bg-cv-surface p-2.5 rounded-lg border border-cv-border"
+          >
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Format Filter -->
+              <div class="relative">
+                <select
+                  class="h-8 pl-3 pr-8 bg-cv-surface-muted hover:bg-cv-surface-hover text-cv-text border border-cv-border rounded font-label-sm text-label-sm font-medium appearance-none cursor-pointer focus:outline-none focus:border-cv-border-focus transition-colors"
+                >
+                  <option>All Formats (PNG, SVG, WebP, JPG)</option>
+                  <option>Vector (SVG)</option>
+                  <option>Raster (PNG, WebP)</option>
+                  <option>Photos (JPG)</option>
+                </select>
+                <span
+                  class="material-symbols-outlined text-[16px] text-cv-text-muted absolute right-2 top-2 pointer-events-none"
+                  data-icon="keyboard_arrow_down"
+                  >keyboard_arrow_down</span
+                >
+              </div>
+              <!-- Sort Dropdown -->
+              <div class="relative">
+                <select
+                  class="h-8 pl-3 pr-8 bg-cv-surface-muted hover:bg-cv-surface-hover text-cv-text border border-cv-border rounded font-label-sm text-label-sm font-medium appearance-none cursor-pointer focus:outline-none focus:border-cv-border-focus transition-colors"
+                >
+                  <option>Date Modified (Newest)</option>
+                  <option>Asset Name (A-Z)</option>
+                  <option>File Size (Largest)</option>
+                  <option>Verification Timestamp</option>
+                </select>
+                <span
+                  class="material-symbols-outlined text-[16px] text-cv-text-muted absolute right-2 top-2 pointer-events-none"
+                  data-icon="keyboard_arrow_down"
+                  >keyboard_arrow_down</span
+                >
+              </div>
+              <!-- Resolution Filter -->
+              <div class="relative">
+                <select
+                  class="h-8 pl-3 pr-8 bg-cv-surface-muted hover:bg-cv-surface-hover text-cv-text border border-cv-border rounded font-label-sm text-label-sm font-medium appearance-none cursor-pointer focus:outline-none focus:border-cv-border-focus transition-colors"
+                >
+                  <option>All Resolutions</option>
+                  <option>4K Ultra HD (3840×2160+)</option>
+                  <option>Retina / 2x (2560×1440)</option>
+                  <option>Full HD (1920×1080)</option>
+                  <option>Lossless Infinite Scale (Vector)</option>
+                </select>
+                <span
+                  class="material-symbols-outlined text-[16px] text-cv-text-muted absolute right-2 top-2 pointer-events-none"
+                  data-icon="keyboard_arrow_down"
+                  >keyboard_arrow_down</span
+                >
+              </div>
+            </div>
+            <!-- View toggles & Multi-select -->
+            <div class="flex items-center gap-2">
+              <button
+                class="h-8 px-2.5 inline-flex items-center gap-1.5 bg-cv-surface hover:bg-cv-surface-hover border border-cv-border-strong rounded font-label-sm text-label-sm font-medium text-cv-text transition-colors"
+                type="button"
+              >
+                <span
+                  class="material-symbols-outlined text-[16px]"
+                  data-icon="checklist"
+                  >checklist</span
+                >
+                <span>Select Multiple</span>
+              </button>
+              <div class="h-4 w-px bg-cv-border"></div>
+              <div
+                class="flex items-center bg-cv-surface-muted p-0.5 border border-cv-border rounded"
+              >
+                <button
+                  aria-label="Grid View"
+                  class="p-1 rounded bg-cv-surface text-cv-primary shadow-xs"
+                  title="Grid View"
+                  type="button"
+                >
+                  <span
+                    class="material-symbols-outlined text-[18px]"
+                    data-icon="grid_view"
+                    >grid_view</span
+                  >
+                </button>
+                <button
+                  aria-label="Compact Table List View"
+                  class="p-1 rounded text-cv-text-muted hover:text-cv-text"
+                  title="Compact Table List View"
+                  type="button"
+                >
+                  <span
+                    class="material-symbols-outlined text-[18px]"
+                    data-icon="format_list_bulleted"
+                    >format_list_bulleted</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- 3. Summary Metric Cards (Top Row) -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Card 1 -->
+          <div
+            class="bg-cv-surface p-4 rounded-lg border border-cv-border flex items-start justify-between shadow-xs"
+          >
+            <div class="space-y-1">
+              <span
+                class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold"
+                >Lossless Schematics</span
+              >
+              <div class="flex items-baseline gap-2">
+                <span
+                  class="font-headline-sm text-headline-sm font-bold text-cv-text font-code-md"
+                  >38 Assets</span
+                >
+                <span class="font-label-sm text-label-sm text-cv-text-muted"
+                  >420 MB</span
+                >
+              </div>
+              <div
+                class="flex items-center gap-1.5 pt-1 text-cv-success font-label-xs text-label-xs font-medium"
+              >
+                <span
+                  class="material-symbols-outlined text-[14px]"
+                  data-icon="verified"
+                  >verified</span
+                >
+                <span>100% Vector Math Lossless</span>
+              </div>
+            </div>
+            <div
+              class="w-10 h-10 rounded-md bg-cv-primary-subtle text-cv-primary flex items-center justify-center"
+            >
+              <span
+                class="material-symbols-outlined text-[20px]"
+                data-icon="polyline"
+                >polyline</span
+              >
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div
+            class="bg-cv-surface p-4 rounded-lg border border-cv-border flex items-start justify-between shadow-xs"
+          >
+            <div class="space-y-1">
+              <span
+                class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold"
+                >High-Res UI Mockups</span
+              >
+              <div class="flex items-baseline gap-2">
+                <span
+                  class="font-headline-sm text-headline-sm font-bold text-cv-text font-code-md"
+                  >32 Assets</span
+                >
+                <span class="font-label-sm text-label-sm text-cv-text-muted"
+                  >4.6 GB</span
+                >
+              </div>
+              <div
+                class="flex items-center gap-1.5 pt-1 text-cv-text-muted font-label-xs text-label-xs"
+              >
+                <span
+                  class="material-symbols-outlined text-[14px] text-cv-info"
+                  data-icon="monitor"
+                  >monitor</span
+                >
+                <span>Retina 2x/3x Master Exports</span>
+              </div>
+            </div>
+            <div
+              class="w-10 h-10 rounded-md bg-cv-info-subtle text-cv-info flex items-center justify-center"
+            >
+              <span
+                class="material-symbols-outlined text-[20px]"
+                data-icon="image"
+                >image</span
+              >
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div
+            class="bg-cv-surface p-4 rounded-lg border border-cv-border flex items-start justify-between shadow-xs"
+          >
+            <div class="space-y-1">
+              <span
+                class="font-label-xs text-label-xs uppercase tracking-wider text-cv-text-muted font-semibold"
+                >Brand Identity &amp; Icons</span
+              >
+              <div class="flex items-baseline gap-2">
+                <span
+                  class="font-headline-sm text-headline-sm font-bold text-cv-text font-code-md"
+                  >19 Assets</span
+                >
+                <span class="font-label-sm text-label-sm text-cv-text-muted"
+                  >1.8 GB</span
+                >
+              </div>
+              <div
+                class="flex items-center gap-1.5 pt-1 text-cv-text-muted font-label-xs text-label-xs"
+              >
+                <span
+                  class="material-symbols-outlined text-[14px] text-cv-primary"
+                  data-icon="palette"
+                  >palette</span
+                >
+                <span>SVG Vector &amp; Alpha Master PNG</span>
+              </div>
+            </div>
+            <div
+              class="w-10 h-10 rounded-md bg-cv-surface-muted text-cv-text-muted flex items-center justify-center border border-cv-border"
+            >
+              <span
+                class="material-symbols-outlined text-[20px]"
+                data-icon="draw"
+                >draw</span
+              >
+            </div>
+          </div>
+        </section>
+        <!-- 4. High-Fidelity Media Gallery Grid (4 columns desktop) -->
+        <section class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <h2
+                class="font-title-md text-title-md font-semibold text-cv-text"
+              >
+                Verified Media Index
+              </h2>
+              <span
+                class="font-label-xs text-label-xs px-2 py-0.5 rounded bg-cv-surface-muted border border-cv-border text-cv-text-muted"
+                >8 items on canvas</span
+              >
+            </div>
+            <div class="text-cv-text-muted font-label-sm text-label-sm">
+              Sorted by
+              <span class="font-medium text-cv-text">Newest Added</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- ITEM 1 -->
+            <article
+              class="group bg-cv-surface border border-cv-border hover:border-cv-border-strong rounded-lg overflow-hidden transition-all duration-150 flex flex-col shadow-xs"
+            >
+              <!-- Thumbnail Box -->
+              <div
+                class="relative aspect-[16/10] bg-cv-surface-muted overflow-hidden border-b border-cv-border"
+              >
+                <img
+                  class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200"
+                  data-alt="A pristine technical diagram and architectural cloud infrastructure schematic rendered in high-definition minimal editorial design. The layout features dark slate and emerald green wireframe server nodes connected with clean thin technical vectors, flow lines, and database icons. High-key clinical laboratory light mode illumination creates razor-sharp legibility over an off-white background with subtle millimeter graph lines."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk8tgiCvZrs56oixPT_pJkD3sgMnSlz9d5QqWTSZGlBl7839aVlXdELNZjduL0qOExDKCtxPKAKn0k-7xtHIYaalFSsZijaWqJtRSH5KtB8d_zLHFKnDWBiSz_nbNzfT7VHONji9RVXxQxQmtz2N-4S3tD1qlkVIUxx0us6EzB59-bF6RD-cRnoPX3q9bGaA70cRdYkm7pgSOKJ4cHVC7EhhKRbbxfiXzGL_k0AQAz"
+                />
+                <!-- Checkbox -->
+                <label class="absolute top-2.5 left-2.5 cursor-pointer">
+                  <input
+                    class="w-4 h-4 rounded-[2px] border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 bg-white/90 backdrop-blur-xs"
+                    type="checkbox"
+                  />
+                </label>
+                <!-- Format & Resolution Badges -->
+                <div
+                  class="absolute top-2.5 right-2.5 flex items-center gap-1.5"
+                >
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[10px] font-code-md font-medium bg-cv-surface text-cv-text border border-cv-border shadow-xs"
+                    >PNG</span
+                  >
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border shadow-xs"
+                    >3840×2160</span
+                  >
+                </div>
+                <!-- Quick Action Overlay on hover -->
+                <div
+                  class="absolute inset-0 bg-cv-text/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2"
+                >
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Preview asset"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="visibility"
+                      >visibility</span
+                    >
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Share link"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="share"
+                      >share</span
+                    >
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Download"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="download"
+                      >download</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <!-- Card Details -->
+              <div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
+                <div>
+                  <div class="flex items-start justify-between gap-1">
+                    <h3
+                      class="font-label-md text-label-md font-semibold text-cv-text truncate"
+                      title="cloudvault_architecture_diagram_v4.png"
+                    >
+                      cloudvault_architecture_diagram_v4.png
+                    </h3>
+                    <button
+                      class="text-cv-text-muted hover:text-cv-text p-0.5 rounded hover:bg-cv-surface-hover"
+                      title="Menu"
+                      type="button"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[18px]"
+                        data-icon="more_vert"
+                        >more_vert</span
+                      >
+                    </button>
+                  </div>
+                  <!-- Hash and Verification Pill -->
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span
+                      class="material-symbols-outlined text-[15px] text-cv-success shrink-0"
+                      data-icon="verified"
+                      data-weight="fill"
+                      style="font-variation-settings: &quot;FILL&quot; 1"
+                      >verified</span
+                    >
+                    <span
+                      class="font-code-md text-[11px] text-cv-text-muted truncate select-all"
+                      >SHA-256: 0xaa20...71fe</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="flex items-center justify-between pt-2 border-t border-cv-border font-label-xs text-label-xs text-cv-text-muted"
+                >
+                  <span
+                    class="inline-flex items-center px-1.5 py-0.5 rounded bg-cv-surface-muted text-cv-text-muted font-medium"
+                    >Architecture</span
+                  >
+                  <div class="flex items-center gap-2">
+                    <span>6.4 MB</span>
+                    <span>•</span>
+                    <span>14m ago</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <!-- ITEM 2 -->
+            <article
+              class="group bg-cv-surface border border-cv-border hover:border-cv-border-strong rounded-lg overflow-hidden transition-all duration-150 flex flex-col shadow-xs"
+            >
+              <div
+                class="relative aspect-[16/10] bg-[#FAFCFB] overflow-hidden border-b border-cv-border"
+              >
+                <img
+                  class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200"
+                  data-alt="A clean technical diagram of cryptographic key management and enclave hardware security topology. Styled in precise flat editorial vectors with emerald green node connectors, geometric lock glyphs, and high-contrast network hubs. The composition is sharply illuminated with soft ambient studio lighting, maintaining an immaculate institutional enterprise aesthetic on a light gray canvas."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG_QHigFlb-Sb-RVokeptk4OEFUOhabrS8m20kwDxp9uE3FlhyCXEGT4Csmm7NOlgmSDzzkklBzfJo9KMl0JELejq0EUUz3v2B5Mo4QWVVEg1whjE4EpKZHrz9_OE99JZy_pD4AxE25CfLdX_UANYrxgqwKt5DNp1qfkmt3ZeUtIl-Yba5yLIqlYAHMWvpXk1sWw5WMd7kuE2PJZY8gMsquMDRxfs67CIMBGuAfbX4"
+                />
+                <label class="absolute top-2.5 left-2.5 cursor-pointer">
+                  <input
+                    class="w-4 h-4 rounded-[2px] border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 bg-white/90"
+                    type="checkbox"
+                  />
+                </label>
+                <div
+                  class="absolute top-2.5 right-2.5 flex items-center gap-1.5"
+                >
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[10px] font-code-md font-medium bg-cv-primary-subtle text-cv-primary border border-cv-primary-subtle-hover shadow-xs"
+                    >SVG</span
+                  >
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border shadow-xs"
+                    >Vector</span
+                  >
+                </div>
+                <div
+                  class="absolute inset-0 bg-cv-text/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2"
+                >
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Preview asset"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="visibility"
+                      >visibility</span
+                    >
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Share link"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="share"
+                      >share</span
+                    >
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Download"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="download"
+                      >download</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
+                <div>
+                  <div class="flex items-start justify-between gap-1">
+                    <h3
+                      class="font-label-md text-label-md font-semibold text-cv-text truncate"
+                      title="enterprise_kms_enclave_topology.svg"
+                    >
+                      enterprise_kms_enclave_topology.svg
+                    </h3>
+                    <button
+                      class="text-cv-text-muted hover:text-cv-text p-0.5 rounded hover:bg-cv-surface-hover"
+                      title="Menu"
+                      type="button"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[18px]"
+                        data-icon="more_vert"
+                        >more_vert</span
+                      >
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span
+                      class="material-symbols-outlined text-[15px] text-cv-success shrink-0"
+                      data-icon="verified"
+                      data-weight="fill"
+                      style="font-variation-settings: &quot;FILL&quot; 1"
+                      >verified</span
+                    >
+                    <span
+                      class="font-code-md text-[11px] text-cv-text-muted truncate select-all"
+                      >SHA-256: 0x8f19...22bc</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="flex items-center justify-between pt-2 border-t border-cv-border font-label-xs text-label-xs text-cv-text-muted"
+                >
+                  <span
+                    class="inline-flex items-center px-1.5 py-0.5 rounded bg-cv-surface-muted text-cv-text-muted font-medium"
+                    >Security</span
+                  >
+                  <div class="flex items-center gap-2">
+                    <span>480 KB</span>
+                    <span>•</span>
+                    <span>2h ago</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <!-- ITEM 3 -->
+            <article
+              class="group bg-cv-surface border border-cv-border hover:border-cv-border-strong rounded-lg overflow-hidden transition-all duration-150 flex flex-col shadow-xs"
+            >
+              <div
+                class="relative aspect-[16/10] bg-cv-surface-muted overflow-hidden border-b border-cv-border"
+              >
+                <img
+                  class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200"
+                  data-alt="An editorial brand book and identity guideline hero mockup placed neatly on a modern architectural workspace table. Crisp printed collateral featuring deep forest pine green and pure monochrome typography, with silver foil stamped enterprise insignias. The setting is bathed in gentle morning daylight filtered through a modern Scandinavian office window."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7SHJALgVOtCflB_abmLIgiXb5pb4hNtr4ovnbDK34nlqD-op6X83zna0AjDe2733ezGVIKKUt63lC5I65UfNs0QpKIoXfswcg_TRxzbFqMERYcieRY3Nc_0box9ZGFEo31bQN9WndkvzCRjkGG5DlQ6KKTT6G0WEnvuPfY284PrNPCsq4ELcXTrc6rUheRcVtmXExSfJ0WZiYvAPC3gLJo_RXjG9LNrmRuOA2HbEd"
+                />
+                <label class="absolute top-2.5 left-2.5 cursor-pointer">
+                  <input
+                    class="w-4 h-4 rounded-[2px] border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 bg-white/90"
+                    type="checkbox"
+                  />
+                </label>
+                <div
+                  class="absolute top-2.5 right-2.5 flex items-center gap-1.5"
+                >
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[10px] font-code-md font-medium bg-cv-surface text-cv-text border border-cv-border shadow-xs"
+                    >WebP</span
+                  >
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border shadow-xs"
+                    >2560×1440</span
+                  >
+                </div>
+                <div
+                  class="absolute inset-0 bg-cv-text/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2"
+                >
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Preview asset"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="visibility"
+                      >visibility</span
+                    >
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Share link"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="share"
+                      >share</span
+                    >
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Download"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="download"
+                      >download</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
+                <div>
+                  <div class="flex items-start justify-between gap-1">
+                    <h3
+                      class="font-label-md text-label-md font-semibold text-cv-text truncate"
+                      title="brand_identity_guidelines_hero.png"
+                    >
+                      brand_identity_guidelines_hero.png
+                    </h3>
+                    <button
+                      class="text-cv-text-muted hover:text-cv-text p-0.5 rounded hover:bg-cv-surface-hover"
+                      title="Menu"
+                      type="button"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[18px]"
+                        data-icon="more_vert"
+                        >more_vert</span
+                      >
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span
+                      class="material-symbols-outlined text-[15px] text-cv-success shrink-0"
+                      data-icon="verified"
+                      data-weight="fill"
+                      style="font-variation-settings: &quot;FILL&quot; 1"
+                      >verified</span
+                    >
+                    <span
+                      class="font-code-md text-[11px] text-cv-text-muted truncate select-all"
+                      >SHA-256: 0x33e1...58a0</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="flex items-center justify-between pt-2 border-t border-cv-border font-label-xs text-label-xs text-cv-text-muted"
+                >
+                  <span
+                    class="inline-flex items-center px-1.5 py-0.5 rounded bg-cv-surface-muted text-cv-text-muted font-medium"
+                    >Branding</span
+                  >
+                  <div class="flex items-center gap-2">
+                    <span>4.2 MB</span>
+                    <span>•</span>
+                    <span>5h ago</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <!-- ITEM 4 -->
+            <article
+              class="group bg-cv-surface border border-cv-border hover:border-cv-border-strong rounded-lg overflow-hidden transition-all duration-150 flex flex-col shadow-xs"
+            >
+              <div
+                class="relative aspect-[16/10] bg-cv-surface-muted overflow-hidden border-b border-cv-border"
+              >
+                <img
+                  class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200"
+                  data-alt="A refined digital user interface screenshot showing enterprise network analytics dashboards with micro-charts, telemetry histograms, and data cards. Rendered in a strict light theme with crisp borders, subtle green telemetry accents, and clean data typography. The lighting is neutral, sharp, and uniformly distributed to emphasize interface precision."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB2jhNzajhPSSgNqtxM5KtpJ44HWJo4nq_f-Qik1CPfd9SImOpeDmsn1cjcxj1pVlLyUOjR7cbwQtE7F2_DEJ8vrsR4AhAxQHagjN46DVAdqJlZB1rLS4VTI8USZ-6FEMOdwO3WvnlVq9Dl338KZF621ydMEywLRHi6ix0cwQrqVMw3ymlbovYE7M67LMdm4w0QdbVwXj0ynIu0KDHCkMbKYMX4TJlSJ1T4bhPJRFs"
+                />
+                <label class="absolute top-2.5 left-2.5 cursor-pointer">
+                  <input
+                    class="w-4 h-4 rounded-[2px] border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 bg-white/90"
+                    type="checkbox"
+                  />
+                </label>
+                <div
+                  class="absolute top-2.5 right-2.5 flex items-center gap-1.5"
+                >
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[10px] font-code-md font-medium bg-cv-surface text-cv-text border border-cv-border shadow-xs"
+                    >PNG</span
+                  >
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border shadow-xs"
+                    >1920×1080</span
+                  >
+                </div>
+                <div
+                  class="absolute inset-0 bg-cv-text/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2"
+                >
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Preview asset"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="visibility"
+                      >visibility</span
+                    >
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Share link"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="share"
+                      >share</span
+                    >
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Download"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="download"
+                      >download</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
+                <div>
+                  <div class="flex items-start justify-between gap-1">
+                    <h3
+                      class="font-label-md text-label-md font-semibold text-cv-text truncate"
+                      title="admin_telemetry_dashboard_preview.png"
+                    >
+                      admin_telemetry_dashboard_preview.png
+                    </h3>
+                    <button
+                      class="text-cv-text-muted hover:text-cv-text p-0.5 rounded hover:bg-cv-surface-hover"
+                      title="Menu"
+                      type="button"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[18px]"
+                        data-icon="more_vert"
+                        >more_vert</span
+                      >
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span
+                      class="material-symbols-outlined text-[15px] text-cv-success shrink-0"
+                      data-icon="verified"
+                      data-weight="fill"
+                      style="font-variation-settings: &quot;FILL&quot; 1"
+                      >verified</span
+                    >
+                    <span
+                      class="font-code-md text-[11px] text-cv-text-muted truncate select-all"
+                      >SHA-256: 0x487f...901a</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="flex items-center justify-between pt-2 border-t border-cv-border font-label-xs text-label-xs text-cv-text-muted"
+                >
+                  <span
+                    class="inline-flex items-center px-1.5 py-0.5 rounded bg-cv-surface-muted text-cv-text-muted font-medium"
+                    >UI Spec</span
+                  >
+                  <div class="flex items-center gap-2">
+                    <span>3.1 MB</span>
+                    <span>•</span>
+                    <span>1d ago</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <!-- ITEM 5 -->
+            <article
+              class="group bg-cv-surface border border-cv-border hover:border-cv-border-strong rounded-lg overflow-hidden transition-all duration-150 flex flex-col shadow-xs"
+            >
+              <div
+                class="relative aspect-[16/10] bg-cv-surface-muted overflow-hidden border-b border-cv-border"
+              >
+                <img
+                  class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200"
+                  data-alt="An intricate technical flow network diagram illustrating BBRv3 multipath data routing algorithms across global fiber nodes. Sharp vector graphics with subtle data packet pulses rendered in forest emerald and dark slate on an ivory background. Clean light mode architectural aesthetics with crisp geometric labels and data transmission metrics."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrYsAZ5eyzoRZAV5M2pedJ0em50fv5LbVpM8GNrBVDYQYfy4ge3xJhPgy_IFBY4qJ7yPPxLNxyomSuSsrYBo2AobYNw4H-0hMvTXgyvVIYh_b7qhdZgLAkW5_8ZcQ0ACJfxLOddQOP3ZhFMQQlkllYGDGZKW8C4tY6V5ukGqTeaMhXZXDc8WCdwAP7nyTSG42cm6o5Q6Foxu5Lj1hUnN55QtkPovIevBCTgixmz6D2"
+                />
+                <label class="absolute top-2.5 left-2.5 cursor-pointer">
+                  <input
+                    class="w-4 h-4 rounded-[2px] border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 bg-white/90"
+                    type="checkbox"
+                  />
+                </label>
+                <div
+                  class="absolute top-2.5 right-2.5 flex items-center gap-1.5"
+                >
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[10px] font-code-md font-medium bg-cv-surface text-cv-text border border-cv-border shadow-xs"
+                    >PNG</span
+                  >
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border shadow-xs"
+                    >2048×1152</span
+                  >
+                </div>
+                <div
+                  class="absolute inset-0 bg-cv-text/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2"
+                >
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Preview asset"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="visibility"
+                      >visibility</span
+                    >
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Share link"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="share"
+                      >share</span
+                    >
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Download"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="download"
+                      >download</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
+                <div>
+                  <div class="flex items-start justify-between gap-1">
+                    <h3
+                      class="font-label-md text-label-md font-semibold text-cv-text truncate"
+                      title="bbrv3_multipath_network_routing.png"
+                    >
+                      bbrv3_multipath_network_routing.png
+                    </h3>
+                    <button
+                      class="text-cv-text-muted hover:text-cv-text p-0.5 rounded hover:bg-cv-surface-hover"
+                      title="Menu"
+                      type="button"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[18px]"
+                        data-icon="more_vert"
+                        >more_vert</span
+                      >
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span
+                      class="material-symbols-outlined text-[15px] text-cv-success shrink-0"
+                      data-icon="verified"
+                      data-weight="fill"
+                      style="font-variation-settings: &quot;FILL&quot; 1"
+                      >verified</span
+                    >
+                    <span
+                      class="font-code-md text-[11px] text-cv-text-muted truncate select-all"
+                      >SHA-256: 0x1990...b541</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="flex items-center justify-between pt-2 border-t border-cv-border font-label-xs text-label-xs text-cv-text-muted"
+                >
+                  <span
+                    class="inline-flex items-center px-1.5 py-0.5 rounded bg-cv-surface-muted text-cv-text-muted font-medium"
+                    >Infra</span
+                  >
+                  <div class="flex items-center gap-2">
+                    <span>1.8 MB</span>
+                    <span>•</span>
+                    <span>2d ago</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <!-- ITEM 6 -->
+            <article
+              class="group bg-cv-surface border border-cv-border hover:border-cv-border-strong rounded-lg overflow-hidden transition-all duration-150 flex flex-col shadow-xs"
+            >
+              <div
+                class="relative aspect-[16/10] bg-[#F7F9F8] overflow-hidden border-b border-cv-border flex items-center justify-center"
+              >
+                <img
+                  class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200"
+                  data-alt="A minimalist monochrome logo suite graphic and brand symbol vector bundle. Displays variations of an enterprise geometric cloud cube insignia arranged symmetrically on an off-white grid background with precise pixel registration marks, typographic proportional scales, and crisp 1px guides."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzcZR5Rjxck6uDamFbScJdOgD5U7L5rw-Cmw10rr0OYjVRwyJfGYWI9rr0sXxKoZyAiPYjaXmLvWCFclaKQe1XHOSis3L17UN_Jz_rOg911LzHqSvjwIlPKTfWCm0G9oVBGW2iJ_HCNmVUZ5TOwWpgwDqBMYCK3Q8AQkKF3gLbGOBz1Kf4ddk1wWE87SC4-9E4nyCbcP82MOpot4m4qweQV-WP7E85qURS20-C88OU"
+                />
+                <label class="absolute top-2.5 left-2.5 cursor-pointer">
+                  <input
+                    class="w-4 h-4 rounded-[2px] border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 bg-white/90"
+                    type="checkbox"
+                  />
+                </label>
+                <div
+                  class="absolute top-2.5 right-2.5 flex items-center gap-1.5"
+                >
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[10px] font-code-md font-medium bg-cv-primary-subtle text-cv-primary border border-cv-primary-subtle-hover shadow-xs"
+                    >SVG</span
+                  >
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border shadow-xs"
+                    >Vector</span
+                  >
+                </div>
+                <div
+                  class="absolute inset-0 bg-cv-text/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2"
+                >
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Preview asset"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="visibility"
+                      >visibility</span
+                    >
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Share link"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="share"
+                      >share</span
+                    >
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Download"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="download"
+                      >download</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
+                <div>
+                  <div class="flex items-start justify-between gap-1">
+                    <h3
+                      class="font-label-md text-label-md font-semibold text-cv-text truncate"
+                      title="cloudvault_logo_suite_monochrome.svg"
+                    >
+                      cloudvault_logo_suite_monochrome.svg
+                    </h3>
+                    <button
+                      class="text-cv-text-muted hover:text-cv-text p-0.5 rounded hover:bg-cv-surface-hover"
+                      title="Menu"
+                      type="button"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[18px]"
+                        data-icon="more_vert"
+                        >more_vert</span
+                      >
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span
+                      class="material-symbols-outlined text-[15px] text-cv-success shrink-0"
+                      data-icon="verified"
+                      data-weight="fill"
+                      style="font-variation-settings: &quot;FILL&quot; 1"
+                      >verified</span
+                    >
+                    <span
+                      class="font-code-md text-[11px] text-cv-text-muted truncate select-all"
+                      >SHA-256: 0x0a2f...e991</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="flex items-center justify-between pt-2 border-t border-cv-border font-label-xs text-label-xs text-cv-text-muted"
+                >
+                  <span
+                    class="inline-flex items-center px-1.5 py-0.5 rounded bg-cv-surface-muted text-cv-text-muted font-medium"
+                    >Assets</span
+                  >
+                  <div class="flex items-center gap-2">
+                    <span>180 KB</span>
+                    <span>•</span>
+                    <span>3d ago</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <!-- ITEM 7 -->
+            <article
+              class="group bg-cv-surface border border-cv-border hover:border-cv-border-strong rounded-lg overflow-hidden transition-all duration-150 flex flex-col shadow-xs"
+            >
+              <div
+                class="relative aspect-[16/10] bg-cv-surface-muted overflow-hidden border-b border-cv-border"
+              >
+                <img
+                  class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200"
+                  data-alt="A professional high-resolution architectural photography shot inside an enterprise tier-4 data center server corridor. Rows of brushed aluminum server rack enclosures with neat cable harnesses and discreet emerald LED indicator lights glow softly under cool overhead industrial lighting. Symmetrical perspective with clean reflective floor surfaces."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMlQy3y4kuB9itN9SRGk3ZiI8JFjQHqONjeVmsUO2Y9QCCHku31Z1-qibc6HiSGeU0CIEEXaCvc9TLjwxFMp1vAmUHIvWHUrh0NZXRfcGVSv1yCt5vIgbRtbzsDuMlj4lRTJcI5nA1gdmhzRgRuO9gvau7tYfzuolUqT4q_wJpSsk9cZtpmiM7-WFntsGVVOmGj8ujhn6WP8IV7dLyoG5R_tfx94SsaxyWho_bAeIi"
+                />
+                <label class="absolute top-2.5 left-2.5 cursor-pointer">
+                  <input
+                    class="w-4 h-4 rounded-[2px] border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 bg-white/90"
+                    type="checkbox"
+                  />
+                </label>
+                <div
+                  class="absolute top-2.5 right-2.5 flex items-center gap-1.5"
+                >
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[10px] font-code-md font-medium bg-cv-surface text-cv-text border border-cv-border shadow-xs"
+                    >JPG</span
+                  >
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border shadow-xs"
+                    >4096×2732</span
+                  >
+                </div>
+                <div
+                  class="absolute inset-0 bg-cv-text/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2"
+                >
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Preview asset"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="visibility"
+                      >visibility</span
+                    >
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Share link"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="share"
+                      >share</span
+                    >
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Download"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="download"
+                      >download</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
+                <div>
+                  <div class="flex items-start justify-between gap-1">
+                    <h3
+                      class="font-label-md text-label-md font-semibold text-cv-text truncate"
+                      title="datacenter_node_cluster_rack_photo.jpg"
+                    >
+                      datacenter_node_cluster_rack_photo.jpg
+                    </h3>
+                    <button
+                      class="text-cv-text-muted hover:text-cv-text p-0.5 rounded hover:bg-cv-surface-hover"
+                      title="Menu"
+                      type="button"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[18px]"
+                        data-icon="more_vert"
+                        >more_vert</span
+                      >
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span
+                      class="material-symbols-outlined text-[15px] text-cv-success shrink-0"
+                      data-icon="verified"
+                      data-weight="fill"
+                      style="font-variation-settings: &quot;FILL&quot; 1"
+                      >verified</span
+                    >
+                    <span
+                      class="font-code-md text-[11px] text-cv-text-muted truncate select-all"
+                      >SHA-256: 0x7a21...f144</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="flex items-center justify-between pt-2 border-t border-cv-border font-label-xs text-label-xs text-cv-text-muted"
+                >
+                  <span
+                    class="inline-flex items-center px-1.5 py-0.5 rounded bg-cv-surface-muted text-cv-text-muted font-medium"
+                    >Hardware</span
+                  >
+                  <div class="flex items-center gap-2">
+                    <span>8.4 MB</span>
+                    <span>•</span>
+                    <span>4d ago</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <!-- ITEM 8 -->
+            <article
+              class="group bg-cv-surface border border-cv-border hover:border-cv-border-strong rounded-lg overflow-hidden transition-all duration-150 flex flex-col shadow-xs"
+            >
+              <div
+                class="relative aspect-[16/10] bg-[#F9FBFA] overflow-hidden border-b border-cv-border"
+              >
+                <img
+                  class="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200"
+                  data-alt="A clean mathematical data visualization graph of a Merkle audit leaf tree for cryptographic tamper verification. Crisp hierarchical nodes connected by branching green lines, containing truncated cryptographic hex string labels. The image is bathed in soft daylight on an off-white surface, representing rigorous data integrity and editorial restraint."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhvuCpYWhm-nF-L7MoX--GU9RBtS6ItL94zhTG19vnhxsT3Oa11MUg1EQUhmaUIaN07ut4zTlaTmsi0ohmCxS_Ej2ZSImAqdpWKSae2C10OqaJf_1tS_nhflRS0M5-9g2VVjKSYsIZE9x9kzeE8Iu5PKgBZMGNP0x-KmukS8UHah60QBcZToLfdpNEheR9SyPVayEjuol6ce_sYqNVCwLfw0-T8bSNQBT6E24ygml_"
+                />
+                <label class="absolute top-2.5 left-2.5 cursor-pointer">
+                  <input
+                    class="w-4 h-4 rounded-[2px] border-cv-border-strong text-cv-primary focus:ring-0 focus:ring-offset-0 bg-white/90"
+                    type="checkbox"
+                  />
+                </label>
+                <div
+                  class="absolute top-2.5 right-2.5 flex items-center gap-1.5"
+                >
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[10px] font-code-md font-medium bg-cv-surface text-cv-text border border-cv-border shadow-xs"
+                    >PNG</span
+                  >
+                  <span
+                    class="px-1.5 py-0.5 rounded text-[10px] font-code-md text-cv-text-muted bg-cv-surface border border-cv-border shadow-xs"
+                    >1920×1080</span
+                  >
+                </div>
+                <div
+                  class="absolute inset-0 bg-cv-text/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center gap-2"
+                >
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Preview asset"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="visibility"
+                      >visibility</span
+                    >
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Share link"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="share"
+                      >share</span
+                    >
+                  </button>
+                  <button
+                    class="w-8 h-8 rounded-md bg-cv-surface text-cv-text hover:bg-cv-surface-hover flex items-center justify-center shadow-xs"
+                    title="Download"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      data-icon="download"
+                      >download</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
+                <div>
+                  <div class="flex items-start justify-between gap-1">
+                    <h3
+                      class="font-label-md text-label-md font-semibold text-cv-text truncate"
+                      title="cryptographic_audit_leaf_tree.png"
+                    >
+                      cryptographic_audit_leaf_tree.png
+                    </h3>
+                    <button
+                      class="text-cv-text-muted hover:text-cv-text p-0.5 rounded hover:bg-cv-surface-hover"
+                      title="Menu"
+                      type="button"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[18px]"
+                        data-icon="more_vert"
+                        >more_vert</span
+                      >
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-1.5 mt-1">
+                    <span
+                      class="material-symbols-outlined text-[15px] text-cv-success shrink-0"
+                      data-icon="verified"
+                      data-weight="fill"
+                      style="font-variation-settings: &quot;FILL&quot; 1"
+                      >verified</span
+                    >
+                    <span
+                      class="font-code-md text-[11px] text-cv-text-muted truncate select-all"
+                      >SHA-256: 0x91da...cc81</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="flex items-center justify-between pt-2 border-t border-cv-border font-label-xs text-label-xs text-cv-text-muted"
+                >
+                  <span
+                    class="inline-flex items-center px-1.5 py-0.5 rounded bg-cv-surface-muted text-cv-text-muted font-medium"
+                    >Audit</span
+                  >
+                  <div class="flex items-center gap-2">
+                    <span>2.6 MB</span>
+                    <span>•</span>
+                    <span>5d ago</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <!-- 5. Bottom Info Bar & Pagination Controls -->
+        <section
+          class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 pb-8 border-t border-cv-border font-label-sm text-label-sm text-cv-text-muted"
+        >
+          <!-- Storage capacity status line -->
+          <div class="flex items-center gap-2 text-cv-text-muted">
+            <span
+              class="material-symbols-outlined text-[18px] text-cv-primary"
+              data-icon="verified_user"
+              >verified_user</span
+            >
+            <span>
+              Visual Media Storage:
+              <strong class="text-cv-text font-medium">6.8 GB / 100 TB</strong>
+              (6.8% of tenant media pool) • All 89 assets verified against
+              Keystore HSM Root
+            </span>
+          </div>
+          <!-- Pagination Controls -->
+          <div class="flex items-center gap-4 shrink-0">
+            <span class="font-code-md text-[12px] text-cv-text">
+              Showing <span class="font-medium">8</span> of
+              <span class="font-medium">89</span> assets • Page 1 of 12
+            </span>
+            <div class="flex items-center gap-1">
+              <button
+                class="h-8 px-3 rounded bg-cv-surface border border-cv-border text-cv-text-muted opacity-50 cursor-not-allowed font-medium text-xs"
+                disabled=""
+                type="button"
+              >
+                Previous
+              </button>
+              <button
+                class="h-8 px-3 rounded bg-cv-surface hover:bg-cv-surface-hover border border-cv-border-strong text-cv-text font-medium text-xs transition-colors"
+                type="button"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

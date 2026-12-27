@@ -1,5 +1,6 @@
 import { Menu } from "lucide-react";
 
+import { NotificationsBell } from "@/features/notifications/notifications-panel";
 import { UserMenu } from "@/components/layout/user-menu";
 
 interface TopbarProps {
@@ -24,6 +25,7 @@ export function Topbar({ title, onOpenSidebar }: TopbarProps) {
         {title}
       </h1>
 
+      <NotificationsBell />
       <UserMenu />
     </header>
   );

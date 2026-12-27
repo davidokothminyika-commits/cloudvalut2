@@ -246,6 +246,8 @@ export const userService = {
           "",
           "This link works once and expires in 24 hours.",
           "If you did not ask for this, ignore this message.",
+          "",
+          `Sent: ${new Date().toISOString()} (UTC)`,
         ].join("\n"),
       });
     } catch (error) {
@@ -265,6 +267,8 @@ export const userService = {
           "",
           "If this was you, confirm it from the link sent to the new address.",
           "If it was not you, change your password now.",
+          "",
+          `Sent: ${new Date().toISOString()} (UTC)`,
         ].join("\n"),
       });
     } catch (error) {

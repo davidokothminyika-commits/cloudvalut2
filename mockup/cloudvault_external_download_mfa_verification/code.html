@@ -1,429 +1,751 @@
-<!DOCTYPE html>
+<!doctype html>
 
-<html class="h-full" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>CloudVault - Enterprise Secure Transfer</title>
-<!-- Fonts -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
-<!-- Material Symbols Outlined -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          "colors": {
-            "cv-primary": "#245C4F",
-            "on-tertiary-fixed": "#001c37",
-            "cv-file-audio": "#7A4BA8",
-            "on-surface": "#181d1a",
-            "inverse-surface": "#2c322e",
-            "cv-warning": "#A86A00",
-            "cv-text": "#202522",
-            "inverse-on-surface": "#edf2ed",
-            "error-container": "#ffdad6",
-            "surface-dim": "#d7dbd6",
-            "on-primary-fixed": "#00201a",
-            "outline-variant": "#bfc9c4",
-            "cv-text-muted": "#737B76",
-            "cv-success": "#247A50",
-            "cv-primary-hover": "#19483D",
-            "on-background": "#181d1a",
-            "surface-bright": "#f6fbf5",
-            "on-secondary-fixed-variant": "#005231",
-            "surface-container-high": "#e5e9e4",
-            "cv-background": "#F8F9FA",
-            "secondary-container": "#9df2be",
-            "cv-primary-active": "#123630",
-            "primary-fixed-dim": "#99d2c1",
-            "cv-warning-subtle": "#FBF0DC",
-            "tertiary": "#003e6d",
-            "tertiary-fixed": "#d2e4ff",
-            "on-secondary-fixed": "#002111",
-            "surface": "#f6fbf5",
-            "surface-variant": "#dfe4df",
-            "cv-text-inverse": "#FFFFFF",
-            "on-surface-variant": "#404945",
-            "cv-surface-hover": "#F0F2F1",
-            "primary-container": "#245c4f",
-            "on-secondary": "#ffffff",
-            "cv-primary-subtle-hover": "#D6E5E0",
-            "on-primary-fixed-variant": "#155043",
-            "cv-danger": "#C43D3D",
-            "surface-container": "#ebefea",
-            "cv-info": "#2A5A8C",
-            "on-tertiary-container": "#a1caff",
-            "cv-primary-subtle": "#E6EFEC",
-            "cv-surface": "#FFFFFF",
-            "on-tertiary-fixed-variant": "#12497a",
-            "cv-border": "#E6E9E7",
-            "on-primary-container": "#9ad2c2",
-            "surface-tint": "#31685a",
-            "on-primary": "#ffffff",
-            "tertiary-fixed-dim": "#a0c9ff",
-            "on-secondary-container": "#177047",
-            "secondary-fixed": "#a0f4c1",
-            "inverse-primary": "#99d2c1",
-            "surface-container-low": "#f0f5f0",
-            "tertiary-container": "#245587",
-            "on-error-container": "#93000a",
-            "secondary-fixed-dim": "#85d8a6",
-            "cv-text-subtle": "#9AA29D",
-            "cv-border-focus": "#245C4F",
-            "secondary": "#0f6c43",
-            "cv-success-subtle": "#E5F2EB",
-            "primary-fixed": "#b5eedd",
-            "on-error": "#ffffff",
-            "cv-danger-subtle": "#F8E7E7",
-            "outline": "#707975",
-            "background": "#f6fbf5",
-            "cv-info-subtle": "#E6EEF7",
-            "surface-container-highest": "#dfe4df",
-            "surface-container-lowest": "#ffffff",
-            "on-tertiary": "#ffffff",
-            "cv-surface-muted": "#F3F5F4",
-            "cv-danger-hover": "#A83030",
-            "cv-border-strong": "#D2D7D4",
-            "error": "#ba1a1a",
-            "primary": "#034438"
+<html class="h-full" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>CloudVault - Enterprise Secure Transfer</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Material Symbols Outlined -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "cv-primary": "#245C4F",
+              "on-tertiary-fixed": "#001c37",
+              "cv-file-audio": "#7A4BA8",
+              "on-surface": "#181d1a",
+              "inverse-surface": "#2c322e",
+              "cv-warning": "#A86A00",
+              "cv-text": "#202522",
+              "inverse-on-surface": "#edf2ed",
+              "error-container": "#ffdad6",
+              "surface-dim": "#d7dbd6",
+              "on-primary-fixed": "#00201a",
+              "outline-variant": "#bfc9c4",
+              "cv-text-muted": "#737B76",
+              "cv-success": "#247A50",
+              "cv-primary-hover": "#19483D",
+              "on-background": "#181d1a",
+              "surface-bright": "#f6fbf5",
+              "on-secondary-fixed-variant": "#005231",
+              "surface-container-high": "#e5e9e4",
+              "cv-background": "#F8F9FA",
+              "secondary-container": "#9df2be",
+              "cv-primary-active": "#123630",
+              "primary-fixed-dim": "#99d2c1",
+              "cv-warning-subtle": "#FBF0DC",
+              tertiary: "#003e6d",
+              "tertiary-fixed": "#d2e4ff",
+              "on-secondary-fixed": "#002111",
+              surface: "#f6fbf5",
+              "surface-variant": "#dfe4df",
+              "cv-text-inverse": "#FFFFFF",
+              "on-surface-variant": "#404945",
+              "cv-surface-hover": "#F0F2F1",
+              "primary-container": "#245c4f",
+              "on-secondary": "#ffffff",
+              "cv-primary-subtle-hover": "#D6E5E0",
+              "on-primary-fixed-variant": "#155043",
+              "cv-danger": "#C43D3D",
+              "surface-container": "#ebefea",
+              "cv-info": "#2A5A8C",
+              "on-tertiary-container": "#a1caff",
+              "cv-primary-subtle": "#E6EFEC",
+              "cv-surface": "#FFFFFF",
+              "on-tertiary-fixed-variant": "#12497a",
+              "cv-border": "#E6E9E7",
+              "on-primary-container": "#9ad2c2",
+              "surface-tint": "#31685a",
+              "on-primary": "#ffffff",
+              "tertiary-fixed-dim": "#a0c9ff",
+              "on-secondary-container": "#177047",
+              "secondary-fixed": "#a0f4c1",
+              "inverse-primary": "#99d2c1",
+              "surface-container-low": "#f0f5f0",
+              "tertiary-container": "#245587",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#85d8a6",
+              "cv-text-subtle": "#9AA29D",
+              "cv-border-focus": "#245C4F",
+              secondary: "#0f6c43",
+              "cv-success-subtle": "#E5F2EB",
+              "primary-fixed": "#b5eedd",
+              "on-error": "#ffffff",
+              "cv-danger-subtle": "#F8E7E7",
+              outline: "#707975",
+              background: "#f6fbf5",
+              "cv-info-subtle": "#E6EEF7",
+              "surface-container-highest": "#dfe4df",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "cv-surface-muted": "#F3F5F4",
+              "cv-danger-hover": "#A83030",
+              "cv-border-strong": "#D2D7D4",
+              error: "#ba1a1a",
+              primary: "#034438",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "space-lg": "1.5rem",
+              "space-xl": "2rem",
+              "space-xs": "0.25rem",
+              "space-md": "1rem",
+              margin: "1.5rem",
+              "space-sm": "0.5rem",
+              gutter: "1.5rem",
+            },
+            fontFamily: {
+              "label-sm": ["Inter"],
+              "label-xs": ["Inter"],
+              "body-md": ["Inter"],
+              "headline-md": ["Manrope"],
+              "title-md": ["Manrope"],
+              "body-sm": ["Inter"],
+              "label-md": ["Inter"],
+              "body-lg": ["Inter"],
+              "headline-sm": ["Manrope"],
+              "code-md": ["JetBrains Mono"],
+              "headline-lg": ["Manrope"],
+              "headline-xl": ["Manrope"],
+            },
+            fontSize: {
+              "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+              "label-xs": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.04em",
+                  fontWeight: "500",
+                },
+              ],
+              "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", fontWeight: "700" },
+              ],
+              "title-md": ["18px", { lineHeight: "28px", fontWeight: "600" }],
+              "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "label-md": ["14px", { lineHeight: "20px", fontWeight: "500" }],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "headline-sm": [
+                "20px",
+                { lineHeight: "28px", fontWeight: "600" },
+              ],
+              "code-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "headline-lg": [
+                "30px",
+                { lineHeight: "36px", fontWeight: "700" },
+              ],
+              "headline-xl": [
+                "36px",
+                { lineHeight: "44px", fontWeight: "700" },
+              ],
+            },
           },
-          "borderRadius": {
-            "DEFAULT": "0.25rem",
-            "lg": "0.5rem",
-            "xl": "0.75rem",
-            "full": "9999px"
-          },
-          "spacing": {
-            "space-lg": "1.5rem",
-            "space-xl": "2rem",
-            "space-xs": "0.25rem",
-            "space-md": "1rem",
-            "margin": "1.5rem",
-            "space-sm": "0.5rem",
-            "gutter": "1.5rem"
-          },
-          "fontFamily": {
-            "label-sm": ["Inter"],
-            "label-xs": ["Inter"],
-            "body-md": ["Inter"],
-            "headline-md": ["Manrope"],
-            "title-md": ["Manrope"],
-            "body-sm": ["Inter"],
-            "label-md": ["Inter"],
-            "body-lg": ["Inter"],
-            "headline-sm": ["Manrope"],
-            "code-md": ["JetBrains Mono"],
-            "headline-lg": ["Manrope"],
-            "headline-xl": ["Manrope"]
-          },
-          "fontSize": {
-            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
-            "label-xs": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
-            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
-            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
-            "title-md": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
-            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
-            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
-            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
-            "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
-            "headline-lg": ["30px", { "lineHeight": "36px", "fontWeight": "700" }],
-            "headline-xl": ["36px", { "lineHeight": "44px", "fontWeight": "700" }]
-          }
-        }
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+        display: inline-block;
+        vertical-align: middle;
+        line-height: 1;
       }
-    }
-  </script>
-<style>
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-      display: inline-block;
-      vertical-align: middle;
-      line-height: 1;
-    }
-    input::-webkit-outer-spin-button,
-    input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    input[type=number] {
-      -moz-appearance: textfield;
-    }
-  </style>
-</head>
-<body class="bg-cv-background text-cv-text font-body-md text-body-md min-h-screen flex flex-col justify-between antialiased selection:bg-cv-primary-subtle selection:text-cv-primary">
-<!-- Application / Portal Header -->
-<header class="sticky top-0 z-20 h-14 w-full bg-cv-surface border-b border-cv-border">
-<div class="flex items-center justify-between h-14 px-6 w-full max-w-[1440px] mx-auto">
-<!-- Brand & Section Label -->
-<div class="flex items-center gap-3">
-<div class="flex items-center gap-2">
-<div class="w-7 h-7 rounded bg-cv-primary flex items-center justify-center text-cv-text-inverse">
-<span class="material-symbols-outlined text-[18px]" data-icon="cloud">cloud</span>
-</div>
-<span class="font-headline-sm text-headline-sm font-bold text-cv-text tracking-tight">CloudVault</span>
-</div>
-<div class="h-4 w-px bg-cv-border"></div>
-<span class="font-label-md text-label-md text-cv-text-muted">Enterprise Secure Transfer</span>
-</div>
-<!-- Security Trust Indicator & Actions -->
-<div class="flex items-center gap-4">
-<div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded bg-cv-primary-subtle text-cv-primary border border-cv-primary-subtle-hover">
-<span class="material-symbols-outlined text-[16px]" data-icon="lock" data-weight="fill" style="font-variation-settings: 'FILL' 1;">lock</span>
-<span class="font-label-xs text-label-xs font-semibold tracking-wider uppercase">End-to-End Encrypted (AES-256 GCM)</span>
-</div>
-<a class="flex items-center gap-1 font-label-md text-label-md text-cv-text-muted hover:text-cv-primary transition-colors duration-150" href="#help-policy">
-<span class="material-symbols-outlined text-[18px]" data-icon="help_outline">help_outline</span>
-<span class="hidden md:inline">Help &amp; Security Policy</span>
-</a>
-</div>
-</div>
-</header>
-<!-- Main View Container -->
-<main class="flex-1 flex flex-col justify-center items-center px-4 py-8 md:py-12 w-full max-w-[1440px] mx-auto">
-<div class="w-full max-w-2xl flex flex-col gap-6">
-<!-- Trust Notification Banner -->
-<div class="flex items-start gap-3 p-3.5 bg-cv-surface-muted border border-cv-border rounded-lg text-cv-text">
-<span class="material-symbols-outlined text-cv-primary text-[20px] mt-0.5" data-icon="verified_user">verified_user</span>
-<div class="text-left">
-<p class="font-label-sm text-label-sm font-semibold text-cv-text">Strict Access Control Active</p>
-<p class="font-body-sm text-body-sm text-cv-text-muted">Multi-Factor Authentication Required. This file is restricted to verified recipients with authorized enterprise credentials.</p>
-</div>
-</div>
-<!-- Primary Recipient Card -->
-<div class="bg-cv-surface border border-cv-border rounded-lg shadow-sm overflow-hidden">
-<!-- File Header Overview -->
-<div class="p-6 border-b border-cv-border bg-cv-surface">
-<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-<div class="flex items-start gap-4">
-<div class="w-12 h-12 rounded-lg bg-cv-primary-subtle flex items-center justify-center text-cv-primary flex-shrink-0 border border-cv-primary-subtle-hover">
-<span class="material-symbols-outlined text-[28px]" data-icon="folder_zip">folder_zip</span>
-</div>
-<div class="space-y-1">
-<div class="flex items-center gap-2 flex-wrap">
-<h1 class="font-title-md text-title-md font-bold text-cv-text tracking-tight break-all">Dataset_Q4_Full_Archive.tar.gz</h1>
-<span class="px-2 py-0.5 rounded font-code-md text-[12px] bg-cv-surface-muted border border-cv-border-strong text-cv-text font-medium">18.6 GB</span>
-</div>
-<div class="flex items-center gap-2 font-body-sm text-body-sm text-cv-text-muted flex-wrap">
-<span>Shared by <strong class="text-cv-text font-medium">Martin Kariuki</strong> (martin.k@cloudvault.internal)</span>
-<span class="inline-block w-1 h-1 rounded-full bg-cv-text-subtle"></span>
-<span class="text-cv-text font-medium">CloudVault Inc.</span>
-</div>
-</div>
-</div>
-<!-- Status Pill -->
-<div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 flex-shrink-0">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-cv-success-subtle text-cv-success font-label-xs text-label-xs font-semibold">
-<span class="w-1.5 h-1.5 rounded-full bg-cv-success"></span>
-                Link active
-              </span>
-<span class="font-label-xs text-label-xs text-cv-text-muted">Expires Nov 1, 2025 at 23:59 UTC</span>
-<span class="font-label-xs text-label-xs text-cv-warning font-medium">(6 days remaining)</span>
-</div>
-</div>
-</div>
-<!-- MFA Interactive Section -->
-<div class="p-6 space-y-6">
-<div class="space-y-1.5 text-center sm:text-left">
-<div class="inline-flex items-center gap-2 text-cv-primary font-label-xs text-label-xs uppercase tracking-wider font-semibold">
-<span class="material-symbols-outlined text-[16px]" data-icon="shield">shield</span>
-              Step 2 of 2: Enterprise MFA Verification
+      input::-webkit-outer-spin-button,
+      input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      input[type="number"] {
+        -moz-appearance: textfield;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-cv-background text-cv-text font-body-md text-body-md min-h-screen flex flex-col justify-between antialiased selection:bg-cv-primary-subtle selection:text-cv-primary"
+  >
+    <!-- Application / Portal Header -->
+    <header
+      class="sticky top-0 z-20 h-14 w-full bg-cv-surface border-b border-cv-border"
+    >
+      <div
+        class="flex items-center justify-between h-14 px-6 w-full max-w-[1440px] mx-auto"
+      >
+        <!-- Brand & Section Label -->
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2">
+            <div
+              class="w-7 h-7 rounded bg-cv-primary flex items-center justify-center text-cv-text-inverse"
+            >
+              <span
+                class="material-symbols-outlined text-[18px]"
+                data-icon="cloud"
+                >cloud</span
+              >
             </div>
-<h2 class="font-headline-sm text-headline-sm font-bold text-cv-text">Verify your identity to unlock download</h2>
-<p class="font-body-sm text-body-sm text-cv-text-muted">
-              Enter the 6-digit one-time passcode generated by your authenticator app or sent to your registered channel.
+            <span
+              class="font-headline-sm text-headline-sm font-bold text-cv-text tracking-tight"
+              >CloudVault</span
+            >
+          </div>
+          <div class="h-4 w-px bg-cv-border"></div>
+          <span class="font-label-md text-label-md text-cv-text-muted"
+            >Enterprise Secure Transfer</span
+          >
+        </div>
+        <!-- Security Trust Indicator & Actions -->
+        <div class="flex items-center gap-4">
+          <div
+            class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded bg-cv-primary-subtle text-cv-primary border border-cv-primary-subtle-hover"
+          >
+            <span
+              class="material-symbols-outlined text-[16px]"
+              data-icon="lock"
+              data-weight="fill"
+              style="font-variation-settings: &quot;FILL&quot; 1"
+              >lock</span
+            >
+            <span
+              class="font-label-xs text-label-xs font-semibold tracking-wider uppercase"
+              >End-to-End Encrypted (AES-256 GCM)</span
+            >
+          </div>
+          <a
+            class="flex items-center gap-1 font-label-md text-label-md text-cv-text-muted hover:text-cv-primary transition-colors duration-150"
+            href="#help-policy"
+          >
+            <span
+              class="material-symbols-outlined text-[18px]"
+              data-icon="help_outline"
+              >help_outline</span
+            >
+            <span class="hidden md:inline">Help &amp; Security Policy</span>
+          </a>
+        </div>
+      </div>
+    </header>
+    <!-- Main View Container -->
+    <main
+      class="flex-1 flex flex-col justify-center items-center px-4 py-8 md:py-12 w-full max-w-[1440px] mx-auto"
+    >
+      <div class="w-full max-w-2xl flex flex-col gap-6">
+        <!-- Trust Notification Banner -->
+        <div
+          class="flex items-start gap-3 p-3.5 bg-cv-surface-muted border border-cv-border rounded-lg text-cv-text"
+        >
+          <span
+            class="material-symbols-outlined text-cv-primary text-[20px] mt-0.5"
+            data-icon="verified_user"
+            >verified_user</span
+          >
+          <div class="text-left">
+            <p class="font-label-sm text-label-sm font-semibold text-cv-text">
+              Strict Access Control Active
             </p>
-</div>
-<!-- Recipient Identity Chip -->
-<div class="flex items-center justify-between p-3 rounded bg-cv-surface-muted border border-cv-border">
-<div class="flex items-center gap-2.5 min-w-0">
-<span class="material-symbols-outlined text-cv-text-muted text-[20px]" data-icon="alternate_email">alternate_email</span>
-<div class="truncate">
-<span class="font-label-xs text-label-xs text-cv-text-muted block leading-none">Designated recipient</span>
-<span class="font-label-md text-label-md font-semibold text-cv-text truncate">recipient@partner-org.com</span>
-</div>
-</div>
-<button class="font-label-sm text-label-sm text-cv-primary hover:text-cv-primary-hover font-semibold px-2 py-1 rounded hover:bg-cv-surface transition-colors duration-150" type="button">
-              Switch account
-            </button>
-</div>
-<!-- Verification Code Inputs Form -->
-<form class="space-y-5" id="mfa-form" onsubmit="event.preventDefault(); triggerVerify();">
-<div>
-<div class="flex items-center justify-between mb-2">
-<label class="font-label-md text-label-md font-medium text-cv-text" for="otp-1">
-                  6-Digit Passcode
-                </label>
-<button class="font-label-xs text-label-xs text-cv-primary hover:underline font-medium flex items-center gap-1" type="button">
-<span class="material-symbols-outlined text-[14px]" data-icon="refresh">refresh</span>
-                  Resend code (48s)
-                </button>
-</div>
-<!-- 6 OTP Boxes -->
-<div class="grid grid-cols-6 gap-2 sm:gap-3" id="otp-container">
-<input autofocus="" class="w-full h-12 text-center font-headline-sm text-headline-sm font-semibold rounded border border-cv-border bg-cv-surface text-cv-text focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-all outline-none" id="otp-1" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
-<input class="w-full h-12 text-center font-headline-sm text-headline-sm font-semibold rounded border border-cv-border bg-cv-surface text-cv-text focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-all outline-none" id="otp-2" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
-<input class="w-full h-12 text-center font-headline-sm text-headline-sm font-semibold rounded border border-cv-border bg-cv-surface text-cv-text focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-all outline-none" id="otp-3" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
-<input class="w-full h-12 text-center font-headline-sm text-headline-sm font-semibold rounded border border-cv-border bg-cv-surface text-cv-text focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-all outline-none" id="otp-4" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
-<input class="w-full h-12 text-center font-headline-sm text-headline-sm font-semibold rounded border border-cv-border bg-cv-surface text-cv-text focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-all outline-none" id="otp-5" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
-<input class="w-full h-12 text-center font-headline-sm text-headline-sm font-semibold rounded border border-cv-border bg-cv-surface text-cv-text focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-all outline-none" id="otp-6" inputmode="numeric" maxlength="1" pattern="[0-9]*" type="text"/>
-</div>
-</div>
-<!-- Alternative MFA Method Options -->
-<div class="flex items-center justify-between text-cv-text-muted pt-1">
-<button class="flex items-center gap-1.5 font-label-sm text-label-sm text-cv-text-muted hover:text-cv-text transition-colors" type="button">
-<span class="material-symbols-outlined text-[18px]" data-icon="usb">usb</span>
-                Use hardware security key (FIDO2)
-              </button>
-<button class="font-label-sm text-label-sm text-cv-text-muted hover:text-cv-primary transition-colors" type="button">
-                Try another method
-              </button>
-</div>
-<!-- Action Buttons -->
-<div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
-<button class="w-full sm:flex-1 h-10 px-4 rounded bg-cv-primary text-cv-text-inverse font-label-md text-label-md font-semibold hover:bg-cv-primary-hover active:bg-cv-primary-active transition-colors duration-150 flex items-center justify-center gap-2 shadow-xs" id="verify-button" type="submit">
-<span class="material-symbols-outlined text-[18px]" data-icon="key">key</span>
-<span>Verify &amp; Access File</span>
-</button>
-<button class="w-full sm:w-auto h-10 px-4 rounded bg-cv-surface border border-cv-border-strong text-cv-text font-label-md text-label-md font-medium hover:bg-cv-surface-hover transition-colors duration-150" type="button">
-                Cancel / Return
-              </button>
-</div>
-</form>
-</div>
-<!-- Locked File Preview / Metadata Drawer -->
-<div class="border-t border-cv-border bg-cv-surface-muted/60 p-6 space-y-4">
-<div class="flex items-center justify-between">
-<h3 class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-cv-text-muted flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px]" data-icon="lock_clock">lock_clock</span>
-              File Verification Manifest (Locked)
-            </h3>
-<span class="font-label-xs text-label-xs text-cv-text-subtle font-mono">14 production dataset artifacts</span>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-<div class="p-3 bg-cv-surface rounded border border-cv-border">
-<div class="flex items-center justify-between text-cv-text-muted mb-1">
-<span class="font-label-xs text-label-xs">Cryptographic Checksum</span>
-<span class="material-symbols-outlined text-[14px]" data-icon="fingerprint">fingerprint</span>
-</div>
-<div class="font-code-md text-code-md text-cv-text font-mono truncate flex items-center gap-2">
-<span>SHA-256: 4f9e8a71...e2c0</span>
-<span class="material-symbols-outlined text-cv-text-subtle text-[14px]" data-icon="lock">lock</span>
-</div>
-<p class="font-label-xs text-label-xs text-cv-text-subtle mt-0.5">Full checksum verified automatically upon unlock.</p>
-</div>
-<div class="p-3 bg-cv-surface rounded border border-cv-border">
-<div class="flex items-center justify-between text-cv-text-muted mb-1">
-<span class="font-label-xs text-label-xs">Archive Format</span>
-<span class="material-symbols-outlined text-[14px]" data-icon="inventory_2">inventory_2</span>
-</div>
-<div class="font-body-sm text-body-sm font-medium text-cv-text">
-                TAR GZIP Archive (.tar.gz)
+            <p class="font-body-sm text-body-sm text-cv-text-muted">
+              Multi-Factor Authentication Required. This file is restricted to
+              verified recipients with authorized enterprise credentials.
+            </p>
+          </div>
+        </div>
+        <!-- Primary Recipient Card -->
+        <div
+          class="bg-cv-surface border border-cv-border rounded-lg shadow-sm overflow-hidden"
+        >
+          <!-- File Header Overview -->
+          <div class="p-6 border-b border-cv-border bg-cv-surface">
+            <div
+              class="flex flex-col sm:flex-row sm:items-start justify-between gap-4"
+            >
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-12 h-12 rounded-lg bg-cv-primary-subtle flex items-center justify-center text-cv-primary flex-shrink-0 border border-cv-primary-subtle-hover"
+                >
+                  <span
+                    class="material-symbols-outlined text-[28px]"
+                    data-icon="folder_zip"
+                    >folder_zip</span
+                  >
+                </div>
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h1
+                      class="font-title-md text-title-md font-bold text-cv-text tracking-tight break-all"
+                    >
+                      Dataset_Q4_Full_Archive.tar.gz
+                    </h1>
+                    <span
+                      class="px-2 py-0.5 rounded font-code-md text-[12px] bg-cv-surface-muted border border-cv-border-strong text-cv-text font-medium"
+                      >18.6 GB</span
+                    >
+                  </div>
+                  <div
+                    class="flex items-center gap-2 font-body-sm text-body-sm text-cv-text-muted flex-wrap"
+                  >
+                    <span
+                      >Shared by
+                      <strong class="text-cv-text font-medium"
+                        >Martin Kariuki</strong
+                      >
+                      (martin.k@cloudvault.internal)</span
+                    >
+                    <span
+                      class="inline-block w-1 h-1 rounded-full bg-cv-text-subtle"
+                    ></span>
+                    <span class="text-cv-text font-medium"
+                      >CloudVault Inc.</span
+                    >
+                  </div>
+                </div>
               </div>
-<p class="font-label-xs text-label-xs text-cv-text-subtle mt-0.5">Includes metadata JSON &amp; parquet telemetry.</p>
-</div>
-</div>
-<!-- Enterprise Watermark Disclaimer -->
-<div class="flex items-center gap-2 pt-1 font-label-xs text-label-xs text-cv-text-muted">
-<span class="material-symbols-outlined text-[16px] text-cv-primary" data-icon="policy">policy</span>
-<span>All recipient downloads are logged, watermarked with recipient IP, and audited under CloudVault Data Compliance.</span>
-</div>
-</div>
-</div>
-<!-- Quick Transfer Specifications Details -->
-<div class="grid grid-cols-3 gap-4 text-center px-2">
-<div class="space-y-0.5">
-<span class="block font-label-xs text-label-xs text-cv-text-muted uppercase">Protocol</span>
-<span class="font-label-md text-label-md font-semibold text-cv-text">TLS 1.3 Strict</span>
-</div>
-<div class="space-y-0.5 border-x border-cv-border">
-<span class="block font-label-xs text-label-xs text-cv-text-muted uppercase">Authentication</span>
-<span class="font-label-md text-label-md font-semibold text-cv-text">MFA / TOTP Active</span>
-</div>
-<div class="space-y-0.5">
-<span class="block font-label-xs text-label-xs text-cv-text-muted uppercase">Transfer Bandwidth</span>
-<span class="font-label-md text-label-md font-semibold text-cv-text">Multi-Threaded CDN</span>
-</div>
-</div>
-</div>
-</main>
-<!-- Editorial Utility Footer -->
-<footer class="w-full bg-cv-surface border-t border-cv-border py-6 px-6 mt-auto">
-<div class="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-cv-text-muted font-label-sm text-label-sm">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px] text-cv-primary" data-icon="verified">verified</span>
-<span>Protected by CloudVault Enterprise Security • TLS 1.3 • SOC2 Type II Certified</span>
-</div>
-<div class="flex items-center gap-6">
-<a class="hover:text-cv-text transition-colors duration-150" href="#privacy">Privacy Policy</a>
-<a class="hover:text-cv-text transition-colors duration-150" href="#terms">Terms of Service</a>
-<a class="text-cv-danger hover:underline transition-colors duration-150 flex items-center gap-1" href="#report">
-<span class="material-symbols-outlined text-[16px]" data-icon="flag">flag</span>
-          Report Suspicious Link
-        </a>
-</div>
-</div>
-</footer>
-<!-- Interactive Script for OTP Autofocus / UX -->
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const inputs = Array.from(document.querySelectorAll('#otp-container input'));
+              <!-- Status Pill -->
+              <div
+                class="flex sm:flex-col items-center sm:items-end justify-between gap-1 flex-shrink-0"
+              >
+                <span
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-cv-success-subtle text-cv-success font-label-xs text-label-xs font-semibold"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-cv-success"></span>
+                  Link active
+                </span>
+                <span class="font-label-xs text-label-xs text-cv-text-muted"
+                  >Expires Nov 1, 2025 at 23:59 UTC</span
+                >
+                <span
+                  class="font-label-xs text-label-xs text-cv-warning font-medium"
+                  >(6 days remaining)</span
+                >
+              </div>
+            </div>
+          </div>
+          <!-- MFA Interactive Section -->
+          <div class="p-6 space-y-6">
+            <div class="space-y-1.5 text-center sm:text-left">
+              <div
+                class="inline-flex items-center gap-2 text-cv-primary font-label-xs text-label-xs uppercase tracking-wider font-semibold"
+              >
+                <span
+                  class="material-symbols-outlined text-[16px]"
+                  data-icon="shield"
+                  >shield</span
+                >
+                Step 2 of 2: Enterprise MFA Verification
+              </div>
+              <h2
+                class="font-headline-sm text-headline-sm font-bold text-cv-text"
+              >
+                Verify your identity to unlock download
+              </h2>
+              <p class="font-body-sm text-body-sm text-cv-text-muted">
+                Enter the 6-digit one-time passcode generated by your
+                authenticator app or sent to your registered channel.
+              </p>
+            </div>
+            <!-- Recipient Identity Chip -->
+            <div
+              class="flex items-center justify-between p-3 rounded bg-cv-surface-muted border border-cv-border"
+            >
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span
+                  class="material-symbols-outlined text-cv-text-muted text-[20px]"
+                  data-icon="alternate_email"
+                  >alternate_email</span
+                >
+                <div class="truncate">
+                  <span
+                    class="font-label-xs text-label-xs text-cv-text-muted block leading-none"
+                    >Designated recipient</span
+                  >
+                  <span
+                    class="font-label-md text-label-md font-semibold text-cv-text truncate"
+                    >recipient@partner-org.com</span
+                  >
+                </div>
+              </div>
+              <button
+                class="font-label-sm text-label-sm text-cv-primary hover:text-cv-primary-hover font-semibold px-2 py-1 rounded hover:bg-cv-surface transition-colors duration-150"
+                type="button"
+              >
+                Switch account
+              </button>
+            </div>
+            <!-- Verification Code Inputs Form -->
+            <form
+              class="space-y-5"
+              id="mfa-form"
+              onsubmit="
+                event.preventDefault();
+                triggerVerify();
+              "
+            >
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label
+                    class="font-label-md text-label-md font-medium text-cv-text"
+                    for="otp-1"
+                  >
+                    6-Digit Passcode
+                  </label>
+                  <button
+                    class="font-label-xs text-label-xs text-cv-primary hover:underline font-medium flex items-center gap-1"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-[14px]"
+                      data-icon="refresh"
+                      >refresh</span
+                    >
+                    Resend code (48s)
+                  </button>
+                </div>
+                <!-- 6 OTP Boxes -->
+                <div class="grid grid-cols-6 gap-2 sm:gap-3" id="otp-container">
+                  <input
+                    autofocus=""
+                    class="w-full h-12 text-center font-headline-sm text-headline-sm font-semibold rounded border border-cv-border bg-cv-surface text-cv-text focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-all outline-none"
+                    id="otp-1"
+                    inputmode="numeric"
+                    maxlength="1"
+                    pattern="[0-9]*"
+                    type="text"
+                  />
+                  <input
+                    class="w-full h-12 text-center font-headline-sm text-headline-sm font-semibold rounded border border-cv-border bg-cv-surface text-cv-text focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-all outline-none"
+                    id="otp-2"
+                    inputmode="numeric"
+                    maxlength="1"
+                    pattern="[0-9]*"
+                    type="text"
+                  />
+                  <input
+                    class="w-full h-12 text-center font-headline-sm text-headline-sm font-semibold rounded border border-cv-border bg-cv-surface text-cv-text focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-all outline-none"
+                    id="otp-3"
+                    inputmode="numeric"
+                    maxlength="1"
+                    pattern="[0-9]*"
+                    type="text"
+                  />
+                  <input
+                    class="w-full h-12 text-center font-headline-sm text-headline-sm font-semibold rounded border border-cv-border bg-cv-surface text-cv-text focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-all outline-none"
+                    id="otp-4"
+                    inputmode="numeric"
+                    maxlength="1"
+                    pattern="[0-9]*"
+                    type="text"
+                  />
+                  <input
+                    class="w-full h-12 text-center font-headline-sm text-headline-sm font-semibold rounded border border-cv-border bg-cv-surface text-cv-text focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-all outline-none"
+                    id="otp-5"
+                    inputmode="numeric"
+                    maxlength="1"
+                    pattern="[0-9]*"
+                    type="text"
+                  />
+                  <input
+                    class="w-full h-12 text-center font-headline-sm text-headline-sm font-semibold rounded border border-cv-border bg-cv-surface text-cv-text focus:border-cv-primary focus:ring-2 focus:ring-cv-primary/20 transition-all outline-none"
+                    id="otp-6"
+                    inputmode="numeric"
+                    maxlength="1"
+                    pattern="[0-9]*"
+                    type="text"
+                  />
+                </div>
+              </div>
+              <!-- Alternative MFA Method Options -->
+              <div
+                class="flex items-center justify-between text-cv-text-muted pt-1"
+              >
+                <button
+                  class="flex items-center gap-1.5 font-label-sm text-label-sm text-cv-text-muted hover:text-cv-text transition-colors"
+                  type="button"
+                >
+                  <span
+                    class="material-symbols-outlined text-[18px]"
+                    data-icon="usb"
+                    >usb</span
+                  >
+                  Use hardware security key (FIDO2)
+                </button>
+                <button
+                  class="font-label-sm text-label-sm text-cv-text-muted hover:text-cv-primary transition-colors"
+                  type="button"
+                >
+                  Try another method
+                </button>
+              </div>
+              <!-- Action Buttons -->
+              <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+                <button
+                  class="w-full sm:flex-1 h-10 px-4 rounded bg-cv-primary text-cv-text-inverse font-label-md text-label-md font-semibold hover:bg-cv-primary-hover active:bg-cv-primary-active transition-colors duration-150 flex items-center justify-center gap-2 shadow-xs"
+                  id="verify-button"
+                  type="submit"
+                >
+                  <span
+                    class="material-symbols-outlined text-[18px]"
+                    data-icon="key"
+                    >key</span
+                  >
+                  <span>Verify &amp; Access File</span>
+                </button>
+                <button
+                  class="w-full sm:w-auto h-10 px-4 rounded bg-cv-surface border border-cv-border-strong text-cv-text font-label-md text-label-md font-medium hover:bg-cv-surface-hover transition-colors duration-150"
+                  type="button"
+                >
+                  Cancel / Return
+                </button>
+              </div>
+            </form>
+          </div>
+          <!-- Locked File Preview / Metadata Drawer -->
+          <div
+            class="border-t border-cv-border bg-cv-surface-muted/60 p-6 space-y-4"
+          >
+            <div class="flex items-center justify-between">
+              <h3
+                class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-cv-text-muted flex items-center gap-1.5"
+              >
+                <span
+                  class="material-symbols-outlined text-[16px]"
+                  data-icon="lock_clock"
+                  >lock_clock</span
+                >
+                File Verification Manifest (Locked)
+              </h3>
+              <span
+                class="font-label-xs text-label-xs text-cv-text-subtle font-mono"
+                >14 production dataset artifacts</span
+              >
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="p-3 bg-cv-surface rounded border border-cv-border">
+                <div
+                  class="flex items-center justify-between text-cv-text-muted mb-1"
+                >
+                  <span class="font-label-xs text-label-xs"
+                    >Cryptographic Checksum</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-[14px]"
+                    data-icon="fingerprint"
+                    >fingerprint</span
+                  >
+                </div>
+                <div
+                  class="font-code-md text-code-md text-cv-text font-mono truncate flex items-center gap-2"
+                >
+                  <span>SHA-256: 4f9e8a71...e2c0</span>
+                  <span
+                    class="material-symbols-outlined text-cv-text-subtle text-[14px]"
+                    data-icon="lock"
+                    >lock</span
+                  >
+                </div>
+                <p
+                  class="font-label-xs text-label-xs text-cv-text-subtle mt-0.5"
+                >
+                  Full checksum verified automatically upon unlock.
+                </p>
+              </div>
+              <div class="p-3 bg-cv-surface rounded border border-cv-border">
+                <div
+                  class="flex items-center justify-between text-cv-text-muted mb-1"
+                >
+                  <span class="font-label-xs text-label-xs"
+                    >Archive Format</span
+                  >
+                  <span
+                    class="material-symbols-outlined text-[14px]"
+                    data-icon="inventory_2"
+                    >inventory_2</span
+                  >
+                </div>
+                <div class="font-body-sm text-body-sm font-medium text-cv-text">
+                  TAR GZIP Archive (.tar.gz)
+                </div>
+                <p
+                  class="font-label-xs text-label-xs text-cv-text-subtle mt-0.5"
+                >
+                  Includes metadata JSON &amp; parquet telemetry.
+                </p>
+              </div>
+            </div>
+            <!-- Enterprise Watermark Disclaimer -->
+            <div
+              class="flex items-center gap-2 pt-1 font-label-xs text-label-xs text-cv-text-muted"
+            >
+              <span
+                class="material-symbols-outlined text-[16px] text-cv-primary"
+                data-icon="policy"
+                >policy</span
+              >
+              <span
+                >All recipient downloads are logged, watermarked with recipient
+                IP, and audited under CloudVault Data Compliance.</span
+              >
+            </div>
+          </div>
+        </div>
+        <!-- Quick Transfer Specifications Details -->
+        <div class="grid grid-cols-3 gap-4 text-center px-2">
+          <div class="space-y-0.5">
+            <span
+              class="block font-label-xs text-label-xs text-cv-text-muted uppercase"
+              >Protocol</span
+            >
+            <span class="font-label-md text-label-md font-semibold text-cv-text"
+              >TLS 1.3 Strict</span
+            >
+          </div>
+          <div class="space-y-0.5 border-x border-cv-border">
+            <span
+              class="block font-label-xs text-label-xs text-cv-text-muted uppercase"
+              >Authentication</span
+            >
+            <span class="font-label-md text-label-md font-semibold text-cv-text"
+              >MFA / TOTP Active</span
+            >
+          </div>
+          <div class="space-y-0.5">
+            <span
+              class="block font-label-xs text-label-xs text-cv-text-muted uppercase"
+              >Transfer Bandwidth</span
+            >
+            <span class="font-label-md text-label-md font-semibold text-cv-text"
+              >Multi-Threaded CDN</span
+            >
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Editorial Utility Footer -->
+    <footer
+      class="w-full bg-cv-surface border-t border-cv-border py-6 px-6 mt-auto"
+    >
+      <div
+        class="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-cv-text-muted font-label-sm text-label-sm"
+      >
+        <div class="flex items-center gap-2">
+          <span
+            class="material-symbols-outlined text-[18px] text-cv-primary"
+            data-icon="verified"
+            >verified</span
+          >
+          <span
+            >Protected by CloudVault Enterprise Security • TLS 1.3 • SOC2 Type
+            II Certified</span
+          >
+        </div>
+        <div class="flex items-center gap-6">
+          <a
+            class="hover:text-cv-text transition-colors duration-150"
+            href="#privacy"
+            >Privacy Policy</a
+          >
+          <a
+            class="hover:text-cv-text transition-colors duration-150"
+            href="#terms"
+            >Terms of Service</a
+          >
+          <a
+            class="text-cv-danger hover:underline transition-colors duration-150 flex items-center gap-1"
+            href="#report"
+          >
+            <span class="material-symbols-outlined text-[16px]" data-icon="flag"
+              >flag</span
+            >
+            Report Suspicious Link
+          </a>
+        </div>
+      </div>
+    </footer>
+    <!-- Interactive Script for OTP Autofocus / UX -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const inputs = Array.from(
+          document.querySelectorAll("#otp-container input"),
+        );
 
-      inputs.forEach((input, index) => {
-        // Handle direct input
-        input.addEventListener('input', (e) => {
-          const val = e.target.value;
-          if (val.length === 1 && index < inputs.length - 1) {
-            inputs[index + 1].focus();
-          }
-        });
+        inputs.forEach((input, index) => {
+          // Handle direct input
+          input.addEventListener("input", (e) => {
+            const val = e.target.value;
+            if (val.length === 1 && index < inputs.length - 1) {
+              inputs[index + 1].focus();
+            }
+          });
 
-        // Handle backspace navigation
-        input.addEventListener('keydown', (e) => {
-          if (e.key === 'Backspace' && !input.value && index > 0) {
-            inputs[index - 1].focus();
-          }
-        });
+          // Handle backspace navigation
+          input.addEventListener("keydown", (e) => {
+            if (e.key === "Backspace" && !input.value && index > 0) {
+              inputs[index - 1].focus();
+            }
+          });
 
-        // Handle pasting entire code
-        input.addEventListener('paste', (e) => {
-          e.preventDefault();
-          const pasteData = (e.clipboardData || window.clipboardData).getData('text').trim();
-          if (/^\d+$/.test(pasteData)) {
-            const digits = pasteData.slice(0, 6).split('');
-            digits.forEach((digit, i) => {
-              if (inputs[i]) {
-                inputs[i].value = digit;
-              }
-            });
-            const nextIdx = Math.min(digits.length, inputs.length - 1);
-            inputs[nextIdx].focus();
-          }
+          // Handle pasting entire code
+          input.addEventListener("paste", (e) => {
+            e.preventDefault();
+            const pasteData = (e.clipboardData || window.clipboardData)
+              .getData("text")
+              .trim();
+            if (/^\d+$/.test(pasteData)) {
+              const digits = pasteData.slice(0, 6).split("");
+              digits.forEach((digit, i) => {
+                if (inputs[i]) {
+                  inputs[i].value = digit;
+                }
+              });
+              const nextIdx = Math.min(digits.length, inputs.length - 1);
+              inputs[nextIdx].focus();
+            }
+          });
         });
       });
-    });
 
-    function triggerVerify() {
-      const btn = document.getElementById('verify-button');
-      btn.disabled = true;
-      btn.innerHTML = `
+      function triggerVerify() {
+        const btn = document.getElementById("verify-button");
+        btn.disabled = true;
+        btn.innerHTML = `
         <span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
         <span>Verifying Passcode...</span>
       `;
-      setTimeout(() => {
-        btn.innerHTML = `
+        setTimeout(() => {
+          btn.innerHTML = `
           <span class="material-symbols-outlined text-[18px]" data-icon="check_circle">check_circle</span>
           <span>Access Granted • Downloading...</span>
         `;
-        btn.classList.remove('bg-cv-primary', 'hover:bg-cv-primary-hover');
-        btn.classList.add('bg-cv-success');
-      }, 1200);
-    }
-  </script>
-</body></html>
+          btn.classList.remove("bg-cv-primary", "hover:bg-cv-primary-hover");
+          btn.classList.add("bg-cv-success");
+        }, 1200);
+      }
+    </script>
+  </body>
+</html>

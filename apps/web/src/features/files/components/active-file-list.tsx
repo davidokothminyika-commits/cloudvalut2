@@ -1,4 +1,4 @@
-import { Download, Eye, FolderInput, MoreHorizontal, Pencil, Star, Trash2 } from "lucide-react";
+import { Download, Eye, FolderInput, MoreHorizontal, Pencil, Share2, Star, Trash2 } from "lucide-react";
 import type { FileDto } from "@cloudvault/shared";
 
 import { FileIcon } from "./file-icon";
@@ -13,6 +13,7 @@ interface ActiveFileListProps {
   onMove: (file: FileDto) => void;
   onTrash: (file: FileDto) => void;
   onToggleFavorite: (file: FileDto) => void;
+  onShare?: (file: FileDto) => void;
 }
 
 /** File rows with per-row favorite and actions menus (PRD §7.x). */
@@ -24,6 +25,7 @@ export function ActiveFileList({
   onMove,
   onTrash,
   onToggleFavorite,
+  onShare,
 }: ActiveFileListProps) {
   if (files.length === 0) {
     return null;
@@ -35,6 +37,9 @@ export function ActiveFileList({
         const entries: FileMenuEntry[] = [
           { label: "Preview", icon: Eye, onClick: () => onPreview(file) },
           { label: "Download", icon: Download, onClick: () => onDownload(file) },
+          ...(onShare !== undefined
+            ? [{ label: "Share", icon: Share2, onClick: () => onShare(file) }]
+            : []),
           { label: "Rename", icon: Pencil, onClick: () => onRename(file) },
           { label: "Move to", icon: FolderInput, onClick: () => onMove(file) },
           { label: "", divider: true, onClick: () => undefined },

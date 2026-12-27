@@ -5,8 +5,6 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "../../config/prisma";
 import { AppError } from "../../utils/app-error";
 import { fileRepository } from "../../repositories/file.repository";
-import { notificationService } from "../notification/notification.service";
-import { activityLogService } from "../activity/activity-log.service";
 
 export interface PaymentDto {
   id: string;

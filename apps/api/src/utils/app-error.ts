@@ -61,6 +61,26 @@ export class AppError extends Error {
     return new AppError(404, ERROR_CODE.NOT_FOUND, message);
   }
 
+  static shareNotFound(message = "Share link not found"): AppError {
+    return new AppError(404, ERROR_CODE.SHARE_NOT_FOUND, message);
+  }
+
+  static shareExpired(message = "This share link has expired"): AppError {
+    return new AppError(410, ERROR_CODE.SHARE_EXPIRED, message);
+  }
+
+  static shareDownloadLimitReached(
+    message = "This share link has reached its download limit",
+  ): AppError {
+    return new AppError(410, ERROR_CODE.SHARE_DOWNLOAD_LIMIT_REACHED, message);
+  }
+
+  static sharePasswordRequired(
+    message = "This share link is protected by a password",
+  ): AppError {
+    return new AppError(401, ERROR_CODE.SHARE_PASSWORD_REQUIRED, message);
+  }
+
   static conflict(message = "The resource changed. Reload and try again."): AppError {
     return new AppError(409, ERROR_CODE.CONFLICT_STALE, message);
   }

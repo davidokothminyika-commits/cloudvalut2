@@ -1,4 +1,5 @@
 import { HardDrive } from "lucide-react";
+import { useState } from "react";
 
 import { EmptyState } from "@/components/ui/empty-state";
 import { API_PREFIX, type FileDto } from "@cloudvault/shared";
@@ -6,11 +7,13 @@ import { API_PREFIX, type FileDto } from "@cloudvault/shared";
 import { useRecentFiles, useSetFavorite } from "./files-api";
 import { ActiveFileList } from "./components/active-file-list";
 import { FileActionsDialogs, useFileActions } from "./use-file-actions";
+import { ShareDialog } from "@/features/shares/share-dialog";
 
 export function RecentPage() {
   const { data } = useRecentFiles(10);
   const actions = useFileActions();
   const favorite = useSetFavorite();
+  const [shareFile, setShareFile] = useState<FileDto | null>(null);
   const files: FileDto[] = data ?? [];
 
   const toggleFavorite = (file: FileDto) => {
@@ -44,8 +47,12 @@ export function RecentPage() {
           onMove={(file) => actions.openMoveFile(file)}
           onTrash={(file) => actions.openTrashFile(file)}
           onToggleFavorite={toggleFavorite}
+          onShare={(file) => setShareFile(file)}
         />
       </section>
+      {shareFile !== null ? (
+        <ShareDialog file={shareFile} onClose={() => setShareFile(null)} />
+      ) : null}
       <FileActionsDialogs actions={actions} />
     </div>
   );
